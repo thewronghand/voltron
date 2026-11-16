@@ -22,7 +22,7 @@
 - **성격**: 개인용 웹앱(나 혼자 사용). 흐름은 PC에서 띠 작업 → 폰에서 완성본을 받아 인스타그램 업로드. 배포는 Vercel.
 - **스택**: Next.js(App Router, TS) + Astryx(`@astryxdesign/core`, React 19 + StyleX peer dep, beta, MIT — https://github.com/facebook/astryx, https://astryx.atmeta.com). 이미지 합성·내보내기는 canvas. 저장은 1차 MVP는 브라우저 IndexedDB, 클라우드 앨범 단계부터 Supabase(Auth·Postgres) + Cloudflare R2(사진·로고) + Vercel 배포.
 - **보유 카메라(시드)**: 교세라 사무라이, 미놀타 AF-E, 펜탁스 280-p, 미놀타 카피오스 140 — 모두 자동 노출 똑딱이라 조리개·셔터는 선택 입력.
-- **git**: 개인 계정 `thewronghand` (local config). GitHub 레포는 아직 없음 — 생성·push는 사용자 승인 후.
+- **git**: 개인 계정 `thewronghand` (local config). GitHub `thewronghand/filmstrip`(비공개). **브랜치는 `main`만** — `develop` 없이 `feat/*` → `main` 머지(2026-11-16 사용자 결정 "굳이 개발계 분기가 필요 없음", 공통 git-workflow의 develop 단계 예외). `main` 직접 작업 금지는 유지.
 
 ## 구조
 

@@ -105,4 +105,4 @@ voltron-personal/
 | `circuit/` | UI 플레이그라운드 — UI 자체가 콘텐츠인 실험 갤러리 (Vite+React SPA) | thewronghand/circuit |
 | `shipping-a-button/` | 영상 "Shipping a button in 2026…"의 훈수를 전부 수용해 대시보드를 만드는 과설계 실험. 결과물은 측정표 | thewronghand/shipping-a-button |
 | `thebooth/` | 노래방 연습용 로컬 앱 — 보컬 제거·키 변경·멜로디 가이드·가사 자막을 입혀 반주기 USB 재생용 파일 생성 | thewronghand/thebooth |
-| `filmstrip/` | 필름 스캔본에 촬영 정보 캡션 띠(설정·로고·기종)를 붙여 원본 해상도로 내보내는 개인용 웹앱 (Next.js+Astryx, IndexedDB) | (미생성) |
+| `filmstrip/` | 필름 스캔본에 촬영 정보 캡션 띠(설정·로고·기종)를 붙여 원본 해상도로 내보내는 개인용 웹앱 (Next.js+Astryx) | thewronghand/filmstrip |
