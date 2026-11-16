@@ -28,7 +28,8 @@ codex exec -m gpt-6.1-terra -c model_reasoning_effort=max -c service_tier=priori
 - 프롬프트를 인자로 줄 때는 `< /dev/null`로 stdin을 닫는다(안 닫으면 추가 입력을 기다리며 멈춘다).
 - **샌드박스 쓰기 경로**: 기본은 작업 폴더·`/tmp`·`$TMPDIR`뿐이다. 프로젝트 도구가 쓰는 캐시를 `writable_roots`에 더한다.
   - Python(uv): `~/.cache/uv`. 빠뜨리면 `Failed to initialize cache at ~/.cache/uv ... Operation not permitted`로 `uv run`이 전부 실패한다(thebooth 2026-11-12 실측).
-  - Node 프로젝트는 pnpm store 등 해당 캐시 경로를 첫 위임 때 점검하고 이 목록에 추가한다.
+  - Node(pnpm): `~/Library/pnpm`(store `~/Library/pnpm/store/v10`)·`~/Library/Caches/pnpm`(메타데이터 캐시). 빠뜨려도 **에러 없이** 성공하는데, pnpm이 전역 store를 못 쓰자 작업 폴더 안에 `.pnpm-store/`를 만들어 거기에 받는다(레포 오염·캐시 재사용 없음). 넣으면 전역 store를 쓴다(filmstrip 2026-11-16, `codex sandbox -c sandbox_mode='"workspace-write"' -- pnpm add`로 실측). 예방으로 코드 레포 `.gitignore`에 `.pnpm-store/`도 넣는다.
+  - 점검 방법: `codex sandbox -c sandbox_mode='"workspace-write"' [-c 'sandbox_workspace_write.writable_roots=[...]'] -- <설치 명령>`을 대상 레포와 같은 파일시스템의 임시 폴더에서 돌려 결과물 위치를 본다(`/tmp`에서 돌리면 pnpm이 `/tmp/.pnpm-store`를 써서 문제가 안 보인다).
 - **resume**(끊겼거나 수정 라운드를 같은 맥락으로 이어줄 때):
   `cd <코드 레포> && codex exec resume <session id> -m gpt-6.1-terra -c model_reasoning_effort=max -o <exec폴더>/r2-last.md - < <exec폴더>/r2-지시.md > <exec폴더>/r2.log 2>&1`
   session id는 로그 헤더에 있다. resume은 `--approve-for-me`·`-C`를 받지 않는다(EXIT 2). 전역 `~/.codex/config.toml`의 `approvals_reviewer = "auto_review"`가 같은 역할을 한다.

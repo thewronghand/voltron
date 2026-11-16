@@ -1,0 +1,46 @@
+# filmstrip
+
+필름카메라 스캔본에 **촬영 정보 캡션 띠**를 붙이는 개인용 웹앱. 스캔본에는 EXIF가 없어서,
+디지털 사진 공유 앱이 사진 아래에 붙이는 띠(왼쪽 `ISO100 F5.6 1/500s / Shot by ©이름`, 가운데 브랜드 로고, 오른쪽 `기종 / 렌즈`)를
+직접 입력해 만든다. 카메라·필름 프리셋으로 반복 입력을 줄이고, 원본 해상도로 내보낸다(앨범 보관은 후속).
+
+> 기획 정본: [`filmstrip-workflow/planning/00-기획.md`](filmstrip-workflow/planning/00-기획.md) — 배경·기능·단계·결정 기록. **작업 전 필독.**
+
+## Critical Rules (절대 규칙)
+
+1. **TS: `any` 금지, 폴더 밖 import는 `@/`** — voltron-personal 공통 규칙.
+2. **로고 파일은 레포에 커밋하지 않는다** — 브랜드 로고는 상표라서, Wikimedia Commons에서 쓸 때 가져와 브라우저 저장소에만 둔다. 시드 데이터에도 로고 이미지를 넣지 않는다(브랜드명·검색어만).
+3. **사용자 사진은 내 비공개 저장소에만 둔다** — 사진·로고는 Cloudflare R2 비공개 버킷(공개 URL 없음, 서명 URL로만 접근), 메타데이터는 Supabase Postgres(RLS로 내 계정만). 로그인은 Supabase Auth(Google), 허용 계정은 나 하나. 그 밖의 외부 요청은 Wikimedia Commons 로고 검색·다운로드뿐이다. R2 비밀 키는 서버(Vercel 환경 변수)에만 두고 브라우저에 노출하지 않는다. (1차 MVP는 아직 브라우저 IndexedDB — 클라우드 앨범 단계에서 전환, 2026-11-16 결정)
+4. **내보내기는 원본 해상도** — 업로드한 사진의 원본 픽셀을 축소하지 않고 그 위에 띠를 붙인다. 미리보기용 축소본으로 내보내지 않는다.
+5. **디자인: Astryx `neutral` 테마 + 최소 오버라이드 + Pretendard** — 색·컴포넌트 룩은 neutral 기본값을 쓰되, 오버라이드는 다음만 둔다: radius 전부 0, 입력 필드(Selector·TextInput 등) 높이를 기본보다 높게, 페이지 바탕을 흰색에 가까운 밝은 색으로. 글꼴은 Pretendard(레포에 포함해 직접 서빙, 외부 CDN 금지). 이전 규칙(블랙앤화이트·액센트 #ff7259 스트로크 전용)은 2026-11-16 폐기.
+6. **장식 카피·섹션 제목을 넣지 않는다** — 화면 문구는 기능에 필요한 짧은 한국어만.
+7. **페이지는 하나** — 편집기 한 화면. 프리셋 관리는 모달로 연다(페이지 분기 없음).
+8. **Astryx 컴포넌트·props는 추측하지 않는다** — `pnpm exec astryx component <Name> --dense`·`pnpm exec astryx search <query>`·`pnpm exec astryx docs <topic>`로 확인한다.
+
+## 정체성
+
+- **성격**: 개인용 웹앱(나 혼자 사용). 흐름은 PC에서 띠 작업 → 폰에서 완성본을 받아 인스타그램 업로드. 배포는 Vercel.
+- **스택**: Next.js(App Router, TS) + Astryx(`@astryxdesign/core`, React 19 + StyleX peer dep, beta, MIT — https://github.com/facebook/astryx, https://astryx.atmeta.com). 이미지 합성·내보내기는 canvas. 저장은 1차 MVP는 브라우저 IndexedDB, 클라우드 앨범 단계부터 Supabase(Auth·Postgres) + Cloudflare R2(사진·로고) + Vercel 배포.
+- **보유 카메라(시드)**: 교세라 사무라이, 미놀타 AF-E, 펜탁스 280-p, 미놀타 카피오스 140 — 모두 자동 노출 똑딱이라 조리개·셔터는 선택 입력.
+- **git**: 개인 계정 `thewronghand` (local config). GitHub 레포는 아직 없음 — 생성·push는 사용자 승인 후.
+
+## 구조
+
+```
+filmstrip/
+  CLAUDE.md               ← 이 파일
+  filmstrip-workflow/     ← 하네스 (voltron-personal git이 추적)
+    planning/             ← 기획 정본
+    why-tho/              ← 설계 결정 이유
+    lessons/              ← 막힌 지점·시행착오
+    exec/                 ← Codex executor 지시서·보고·로그
+    hooks/ settings.json sync-claude.sh
+  filmstrip-code/         ← 코드 레포 (독립 git, Next.js 앱 루트)
+```
+
+## 작업 하네스
+
+- **큰 작업**: `/ralph` — 태스크 분해(사용자 승인) → 구현(5개+ 파일은 Codex executor `codex exec` gpt-6.1-terra max, 작으면 메인) → `reviewer` 독립 리뷰 루프. 정본 [`../guides/codex-executor.md`](../guides/codex-executor.md).
+- **구현 후 리뷰**: 5개 파일 이상/탐색 필요한 변경은 `reviewer` 에이전트로 diff 기반 리뷰.
+- **화면 확인**: `filmstrip-code/.claude/launch.json`의 dev 서버를 built-in browser로 띄워 실제 화면에서 판정한다.
+- **훅**: 보호 브랜치 가드 + 컨벤션 경고 (`filmstrip-workflow/hooks/`).

@@ -15,6 +15,25 @@
         "--strictPort"
       ],
       "port": 6273
+    },
+    {
+      "name": "filmstrip-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "-C",
+        "filmstrip/filmstrip-code",
+        "exec",
+        "next",
+        "dev",
+        "--webpack",
+        "--port",
+        "3417"
+      ],
+      "env": {
+        "WATCHPACK_POLLING": "true",
+        "NEXT_TELEMETRY_DISABLED": "1"
+      },
+      "port": 3417
     }
   ]
 }
