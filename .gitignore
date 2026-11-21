@@ -16,3 +16,6 @@ filmstrip/filmstrip-code/
 
 # shipping-a-button local cluster volume backups
 shipping-a-button/backups/
+
+# thewrong-ui 시각 회귀 측정 산출물(스크린샷·비교 JSON, 130MB) — 다시 만들 수 있어 추적 제외
+thewrong-ui/thewrong-ui-workflow/tasks/
