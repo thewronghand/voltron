@@ -105,7 +105,8 @@ t3-turbo 기반으로 expo(앱)·nextjs(웹)·toss(앱인토스) 3개 앱 + tRPC
 | DB | **Neon** (서버리스 Postgres) | 깔끔한 새 시작 — 부가기능 없이 순수 Postgres, 브랜칭으로 개발/테스트 DB 분리 |
 | 결제 | 토스페이먼츠 | 앱인토스 궁합 |
 | LLM | Gemini (기존 프롬프트 이식) | |
-| 호스팅 | Railway / Fly.io | 상시 가동, 매니지드 |
+| 호스팅 | **Railway** (Hobby) | 상시 가동, 매니지드. 월 ~$12~15 예상 |
+| 컨테이너 | **Dockerfile** (배포 이미지) | 이식성 + JVM heap 직접 제어(RAM 비용 절감). **로컬 docker-compose는 미사용**(DB가 Neon 클라우드라 불필요 — KISS/YAGNI) |
 | API 문서 | springdoc-openapi | 프론트 codegen 소스 |
 
 > **결제/재화 모델 (확정 — 충전형 재화)**: 유저가 재화(코인)를 **충전**하고, 리딩/운세 소비 시 **차감**한다. `payment`(토스페이먼츠 충전 결제·환불)와 `ledger`(재화 충전/차감 트랜잭션 원장)를 분리 설계한다. 잔액은 ledger 합산으로 도출(또는 유저 잔액 캐시 + ledger 정합 검증).
@@ -134,7 +135,8 @@ t3-turbo 기반으로 expo(앱)·nextjs(웹)·toss(앱인토스) 3개 앱 + tRPC
 
 ### Phase 0 — 셋업 (기반)
 - [ ] Spring Boot + Kotlin 새 레포 생성, Gradle(Kotlin DSL) 셋업
-- [ ] Postgres(Supabase/Neon) 프로비저닝, Railway/Fly.io 배포 파이프라인 1회 관통("hello world" 배포)
+- [ ] **Dockerfile 작성** (JVM heap 옵션 명시 — RAM 비용 제어). 로컬 docker-compose는 만들지 않음
+- [ ] Neon 프로비저닝, **Dockerfile 기반 Railway 배포 파이프라인 1회 관통**("hello world" 배포)
 - [ ] 환경변수·시크릿 관리 체계
 
 ### Phase 1 — 인증 & 유저 (돈 받을 그릇 먼저)

@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[voltron-personal] Codex 세션: 버스 연결은 하지 않는다(앱 UI로 관제). 작업 확정 시 sessions/ongoing/<이름>.md 일지를 직접 만들고 갱신할 것. 규칙은 AGENTS.md 참조.'",
+            "statusMessage": "voltron-personal 하네스 리마인더"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/scripts/auto-sync-codex.sh\"",
+            "timeout": 60,
+            "statusMessage": "하네스 정본 sync 확인"
+          }
+        ]
+      }
+    ]
+  }
+}

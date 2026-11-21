@@ -1,6 +1,6 @@
 # 로깅 시스템 구축 (Sentry + Pino)
 
-## Status: In Progress
+## Status: develop 검증 중
 
 ## 요구사항
 - 클라이언트: Sentry 연동 (에러 모니터링, 무료 티어)

@@ -39,6 +39,16 @@ TFT식 자동전투(오토배틀러) + 덱빌딩 로그라이크 던전크롤러
 
 일반 전투 / 보물 전투(아이템) / 이벤트(렐릭·분기) / 상점(리롤 유닛 + 아이템 구매) / 중간보스 / 보스
 
+## 검증 워크플로 (Godot 자가검증 — 사용자 손 덜 빌리기) ★
+
+> 웹의 `tsc`/`build`/Playwright처럼 **피드백 루프를 Claude 손 안에서 닫는다.** 사용자 GUI 확인은 "보이는 것·게임감"에만 쓰고, 문법·크래시·로직 버그는 Claude가 CLI로 먼저 잡는다. Godot 경로: `/Applications/Godot.app/Contents/MacOS/Godot`.
+
+1. **CLI 문법 검사 — 항상**: GDScript를 쓰거나 고친 직후, 그리고 **커밋 직전에도** 돌린다(에디터/린터가 파일을 만져 들여쓰기가 오염될 수 있음 — 실제 사고 있었음, `lessons/gdscript-tab-space-mix.md`). 명령·일괄 스크립트: `cookbook/godot-cli-check.md`.
+2. **헤드리스 자동 검증 — 구현마다 한 번**: 전투/로직을 바꾸면 `--headless`로 자동 1판 돌려 print 결과·이상치(전투 정상종료? 승자 나옴? 데미지 음수 아님? 한쪽 압도?)를 Claude가 직접 확인한 뒤 사용자에게 넘긴다. 토대: `cookbook/godot-headless-sim.md`.
+3. **GUT 단위 테스트**: 순수 로직(HexGrid 거리·타겟팅·승패판정 등)은 GUT로 회귀 테스트. 로직 변경 시 관련 테스트를 돌리고, 새 로직엔 테스트를 추가한다. 셋업·실행: `cookbook/gut-testing.md`.
+
+**원칙**: 로직과 표현을 분리할수록(순수 계산 = HexGrid, 로직 = Battle, 표현 = Unit/Effects) Claude가 화면 없이 검증할 수 있는 영역이 넓어진다. 이 분리를 계속 지킨다.
+
 ## 작업 하네스
 
 - **기획 우선**: 코드보다 GDD(`design/`)를 먼저 채운다. 시스템·시너지·밸런스 골격을 글로 확정한 뒤 구현.
