@@ -1,0 +1,10 @@
+r4 지적을 반영했습니다.
+
+- 앨범 업로드에 성공하면 사진의 `albumId`와 저장 당시 입력을 기록합니다. 이전에는 공유 취소 후 같은 사진이 새 항목으로 다시 저장되거나 닫을 때 미저장 경고가 뜰 수 있었지만, 이제 입력이 그대로면 재업로드를 건너뛰고 입력을 바꾸면 기존 항목을 덮어씁니다. 묶음 전체가 저장되면 닫기 기준도 갱신합니다. [page.tsx](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/app/page.tsx:353), [album-gallery.ts](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/lib/album-gallery.ts:104)
+- 파일만 선택한 상태에서 공유를 취소해도 팝오버와 렌더 결과가 유지되고, 취소 문구와 함께 다시 공유할 수 있습니다. [SavePopover.tsx](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/components/SavePopover.tsx:194)
+- 앨범만 저장할 때는 각 업로드가 성공하는 즉시 해당 `prepared` Blob 참조를 해제합니다. 전체 JPEG 결과를 미리 모으는 이유와 메모리 상한에 대한 설명도 추가했습니다. 저장 시작 전에는 여전히 전체 결과를 보관하며 총 용량 상한은 없습니다. [SavePopover.tsx](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/components/SavePopover.tsx:50), [batch-export.ts](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/lib/batch-export.ts:1)
+- ZIP 워커 진입점을 분리하고, `prepared` 타입 가드·CSS 클래스·미리보기 canvas ref를 적용했습니다. [zip.worker.ts](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/lib/zip.worker.ts:1), [SavePopover.tsx](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/components/SavePopover.tsx:27), [globals.css](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/app/globals.css:207), [page.tsx](/Users/euihyeon/dev/voltron-personal/filmstrip/filmstrip-code/src/app/page.tsx:366)
+
+프로덕션 빌드에서 `turbopack-worker-1hrsqshz0gfey.js`와 워커 청크 `41rnmbjtsjiqj.js`를 확인했습니다. 브라우저에서 워커의 준비·결과 응답과 두 JPG가 들어 있는 ZIP 다운로드도 확인했습니다. 공유 및 앨범 흐름은 모의 모바일 환경과 저장소로 검증했으며, 실물 기기에서는 확인하지 않았습니다.
+
+검증 결과: `pnpm typecheck` **EXIT=0**, `pnpm lint` **EXIT=0**, `pnpm test` **EXIT=0**(150개 테스트), `pnpm build` **EXIT=0**. 지정한 `.next/static` 문자열 검색 결과는 없었고, `next-env.d.ts` 변경도 없습니다.
