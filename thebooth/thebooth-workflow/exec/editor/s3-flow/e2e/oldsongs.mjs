@@ -1,0 +1,36 @@
+import { launch } from './launch.mjs'
+const { app, page, close } = await launch({ home: process.env.BOOTH_HOME })
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
+try {
+  page.on('pageerror', (e) => console.log('PAGEERR', e.message.slice(0, 200)))
+  await page.getByText('곡 보관함').first().waitFor({ timeout: 120000 })
+  const rows = page.locator('tbody tr')
+  const n = await rows.count(); log('행', n)
+  await page.screenshot({ path: 'shots2/old-0-list.png' })
+  for (let i = 0; i < n; i++) {
+    await page.locator('tbody tr').nth(i).locator('td').nth(2).click()
+    await page.getByRole('button', { name: '← 목록' }).waitFor()
+    await page.waitForTimeout(6000)
+    const modal = await page.getByRole('dialog').count()
+    const modified = await page.getByText(/수정됨/).count()
+    const lyricsState = await page.getByText(/가사 \d+줄/).first().textContent().catch(() => null)
+    log(`곡${i + 1}: dialog=${modal} 수정됨표시=${modified} 상태줄=${lyricsState?.replace(/[^\d가-힣· ]/g, '')}`)
+    await page.screenshot({ path: `shots2/old-${i + 1}-editor.png` })
+    await page.getByRole('tab', { name: '가사' }).click(); await page.waitForTimeout(500)
+    await page.screenshot({ path: `shots2/old-${i + 1}-lyrics-tab.png` })
+    await page.getByRole('tab', { name: '화면' }).click(); await page.waitForTimeout(500)
+    await page.screenshot({ path: `shots2/old-${i + 1}-screen-tab.png` })
+    const exp = page.getByRole('button', { name: '내보내기', exact: true })
+    if (await exp.isEnabled()) {
+      await exp.click(); await page.getByRole('dialog').last().getByText('출력 형식').waitFor()
+      const checked = await page.locator('input[name=export-format]:checked').getAttribute('value')
+      log(`  내보내기 기본 형식=${checked}`)
+      await page.getByRole('dialog').last().getByRole('button', { name: '다음', exact: true }).click().catch(() => {})
+      await page.waitForTimeout(500)
+      await page.screenshot({ path: `shots2/old-${i + 1}-export.png` })
+      await page.getByRole('dialog').last().getByRole('button', { name: '닫기' }).first().click()
+    } else log('  내보내기 꺼짐')
+    await page.getByRole('button', { name: '← 목록' }).click()
+    await page.getByText('곡 보관함').first().waitFor()
+  }
+} finally { await close() }
