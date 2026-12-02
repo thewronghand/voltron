@@ -19,6 +19,7 @@
 - **성격**: 의도적으로 과설계하는 실험 프로젝트. 상용 배포 없음.
 - **도메인**: 가상 PG사 Acme Payments의 가맹점 포털 정산 리포트. 금액은 원 단위 정수, 요율은 bp 정수.
 - **git**: 개인 계정 `thewronghand` (local config), remote는 `github-personal` SSH host alias. 레포 `thewronghand/shipping-a-button` (공개).
+- **커밋 언어 (예외)**: 공개 코드 레포 `shipping-a-button-code`의 커밋 메시지는 **영어**로 쓴다 (2026-12-02 사용자 결정, README·문서가 영어인 공개 레포라서). 제목 한 줄만 쓰는 규칙은 그대로. 비공개 하네스 레포(voltron-personal)는 전역 규칙대로 한국어. 이미 push된 한국어 커밋은 이력 재작성(force push) 없이 그대로 둔다.
 
 ## 구조
 
