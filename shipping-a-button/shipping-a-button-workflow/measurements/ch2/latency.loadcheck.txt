@@ -1,0 +1,8 @@
+2026-12-04 12:40:08
+12:40  up 15 days,  2:17, 1 user, load averages: 1.62 1.99 2.16
+ %CPU COMM
+ 51.5 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 14.1 /Users/euihyeon/Library/Application Support/Claude/claude-code/2.1.334/0a42002829ef/claude.app/Contents/MacOS/claude
+  4.0 /Users/euihyeon/Library/Application Support/Claude/claude-code/2.1.334/0a42002829ef/claude.app/Contents/MacOS/claude
+  1.9 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+  1.4 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)

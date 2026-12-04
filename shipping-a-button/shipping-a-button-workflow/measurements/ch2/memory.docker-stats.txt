@@ -1,0 +1,8 @@
+shipping-a-button-control-plane 3.887GiB / 11.65GiB 27.72%
+6197936128
+anon 3099779072
+file 2856480768
+inactive_file 2024218624
+               total        used        free      shared  buff/cache   available
+Mem:           11933        3630         412          23        8132        8303
+Swap:              0           0           0
