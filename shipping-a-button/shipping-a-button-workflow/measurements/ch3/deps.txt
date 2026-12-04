@@ -1,0 +1,22 @@
+# npm dependencies at 27d8791 (services/bun.lock); method ch2 note 8
+# direct runtime deps outside the workspace (dependencies of every workspace package.json, minus @acme/*):
+kafkajs
+neo4j-driver
+next
+random-auth-package
+react
+react-dom
+# lockfile:
+workspaces section keys: 12
+packages entries: 464 of which workspace: 11 @acme/api-edge @acme/button @acme/button-worker @acme/counter @acme/design-system @acme/hierarchy @acme/ingest @acme/interactions @acme/kernel @acme/portal-next @acme/settlement
+group runtime (exclusive, in order): 77
+group eslint (exclusive, in order): 108
+group storybook (exclusive, in order): 261
+group other-dev (exclusive, in order): 7
+unassigned none
+# split = dependency closure over bun.lock entries (dependencies+optional+peer), assigned exclusively in order runtime > eslint > storybook > other dev
+# ch2 4772343 for reference:
+workspaces section keys: 11
+packages entries: 98 of which workspace: 10 @acme/api-edge @acme/button @acme/button-worker @acme/counter @acme/hierarchy @acme/ingest @acme/interactions @acme/kernel @acme/portal-next @acme/settlement
+runtime closure from kafkajs,neo4j-driver,next,react,react-dom = 76
+non-workspace entries 88 runtime 76 non-runtime(dev/tooling) 12

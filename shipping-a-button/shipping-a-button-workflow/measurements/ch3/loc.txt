@@ -1,0 +1,38 @@
+# git archive 27d8791 | tar -x; tokei 15.0.0
+# tokei -e baseline -e golden -e docs -e tools/load -e '*.md' -e '*.json' -e '*.yaml' -e 'bun.lock' .
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Language              Files        Lines         Code     Comments       Blanks
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ CSS                       3           64           39           14           11
+ Dockerfile                1          101           74           19            8
+ JavaScript                1          142          108           30            4
+ Rust                      1          113           98            8            7
+ Shell                     2          331          255           64           12
+ TSX                      12          376          283           49           44
+ TypeScript               73         5777         5099          367          311
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Total                    93         6904         5956          551          397
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# per language physical lines, *.test.ts(x) split (ch3 27d8791):
+{"CSS":64,"Dockerfile":101,"JavaScript":142,"Rust":113,"Shell":331,"TSX":376,"TypeScript":3215} nontest 4342 test 2562 testFiles 27
+# same method at ch2 4772343:
+{"Dockerfile":100,"Rust":113,"Shell":277,"TSX":141,"TypeScript":2991} nontest 3622 test 2082 testFiles 24
+# WGSL: embedded as a template string in services/design-system/components/gpu.ts lines 6-26 (counted as TypeScript); no .wgsl files
+# storybook-static/ is in services/design-system/.gitignore -> absent from git archive; bun.lock excluded by -e
+# per-file (non-test) CSS/JS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Language              Files        Lines         Code     Comments       Blanks
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ CSS                       3           64           39           14           11
+─────────────────────────────────────────────────────────────────────────────────
+ |stem/styles/components.css           34           14           12            8
+ |gn-system/styles/index.css            2            2            0            0
+ |n-system/styles/tokens.css           28           23            2            3
+─────────────────────────────────────────────────────────────────────────────────
+ JavaScript                1          142          108           30            4
+─────────────────────────────────────────────────────────────────────────────────
+ ./services/eslint.config.js          142          108           30            4
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Total                     4          206          147           44           15
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

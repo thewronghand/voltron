@@ -1,0 +1,2 @@
+cold median 495.637 s of 3
+warm median 3.235 s of 5

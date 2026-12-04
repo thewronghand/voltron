@@ -1,0 +1,58 @@
+# config lines at 27d8791 (wc -l), method ch2 note 13
+## hand-written YAML
+      59 ./infra/istio.yaml
+      13 ./infra/k8s/00-namespaces.yaml
+      64 ./infra/k8s/05-identities.yaml
+     229 ./infra/k8s/10-data.yaml
+      48 ./infra/k8s/15-kafka-volume-migration.yaml
+     189 ./infra/k8s/20-mesh.yaml
+     207 ./infra/k8s/25-authorization.yaml
+      31 ./infra/k8s/30-ingest.yaml
+      18 ./infra/k8s/35-transition.yaml
+     340 ./infra/k8s/40-services.yaml
+      68 ./infra/k8s/45-api-edge.yaml
+      82 ./infra/k8s/50-ingress.yaml
+      14 ./infra/kind.yaml
+     149 ./infra/knative/kustomization.yaml
+       9 ./infra/mtls.yaml
+    1520 total
+## vendored Knative release YAML
+     667 ./infra/knative/release/net-istio-v1.23.0.yaml
+    9564 ./infra/knative/release/serving-core-v1.23.1.yaml
+    6719 ./infra/knative/release/serving-crds-v1.23.1.yaml
+   16950 total
+## ch2 non-YAML config
+      20 ./services/portal-next/next.config.ts
+      18 ./services/api-edge/next.config.ts
+      27 ./services/button-worker/config.capnp
+      65 total
+## new this chapter (non-YAML; kustomization.yaml is in the hand-written YAML above)
+     142 ./services/eslint.config.js
+      10 ./services/design-system/.storybook/main.ts
+       8 ./services/design-system/.storybook/preview.ts
+     160 total
+## longest line per file (bytes, awk length)
+28754 ./infra/k8s/20-mesh.yaml
+505 ./infra/knative/release/serving-core-v1.23.1.yaml
+270 ./infra/knative/release/serving-crds-v1.23.1.yaml
+160 ./services/eslint.config.js
+149 ./infra/knative/release/net-istio-v1.23.0.yaml
+119 ./infra/k8s/10-data.yaml
+117 ./infra/istio.yaml
+108 ./infra/k8s/40-services.yaml
+107 ./infra/k8s/25-authorization.yaml
+107 ./infra/k8s/15-kafka-volume-migration.yaml
+105 ./infra/k8s/35-transition.yaml
+103 ./infra/kind.yaml
+102 ./infra/knative/kustomization.yaml
+94 ./services/button-worker/config.capnp
+93 ./infra/k8s/50-ingress.yaml
+78 ./services/design-system/.storybook/main.ts
+78 ./infra/k8s/45-api-edge.yaml
+77 ./services/api-edge/next.config.ts
+76 ./services/portal-next/next.config.ts
+73 ./infra/k8s/30-ingest.yaml
+64 ./infra/mtls.yaml
+64 ./infra/k8s/05-identities.yaml
+54 ./services/design-system/.storybook/preview.ts
+28 ./infra/k8s/00-namespaces.yaml
