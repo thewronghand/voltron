@@ -18,7 +18,7 @@ TJ·금영 반주기의 USB 재생('나의 MP3')에 그대로 꽂아 부를 수 
 - **성격**: 개인 연습용 데스크탑 앱(macOS arm64·Windows x64). 상용 서비스·호스팅 없음. 배포는 본인 사용 기준(서명·공증은 필요해질 때).
 - **스택**: Electron(TS, 렌더러 React) 셸 + Python 처리 코어 사이드카(FastAPI). Python 환경은 앱에 넣은 `uv`로 첫 실행 시 구성. 상세·결정 이유는 기획 문서 "아키텍처"·"결정 기록".
 - **오디오 도구**: Demucs(보컬 분리 기본, HF 고정 리비전), Mel-Band RoFormer(옵트인 일반·가라오케, `bs-roformer==0.3.10` 고정), pedalboard(키 변경·오디오 IO, Rubber Band 내장), CREPE·basic-pitch(피치), WhisperX(가사 정렬), ffmpeg+libass(ASS `\k` 자막 렌더링).
-- **git**: 개인 계정 `thewronghand` (local config). 레포 `thewronghand/thebooth` (비공개, 2026-11-13 생성). remote는 SSH alias `git@github-personal:thewronghand/thebooth.git`. `gh`는 활성 계정이 회사 계정이라 `GH_TOKEN=$(gh auth token --user thewronghand) gh ...`로 쓴다. push는 사용자 승인 후.
+- **git**: 개인 계정 `thewronghand` (local config). 레포 `thewronghand/thebooth` (비공개, 2026-11-13 생성). remote는 SSH alias `git@github-personal:thewronghand/thebooth.git`. `gh`는 활성 계정이 회사 계정이라 `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh <gh 인자>`로 쓴다(개인 토큰 주입 래퍼. allow 규칙이 이 절대경로로 걸려 있으니 `~`·`cd &&` 없이 그대로 쓴다). 작업 브랜치 push·PR 생성은 승인 없이 진행한다. **`main`·`develop` 직접 push와 force push만 사용자 승인 후.**
 
 ## 구조
 
