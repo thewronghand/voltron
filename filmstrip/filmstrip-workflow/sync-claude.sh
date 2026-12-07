@@ -24,6 +24,11 @@ mkdir -p "$CODE_REPO/.claude/agents" "$CODE_REPO/.claude/commands" "$CODE_REPO/.
 cp "$VP_ROOT/.claude/agents/"*.md "$CODE_REPO/.claude/agents/"
 cp "$VP_ROOT/.claude/commands/"*.md "$CODE_REPO/.claude/commands/"
 
+# 프로젝트 전용 에이전트 — 같은 이름의 공통 에이전트를 덮어쓴다 (reviewer: filmstrip 기준)
+if [ -d "$WORKFLOW_DIR/agents" ]; then
+  cp "$WORKFLOW_DIR/agents/"*.md "$CODE_REPO/.claude/agents/"
+fi
+
 # 버스 스포크 미니 스킬 (스킬은 상속 안 되므로 코드 레포에 복사)
 # 허브 관제 스킬 voltron-bus는 복사하지 않는다 — 허브 세션 전용.
 rm -rf "$CODE_REPO/.claude/skills/voltron-bus-spoke"

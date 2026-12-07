@@ -91,7 +91,7 @@ voltron-personal/
 > **스킬 sync — 허브/스포크 분리**: 작업 세션(코드 레포)이 버스에 붙으려면 `voltron-bus-spoke` 미니 스킬(connect·reconnect·send만)이 코드 레포 `.claude/skills/`에 있어야 한다(스킬은 상속 안 됨). sync-claude.sh가 정본(`.claude/skills/voltron-bus-spoke/`)을 복사한다. **허브 관제 스킬 `voltron-bus`(list·revive·done)는 복사하지 않는다** — 허브 세션 전용. 미니 스킬을 고치면 sync로 재배포해야 코드 레포에 반영된다.
 >
 > **정본·공개·자동 sync**:
-> - 정본은 voltron-personal(비공개 하네스 레포)이 추적한다. 코드 레포의 `CLAUDE.md`·`.claude/`는 코드 레포 `.gitignore`로 빠져 **공개되지 않는다**.
+> - 정본은 voltron-personal 하네스 레포(GitHub `thewronghand/voltron`, 공개 — 의도한 것, 2026-12-07 확인)가 추적한다. 코드 레포의 `CLAUDE.md`·`.claude/`는 코드 레포 `.gitignore`로 빠져 **공개되지 않는다**.
 > - `CLAUDE.md`는 자동 상속이라 코드 레포에 사본조차 두지 않는다 (복사 안 함).
 > - `.claude/`는 voltron-personal의 정본 자산(`.claude/agents·commands·skills/voltron-bus-spoke`, `<project>-workflow/{hooks,settings.json}`)을 **편집하면 자동으로** 코드 레포에 sync된다 (`.claude/hooks/auto-sync-claude.sh`). 수동 실행도 가능: `bash <project>/<project>-workflow/sync-claude.sh`.
 

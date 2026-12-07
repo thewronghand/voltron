@@ -22,7 +22,7 @@
 - **성격**: 개인용 웹앱(나 혼자 사용). 흐름은 PC에서 띠 작업 → 폰에서 완성본을 받아 인스타그램 업로드. 배포는 Vercel.
 - **스택**: Next.js(App Router, TS) + Astryx(`@astryxdesign/core`, React 19 + StyleX peer dep, beta, MIT — https://github.com/facebook/astryx, https://astryx.atmeta.com). 이미지 합성·내보내기는 canvas. 저장은 1차 MVP는 브라우저 IndexedDB, 클라우드 앨범 단계부터 Supabase(Auth·Postgres) + Cloudflare R2(사진·로고) + Vercel 배포.
 - **보유 카메라(시드)**: 교세라 사무라이, 미놀타 AF-E, 펜탁스 280-p, 미놀타 카피오스 140 — 모두 자동 노출 똑딱이라 조리개·셔터는 선택 입력.
-- **git**: 개인 계정 `thewronghand` (local config). GitHub `thewronghand/filmstrip`(비공개). **브랜치는 `main`만** — `develop` 없이 `feat/*` → `main` 머지(2026-11-16 사용자 결정 "굳이 개발계 분기가 필요 없음", 공통 git-workflow의 develop 단계 예외). `main` 직접 작업 금지는 유지.
+- **git**: 개인 계정 `thewronghand` (local config). GitHub `thewronghand/filmstrip`(공개 — 의도한 것, 2026-12-07 확인. 커밋에 비밀 키·개인 사진을 넣지 않는다). **브랜치는 `main`만** — `develop` 없이 `feat/*` → `main` 머지(2026-11-16 사용자 결정 "굳이 개발계 분기가 필요 없음", 공통 git-workflow의 develop 단계 예외). `main` 직접 작업 금지는 유지. **PR은 만들지 않는다** — reviewer PASS → 사용자 머지 승인 → 로컬 `git merge --no-ff` → push(Vercel 배포). "머지해"는 머지와 push를 함께 허락한 것이다.
 
 ## 구조
 
@@ -43,4 +43,5 @@ filmstrip/
 - **큰 작업**: `/ralph` — 태스크 분해(사용자 승인) → 구현(5개+ 파일은 Codex executor `codex exec` gpt-6.1-terra max, 작으면 메인) → `reviewer` 독립 리뷰 루프. 정본 [`../guides/codex-executor.md`](../guides/codex-executor.md).
 - **구현 후 리뷰**: 5개 파일 이상/탐색 필요한 변경은 `reviewer` 에이전트로 diff 기반 리뷰.
 - **화면 확인**: `filmstrip-code/.claude/launch.json`의 dev 서버를 built-in browser로 띄워 실제 화면에서 판정한다.
+- **DB 마이그레이션**: Supabase CLI(`pnpm exec supabase`, devDependency, 운영 프로젝트에 link됨). 새 SQL은 `supabase/migrations/000N_이름.sql`로 쓰고 `pnpm exec supabase db push --remote --dry-run`으로 확인 → 사용자에게 무엇이 바뀌는지 알리고 동의를 받은 뒤 `--yes`로 적용(운영 변경이라 CLI가 에이전트 실행에 동의를 요구한다). 0001~0005는 SQL Editor로 적용 후 2026-11-25 이력만 repair. 검증 쿼리는 `supabase/checks/`(push 대상 아님).
 - **훅**: 보호 브랜치 가드 + 컨벤션 경고 (`filmstrip-workflow/hooks/`).
