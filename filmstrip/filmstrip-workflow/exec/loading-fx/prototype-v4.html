@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로딩 효과 시안</title>
+<style>
+  :root { --bg: #fafafa; --fg: #171717; --line: #d4d4d4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, 'Pretendard Variable', system-ui, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar button { height: 36px; padding: 0 14px; border: 1px solid var(--fg); background: #fff; color: var(--fg); font: inherit; cursor: pointer; border-radius: 0; }
+  .bar button[aria-pressed='true'] { background: var(--fg); color: #fff; }
+  .bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 16px; padding: 24px 5.2%; }
+  @media (max-width: 767px) { .grid { gap: 8px; padding: 16px; } }
+  .tile { position: relative; overflow: hidden; container-type: inline-size; background: var(--base, #ddd); flex: var(--r) 1 calc(var(--r) * 220px); aspect-ratio: var(--r); }
+  @media (max-width: 767px) { .tile { flex-basis: calc(var(--r) * 140px); } }
+
+  /* 로딩 층: 사진 색 덩어리 3개 + 공용 그레인 */
+  .fx { position: absolute; inset: 0; transition: opacity 700ms ease; }
+  .swatch { display: none; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 14px; }
+  .swatch span { display: block; height: 100%; }
+  body.show-swatch .swatch { display: flex; }
+  body.mode-mist .blob { background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 62%, transparent) 30%, color-mix(in srgb, var(--c) 26%, transparent) 62%, transparent 100%) !important; filter: blur(10cqw) !important; opacity: .88; }
+  .blob { position: absolute; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 70%, transparent) 40%, transparent 100%); filter: blur(var(--soften, 6px));
+    animation: drift var(--d) ease-in-out var(--delay) infinite alternate; will-change: transform; }
+  @keyframes drift {
+    0%   { transform: translate(-50%, -50%) translate(var(--x0), var(--y0)) rotate(var(--ang)) scale(var(--s0)); }
+    50%  { transform: translate(-50%, -50%) translate(var(--x1), var(--y1)) rotate(calc(var(--ang) + var(--r1))) scale(var(--s1), var(--s0)); }
+    100% { transform: translate(-50%, -50%) rotate(var(--ang)) scale(var(--s0)); }
+  }
+  .grain { position: absolute; inset: -50%; background-image: var(--noise); background-size: 180px 180px; mix-blend-mode: soft-light; opacity: .75; pointer-events: none; }
+  body.grain-move .grain { animation: grain 1s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-7%,4%)} 40%{transform:translate(5%,-6%)} 60%{transform:translate(-4%,-3%)} 80%{transform:translate(6%,5%)} 100%{transform:translate(0,0)} }
+
+  /* 사진과 걷힘 */
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.04); transition: opacity 700ms ease, transform 900ms cubic-bezier(.2,.7,.2,1), filter 900ms ease; }
+  body.reveal-blur .tile img { filter: blur(18px); }
+  .tile.loaded img { opacity: 1; transform: scale(1); filter: none; }
+  .tile.loaded .fx { opacity: 0; }
+  .tile.instant img, .tile.instant .fx { transition: none; }
+
+  @media (prefers-reduced-motion: reduce) { .blob, .grain { animation: none !important; } .tile img { transform: none; transition: opacity 200ms ease; } }
+  body.reduced .blob, body.reduced .grain { animation: none !important; }
+</style></head>
+<body class="grain-move mode-mist">
+<div class="bar">
+  <button id="replay">다시 재생</button>
+  <button id="hold" aria-pressed="false">로딩 상태로 멈춤</button>
+  <span class="sep"></span>
+  <button data-reveal="fade" aria-pressed="true">걷힘: 투명도·확대</button>
+  <button data-reveal="blur" aria-pressed="false">걷힘: 흐림 풀기</button>
+  <span class="sep"></span>
+  <button id="grainMove" aria-pressed="true">그레인 움직임</button>
+  <button id="reduced" aria-pressed="false">동작 줄이기</button>
+  <span class="sep"></span>
+  <button id="mode" aria-pressed="true">모양: 안개(v4)</button>
+  <span class="sep"></span>
+  <button id="soft" aria-pressed="true">색: 부드럽게</button>
+  <button id="swatch" aria-pressed="false">뽑은 색 보기</button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const DATA = __DATA__;
+
+// 공용 그레인 텍스처 한 장(SVG feTurbulence)
+const noise = `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.2 -.6'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`)}")`;
+document.documentElement.style.setProperty('--noise', noise);
+
+// id로 고정되는 난수
+function rng(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+
+// 색 뽑기 v2 — 실제 사진(저장 시점 가정, 여기선 썸네일)에서 캡션 띠를 빼고 OKLab k-평균(8개)
+// → 면적·채도·서로 다름을 함께 보고 4~5색 선택. 색마다 사진 속 평균 위치·면적을 같이 기록해 덩어리를 그 자리에 둔다.
+function toLin(c) { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }
+function fromLin(c) { c = c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055; return Math.round(Math.min(1, Math.max(0, c)) * 255); }
+function rgb2lab(r, g, b) { r = toLin(r); g = toLin(g); b = toLin(b);
+  const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b), m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b), s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+  return [.2104542553*l + .7936177850*m - .0040720468*s, 1.9779984951*l - 2.4285922050*m + .4505937099*s, .0259040371*l + .7827717662*m - .8086757660*s]; }
+function lab2rgb(L, a, b) { const l = (L + .3963377774*a + .2158037573*b) ** 3, m = (L - .1055613458*a - .0638541728*b) ** 3, s = (L - .0894841775*a - 1.2914855480*b) ** 3;
+  return [fromLin(4.0767416621*l - 3.3077115913*m + .2309699292*s), fromLin(-1.2684380046*l + 2.6097574011*m - .3413193965*s), fromLin(-.0041960863*l - .7034186147*m + 1.7076147010*s)]; }
+const STRIP = .1; // 캡션 띠 비율(실제 구현은 저장 시점에 정확한 값을 안다)
+// v3 — 색(8묶음) + 그 색이 사진 속에서 실제로 차지한 '이어진 영역'을 찾아 타원(중심·크기·기울기)으로 근사
+function analyze(img) {
+  const W = 48, H = Math.max(8, Math.round(W * img.naturalHeight / img.naturalWidth * (1 - STRIP)));
+  const fullH = Math.round(W * img.naturalHeight / img.naturalWidth);
+  const c = document.createElement('canvas'); c.width = W; c.height = fullH;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, fullH);
+  const d = g.getImageData(0, 0, W, H).data, N = W * H, lab = [];
+  for (let i = 0; i < N; i++) lab.push(rgb2lab(d[i*4], d[i*4+1], d[i*4+2]));
+  const dist = (p, q) => (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2;
+  const K = 8, cs = [lab[N >> 1].slice()];
+  while (cs.length < K) { let best = lab[0], bd = -1; for (const p of lab) { const dd = Math.min(...cs.map((q) => dist(p, q))); if (dd > bd) { bd = dd; best = p; } } cs.push(best.slice()); }
+  const lbl = new Int8Array(N);
+  for (let it = 0; it < 12; it++) {
+    const acc = cs.map(() => [0, 0, 0, 0]);
+    lab.forEach((p, i) => { let k = 0, bd = Infinity; cs.forEach((q, j) => { const dd = dist(p, q); if (dd < bd) { bd = dd; k = j; } }); lbl[i] = k; acc[k][0] += p[0]; acc[k][1] += p[1]; acc[k][2] += p[2]; acc[k][3]++; });
+    acc.forEach((a, j) => { if (a[3]) cs[j] = [a[0] / a[3], a[1] / a[3], a[2] / a[3]]; });
+  }
+  // 잡티 정리: 3×3 다수결 두 번
+  let cur = lbl;
+  for (let pass = 0; pass < 2; pass++) {
+    const nx = new Int8Array(N);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const cnt = new Array(K).fill(0);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) cnt[cur[yy * W + xx]]++; }
+      let m = cur[y * W + x]; cnt.forEach((v, k) => { if (v > cnt[m]) m = k; }); nx[y * W + x] = m;
+    }
+    cur = nx;
+  }
+  const area = new Array(K).fill(0); cur.forEach((k) => area[k]++);
+  const base = area.indexOf(Math.max(...area));
+  // 이어진 영역(4방향) → 모멘트로 타원
+  const seen = new Uint8Array(N), regions = [];
+  for (let i = 0; i < N; i++) {
+    if (seen[i] || cur[i] === base) continue;
+    const k = cur[i], stack = [i]; seen[i] = 1; let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    while (stack.length) { const j = stack.pop(), x = j % W, y = (j / W) | 0; n++; sx += x; sy += y; sxx += x*x; syy += y*y; sxy += x*y;
+      for (const [xx, yy] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]) { if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const q = yy * W + xx; if (!seen[q] && cur[q] === k) { seen[q] = 1; stack.push(q); } } }
+    if (n / N < .006) continue;
+    const mx = sx / n, my = sy / n, vxx = sxx / n - mx*mx + 1/12, vyy = syy / n - my*my + 1/12, vxy = sxy / n - mx*my;
+    const tr = (vxx + vyy) / 2, det = Math.sqrt(Math.max(0, ((vxx - vyy) / 2) ** 2 + vxy * vxy));
+    const l1 = tr + det, l2 = Math.max(.25, tr - det), ang = Math.atan2(l1 - vxx, vxy || 1e-6) * 180 / Math.PI;
+    const ch = Math.hypot(cs[k][1], cs[k][2]);
+    regions.push({ k, frac: n / N, cx: (mx + .5) / W, cy: (my + .5) / H, // 타원 반지름의 2배(≈2σ) → 칸 대비 비율
+      rw: 2.2 * Math.sqrt(l1) / W, rh: 2.2 * Math.sqrt(l2) / W, ang: Math.abs(vxy) < 1e-6 ? (vxx >= vyy ? 0 : 90) : ang, score: n / N * (1 + ch * 5) });
+  }
+  regions.sort((a, b) => b.score - a.score);
+  const mist = [];
+  for (let k = 0; k < K; k++) {
+    if (k === base) continue;
+    let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for (let i = 0; i < N; i++) if (cur[i] === k) { const x = i % W, y = (i / W) | 0; n++; sx += x; sy += y; sxx += x*x; syy += y*y; sxy += x*y; }
+    if (n / N < .008) continue;
+    const mx = sx / n, my = sy / n, vxx = sxx / n - mx*mx + 1/12, vyy = syy / n - my*my + 1/12, vxy = sxy / n - mx*my;
+    const tr = (vxx + vyy) / 2, det = Math.sqrt(Math.max(0, ((vxx - vyy) / 2) ** 2 + vxy * vxy));
+    let l1 = tr + det, l2 = Math.max(.25, tr - det);
+    if (l1 / l2 > 2.25) l2 = l1 / 2.25; // 길쭉함 최대 1.5:1 — 도형 느낌 빼기
+    const ang = Math.abs(vxy) < 1e-6 ? (vxx >= vyy ? 0 : 90) : Math.atan2(l1 - vxx, vxy) * 180 / Math.PI;
+    const ch = Math.hypot(cs[k][1], cs[k][2]);
+    const clamp = (v) => Math.min(.9, Math.max(.42, v));
+    mist.push({ k, frac: n / N, cx: (mx + .5) / W, cy: (my + .5) / H, rw: clamp(1.6 * Math.sqrt(l1) / W), rh: clamp(1.6 * Math.sqrt(l2) / W), ang, score: Math.sqrt(n / N) * (.15 + ch * 8) });
+  }
+  mist.sort((a, b) => b.score - a.score);
+  const css = (k, soft, lift = 0, boost = 1) => { let [L, a, b] = cs[k]; if (soft) L = .35 + .62 * L; L = L + (1 - L) * lift; a *= boost; b *= boost; return `rgb(${lab2rgb(L, a, b).join(' ')})`; };
+  return { base, css, regions: regions.slice(0, 7), mist: mist.slice(0, 5), aspect: W / H, swatches: area.map((n, k) => ({ k, w: n / N })).filter((s) => s.w > .01).sort((a, b) => b.w - a.w) };
+}
+
+const grid = document.getElementById('grid');
+let timers = [];
+function build() {
+  timers.forEach(clearTimeout); timers = [];
+  grid.textContent = '';
+  for (const item of DATA) {
+    const tile = document.createElement('div'); tile.className = 'tile';
+    tile.style.setProperty('--r', (item.w / item.h).toFixed(4));
+    const fx = document.createElement('div'); fx.className = 'fx';
+    const r = rng(item.id);
+    const src = new Image();
+    src.onload = () => {
+      const an = analyze(src);
+      const mistMode = document.body.classList.contains('mode-mist');
+      tile.style.setProperty('--base', an.css(an.base, soft, mistMode ? .3 : 0, mistMode ? 1.9 : 1));
+      for (const rg of (mistMode ? an.mist : an.regions)) {
+        const b = document.createElement('div'); b.className = 'blob';
+        // 폭 기준 비율 → 칸 % (높이는 칸 비율로 환산), 흐림 여유로 1.35배
+        const w = rg.rw * 2 * 135, h = rg.rh * 2 * 135 * an.aspect;
+        const v = (n) => `${((r() - .5) * n).toFixed(1)}%`;
+        b.style.cssText = `left:${(rg.cx * 100).toFixed(1)}%;top:${(rg.cy * 100).toFixed(1)}%;width:${w.toFixed(1)}%;height:${h.toFixed(1)}%;--ang:${rg.ang.toFixed(0)}deg;--c:${an.css(rg.k, soft, mistMode ? .08 : 0, mistMode ? 2.7 : 1)};--x0:${v(mistMode ? 40 : 10)};--y0:${v(mistMode ? 40 : 10)};--x1:${v(mistMode ? 55 : 14)};--y1:${v(mistMode ? 55 : 14)};--s0:${(.94 + r() * .06).toFixed(2)};--s1:${(mistMode ? 1.15 + r() * .2 : 1.03 + r() * .08).toFixed(2)};--r1:${((r() - .5) * (mistMode ? 70 : 16)).toFixed(0)}deg;--d:${((mistMode ? 6 : 6) + r() * 5).toFixed(1)}s;--delay:${(-r() * 10).toFixed(1)}s`;
+        fx.appendChild(b);
+      }
+      const gr = document.createElement('div'); gr.className = 'grain'; fx.appendChild(gr);
+      const sw = document.createElement('div'); sw.className = 'swatch';
+      for (const s of an.swatches) { const el = document.createElement('span'); el.style.background = an.css(s.k, false); el.style.flexGrow = s.w; sw.appendChild(el); }
+      tile.appendChild(sw);
+    };
+    src.src = item.t;
+    tile.appendChild(fx);
+    grid.appendChild(tile);
+    if (hold) continue;
+    // 실제 로딩 시간 대신 1.5~5초 뒤 썸네일을 받기 시작한다
+    timers.push(setTimeout(() => {
+      const img = new Image(); img.alt = '';
+      img.onload = () => { img.decode().catch(() => {}).then(() => { tile.appendChild(img); requestAnimationFrame(() => requestAnimationFrame(() => tile.classList.add('loaded'))); }); };
+      img.src = item.t;
+    }, 1500 + r() * 3500));
+  }
+}
+let hold = false; let soft = true;
+document.getElementById('replay').onclick = build;
+document.getElementById('hold').onclick = (e) => { hold = !hold; e.currentTarget.setAttribute('aria-pressed', hold); build(); };
+document.querySelectorAll('[data-reveal]').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('[data-reveal]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  document.body.classList.toggle('reveal-blur', b.dataset.reveal === 'blur'); build();
+});
+document.getElementById('grainMove').onclick = (e) => { const on = document.body.classList.toggle('grain-move'); e.currentTarget.setAttribute('aria-pressed', on); };
+document.getElementById('reduced').onclick = (e) => { const on = document.body.classList.toggle('reduced'); e.currentTarget.setAttribute('aria-pressed', on); };
+document.getElementById('mode').onclick = (e) => { const on = document.body.classList.toggle('mode-mist'); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? '모양: 안개(v4)' : '모양: 사진 따라(v3)'; build(); };
+document.getElementById('soft').onclick = (e) => { soft = !soft; e.currentTarget.setAttribute('aria-pressed', soft); e.currentTarget.textContent = soft ? '색: 부드럽게' : '색: 원래 색'; build(); };
+document.getElementById('swatch').onclick = (e) => { const on = document.body.classList.toggle('show-swatch'); e.currentTarget.setAttribute('aria-pressed', on); };
+build();
+</script>
+</body></html>
