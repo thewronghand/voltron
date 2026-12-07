@@ -71,6 +71,7 @@ voltron-personal/
   bootstrap/             ← 하네스 진화 메타원칙
   guides/
     git-workflow.md      ← 공통 git 전략 (main/develop/feat)
+    claude-project-setup.md ← Claude 프로젝트(코디네이터·스레드)로 개인 프로젝트를 돌릴 때 첫 세팅
   .claude/
     agents/reviewer.md   ← 공통 에이전트
     commands/ralph.md    ← 공통 커맨드
