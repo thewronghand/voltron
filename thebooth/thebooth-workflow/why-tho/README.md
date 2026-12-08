@@ -28,6 +28,7 @@
 | [job-stream.md](job-stream.md) | 작업 진행 연결 |
 | [a11y-announcements.md](a11y-announcements.md) | 스크린 리더 알림 범위 |
 | [panel-separator-save.md](panel-separator-save.md) | 편집기 패널 크기 저장 |
+| [window-fit.md](window-fit.md) | 작은 창(준비·폴더) 높이를 내용에 맞추기 |
 | [taste-panel.md](taste-panel.md) | 맛보기(만들기 전 20초 미리 듣기) |
 | [mixer-key.md](mixer-key.md) | 믹서·키·가이드 |
 | [editor-playback.md](editor-playback.md) | 탐색 바·모니터 |
