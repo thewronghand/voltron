@@ -1,0 +1,102 @@
+# git archive 3112a02 | tar -x; tokei 15.0.0
+# tokei -e baseline -e golden -e docs -e tools/load -e '*.md' -e '*.json' -e '*.yaml' -e 'bun.lock' .   (Chapter 2/3 method, unchanged)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Language              Files        Lines         Code     Comments       Blanks
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Bazel                    21         1994         1586          219          189
+ CSS                       3           64           39           14           11
+ JavaScript                1          209          150           53            6
+ Rust                      1          113           98            8            7
+ Shell                     9         1081          729          294           58
+ TSX                      12          376          283           49           44
+ TypeScript               84         6716         5830          526          360
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Total                   131        10553         8715         1163          675
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# per language physical lines, *.test.ts(x) split (python3 -I loc.py tokei.json):
+## ch4 3112a02
+{"Bazel": 1994, "CSS": 64, "JavaScript": 209, "Rust": 113, "Shell": 1081, "TSX": 376, "TypeScript": 3974} nontest 7811 test 2742 testFiles 31
+## ch3 merge fec8705 (Chapter 4's starting point; ch3 commits after 27d8791 changed eslint.config.js, tools/ and tests)
+{"CSS": 64, "Dockerfile": 101, "JavaScript": 209, "Rust": 113, "Shell": 331, "TSX": 376, "TypeScript": 3251} nontest 4445 test 2616 testFiles 27
+## ch3 measured 27d8791 (reproduces README 4,342 + 2,562)
+{"CSS": 64, "Dockerfile": 101, "JavaScript": 142, "Rust": 113, "Shell": 331, "TSX": 376, "TypeScript": 3215} nontest 4342 test 2562 testFiles 27
+
+# Bazel (Starlark) files, counted as code (tokei language Bazel: .bazel, .bzl):
+Bazel 246 ./services/button-worker/BUILD.bazel
+Bazel 240 ./tools/next_app.bzl
+Bazel 203 ./tools/image.bzl
+Bazel 167 ./MODULE.bazel
+Bazel 140 ./tools/BUILD.bazel
+Bazel 138 ./services/BUILD.bazel
+Bazel 113 ./services/design-system/BUILD.bazel
+Bazel 105 ./BUILD.bazel
+Bazel 82 ./tools/next_build_secret.bzl
+Bazel 78 ./services/portal-next/BUILD.bazel
+Bazel 73 ./tools/defs.bzl
+Bazel 72 ./services/api-edge/BUILD.bazel
+Bazel 53 ./infra/envoy/BUILD.bazel
+Bazel 45 ./services/ingest/BUILD.bazel
+Bazel 40 ./services/hierarchy/BUILD.bazel
+Bazel 39 ./services/kernel/BUILD.bazel
+Bazel 39 ./services/interactions/BUILD.bazel
+Bazel 39 ./services/counter/BUILD.bazel
+Bazel 39 ./services/button/BUILD.bazel
+Bazel 33 ./services/settlement/BUILD.bazel
+Bazel 10 ./platforms/BUILD.bazel
+#  BUILD.bazel 16 files 1,229 + MODULE.bazel 167 + .bzl 4 files 598 = 1,994
+
+# Shell (non-test):
+Shell 330 ./infra/up.sh
+Shell 191 ./tools/image-layer.sh
+Shell 144 ./tools/determinism.sh
+Shell 120 ./tools/next-stale-inputs.sh
+Shell 119 ./tools/next-app-tree.sh
+Shell 72 ./tools/pnpm-lock.sh
+Shell 67 ./tools/next-build.sh
+Shell 20 ./tools/next-build-inputs.sh
+Shell 18 ./infra/down.sh
+
+# per-file changes vs ch3 27d8791 (physical lines)
+  Shell        +17   313 ->   330 ./infra/up.sh
+  Dockerfile  -101   101 ->     0 ./services/Dockerfile
+  TypeScript    +3    18 ->    21 ./services/api-edge/next.config.ts
+  JavaScript   +67   142 ->   209 ./services/eslint.config.js
+  TypeScript    +3    13 ->    16 ./services/kernel/src/patch-kafkajs.ts
+  TypeScript    +3    20 ->    23 ./services/portal-next/next.config.ts
+  TypeScript    +7     0 ->     7 ./tools/baseline-fixtures.ts
+  TypeScript   -19    19 ->     0 ./tools/build-http1-guard.ts
+  TypeScript  +135     0 ->   135 ./tools/ca-certificates.ts
+  TypeScript  +111     0 ->   111 ./tools/determinism-diff.ts
+  Shell       +144     0 ->   144 ./tools/determinism.sh
+  TypeScript   +79     0 ->    79 ./tools/dpkg-status.ts
+  TypeScript   +11     0 ->    11 ./tools/http1-guard-yaml.ts
+  Shell       +191     0 ->   191 ./tools/image-layer.sh
+  TypeScript   +31     0 ->    31 ./tools/kafkajs-patch.test.ts
+  TypeScript   +40   102 ->   142 ./tools/lint-gate.test.ts
+  TypeScript   +38     0 ->    38 ./tools/lockfiles.test.ts
+  TypeScript  +295     0 ->   295 ./tools/lockfiles.ts
+  Shell       +119     0 ->   119 ./tools/next-app-tree.sh
+  Shell        +20     0 ->    20 ./tools/next-build-inputs.sh
+  TypeScript   +36     0 ->    36 ./tools/next-build-keys.test.ts
+  TypeScript   +31     0 ->    31 ./tools/next-build-keys.ts
+  TypeScript   +64     0 ->    64 ./tools/next-build-pins.ts
+  Shell        +67     0 ->    67 ./tools/next-build.sh
+  Shell       +120     0 ->   120 ./tools/next-stale-inputs.sh
+  TypeScript   +14   121 ->   135 ./tools/parity.test.ts
+  TypeScript   +27   702 ->   729 ./tools/parity.ts
+  Shell        +72     0 ->    72 ./tools/pnpm-lock.sh
+  TypeScript    +9   282 ->   291 ./tools/raw-http.ts
+  TypeScript   +21     0 ->    21 ./tools/shellcheck.test.ts
+
+# not counted by the method (tokei does not know them, or -e excludes them):
+      12 services/patches/kafkajs@2.2.4.patch
+      25 tools/aspect_rules_js-recursive-readdir.patch
+      16 .bazelrc
+       1 .bazelversion
+      14 .bazelignore
+      19 services/pnpm-workspace.yaml
+    4364 services/pnpm-lock.yaml
+    1056 services/bun.lock
+     715 MODULE.bazel.lock
+    6222 total

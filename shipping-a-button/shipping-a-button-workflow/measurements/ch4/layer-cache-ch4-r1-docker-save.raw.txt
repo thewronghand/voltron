@@ -1,0 +1,9 @@
+dockersave ingest 82480640
+dockersave hierarchy 81218560
+dockersave settlement 81218560
+dockersave button 81218560
+dockersave counter 81218560
+dockersave interactions 81218560
+dockersave portal-next 98678784
+dockersave api-edge 98714624
+dockersave button-worker 80767488

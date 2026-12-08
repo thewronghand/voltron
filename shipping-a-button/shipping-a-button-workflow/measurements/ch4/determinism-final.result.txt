@@ -1,0 +1,20 @@
+Chapter 4 final deterministic build gate (tools/determinism.sh) at 3112a02, clean tree, 2026-12-08 15:10-15:16 KST
+work directory scratchpad/final/det (digest lists kept: run1/2/3.digests.txt)
+determinism: run 1 vs run 2: 11 / 11 artifacts with the same digest (/private/tmp/claude-501/s/980738414991/scratchpad/final/det)
+determinism: run 1 vs run 3: 11 / 11 artifacts with the same digest (/private/tmp/claude-501/s/980738414991/scratchpad/final/det)
+EXIT=0
+times: run 1: 49 s;run 2: 49 s;run 3 (test first): 167 s;  (load average 7-24 during the run; r2: 33 / 30 / 95 s)
+digests (run 1):
+  api-edge sha256:fd53bade235b85e7b04c926632a58e5c25f074dc96f54fa3808fe4ca753d9762
+  button sha256:92e0c093803db86a8e4d3b2780b47df00a1987c14a54bdba25083c4bd497b360
+  button-worker sha256:7f599ad2ebfea78cc0889b64f6946021b965f23d2638631d07d87b869bcd93c4
+  counter sha256:43bb07dd5a4235bad514e8555c71311e5a42bf6f56ea3e0c116506cecdfe3a2e
+  hierarchy sha256:e83cb6c4563ea86a0a59d516789e7b2f519ee10f704a88edf155c427e1e06650
+  ingest sha256:e0996e566da3badd438138350f4b7b21880519549b471c5fb85b0be885f76b80
+  interactions sha256:81ba5213354d2a2c8ff10eb6de784380b031828074f652d092c6c5d0b40f9641
+  portal-next sha256:a99f747a9a1b2a7016108cc884aa3494080d4e9fbcbca0e4d0c5183793e21394
+  settlement sha256:3c810737262d6118c8dd29964dbb24554f8be40b90de420eb039c81aec8d3348
+  http1_guard_wasm sha256:78e1b1669fcba1a23a9701d2f90482064388c9a90f164e997b6708fb0ad1a4fa
+  http1_guard_yaml sha256:c4d5938c5259d53bd8f2a3fd94e55da15c42fdc7e996da57dc0ff8ed641d51fd
+vs 020f7d6 (r2): only portal-next and api-edge changed (review r3 nit 4 removed rules_js's patch from the Next input digest); the other 7 images, the Wasm and the YAML are the same
+flags now: --disk_cache= --remote_cache= on every build and test (review r3 minor 1)

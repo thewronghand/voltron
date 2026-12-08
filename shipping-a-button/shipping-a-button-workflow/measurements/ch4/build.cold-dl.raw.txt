@@ -1,0 +1,6 @@
+cold-dl 1 16:01:39 load=[10.07 7.77 8.06] disk_free=25GiB
+cold-dl 1 620.762 s EXIT=0 server_rss_peak=392MiB
+cold-dl 2 16:12:06 load=[6.69 6.97 7.58] disk_free=24GiB
+cold-dl 2 542.069 s EXIT=0 server_rss_peak=440MiB
+cold-dl 3 16:21:12 load=[4.92 5.72 6.54] disk_free=25GiB
+cold-dl 3 152.032 s EXIT=0 server_rss_peak=540MiB

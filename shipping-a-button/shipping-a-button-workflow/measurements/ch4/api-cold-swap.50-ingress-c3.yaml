@@ -1,0 +1,82 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: chapter-1
+  namespace: acme
+spec:
+  selector: { istio: ingressgateway }
+  servers:
+    - port: { number: 80, name: http, protocol: HTTP }
+      hosts: ["*"]
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: chapter-1
+  namespace: acme
+spec:
+  hosts: ["*"]
+  gateways: [chapter-1]
+  http:
+    # Chapter 2: the statement route alone goes to the workerd Worker, which
+    # forwards to button; button still counts the press.
+    - name: statements
+      match:
+        - uri: { regex: '^/m/M[0-9]{3}/[0-9]{4}-[0-9]{2}\.csv$' }
+      retries: { attempts: 0 }
+      route:
+        - destination: { host: button-worker.acme.svc.cluster.local, port: { number: 8080 } }
+    # Chapter 3: api-edge is a Knative revision (45-api-edge.yaml). Knative's
+    # mesh-only routes bind to sidecars, not to this gateway, so this route
+    # does what net-istio's own gateway routes do: send to the revision's
+    # public Service (whose endpoints are the activator, see the AuthorizationPolicy
+    # api-edge-callers) and name the revision in the two headers the activator reads.
+    - name: api
+      match:
+        - uri: { prefix: /api/ }
+      retries: { attempts: 0 }
+      headers:
+        request:
+          set:
+            Knative-Serving-Namespace: acme
+            Knative-Serving-Revision: api-edge-r4c3
+          # Knative's proxies answer these themselves instead of forwarding:
+          # a K-Network-Probe header, a K-Kubelet-Probe header or a probe
+          # User-Agent (kube-probe/, Knative-Activator-Probe,
+          # Knative-Autoscaling-Probe) would get a probe reply instead of the
+          # API's. Chapter 0 ignores request headers, so drop them here.
+          remove:
+            - k-network-probe
+            - k-network-hash
+            - k-kubelet-probe
+            - user-agent
+      route:
+        - destination: { host: api-edge-r4c3.acme.svc.cluster.local, port: { number: 80 } }
+    - name: beacons
+      match:
+        - uri: { prefix: /i/ }
+      retries: { attempts: 0 }
+      route:
+        - destination: { host: interactions.acme.svc.cluster.local, port: { number: 8080 } }
+    - name: portal
+      retries: { attempts: 0 }
+      route:
+        - destination: { host: portal-next.acme.svc.cluster.local, port: { number: 8080 } }
+---
+# The Worker -> button hop is mesh-internal. Istio's default sidecar retry
+# policy would retry it; a press must have exactly one upstream attempt, as
+# at the gateway.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: button-internal
+  namespace: acme
+spec:
+  hosts: [button.acme.svc.cluster.local]
+  http:
+    - name: button
+      match:
+        - port: 8080
+      retries: { attempts: 0 }
+      route:
+        - destination: { host: button.acme.svc.cluster.local, port: { number: 8080 } }

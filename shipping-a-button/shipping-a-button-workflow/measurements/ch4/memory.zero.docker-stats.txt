@@ -1,0 +1,11 @@
+2026-12-08 15:27:20
+15:27  up 19 days,  5:05, 2 users, load averages: 3.06 9.67 13.09
+api-edge-r4 pods: 0
+shipping-a-button-control-plane 4.422GiB / 11.65GiB 37.94%
+6158540800
+anon 3540627456
+file 2343022592
+inactive_file 1410342912
+               total        used        free      shared  buff/cache   available
+Mem:           11933        4796         502          42        6896        7137
+Swap:              0           0           0

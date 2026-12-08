@@ -1,0 +1,70 @@
+2026-12-08 15:15:06
+15:15  up 19 days,  4:52, 2 users, load averages: 20.98 21.71 16.11
+3112a02
+Starting local Bazel server (9.3.3) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 1 packages loaded
+    currently loading: services/api-edge
+Analyzing: target //services/api-edge:app_tree (6 packages loaded, 6 targets configured)
+Analyzing: target //services/api-edge:app_tree (6 packages loaded, 6 targets configured)
+
+Analyzing: target //services/api-edge:app_tree (89 packages loaded, 16 targets configured)
+
+Analyzing: target //services/api-edge:app_tree (203 packages loaded, 6647 targets configured)
+
+INFO: Analyzed target //services/api-edge:app_tree (203 packages loaded, 6647 targets configured).
+[164 / 221] Extracting npm package caniuse-lite@1.0.30001829; 0s darwin-sandbox ... (10 actions running)
+[215 / 221] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 1s darwin-sandbox ... (2 actions running)
+[216 / 221] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 2s darwin-sandbox
+[217 / 221] [Prepa] Executing genrule //services/api-edge:next_build_inputs
+[217 / 221] Executing genrule //services/api-edge:next_build_inputs; 1s darwin-sandbox
+[218 / 221] [Prepa] Executing genrule //services/api-edge:next_build_keys
+[219 / 221] next build //services/api-edge:next_build; 1s local
+[219 / 221] next build //services/api-edge:next_build; 10s local
+[220 / 221] [Prepa] Laying out the //services/api-edge:app_tree tree
+[220 / 221] Laying out the //services/api-edge:app_tree tree; 1s darwin-sandbox
+INFO: Found 1 target...
+Target //services/api-edge:app_tree up-to-date:
+  /private/var/folders/p1/z3w0rmys1r3b_f__c31hqgp00000gn/T/tmp.TduCqmW4Vx/base/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/services/api-edge/app_tree
+INFO: Elapsed time: 37.797s, Critical Path: 28.59s
+INFO: 213 processes: 109 internal, 103 darwin-sandbox, 1 local.
+INFO: Build completed successfully, 213 total actions
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //services/api-edge:app_tree (1 packages loaded, 0 targets configured)
+Analyzing: target //services/api-edge:app_tree (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //services/api-edge:app_tree (1 packages loaded, 23 targets configured).
+[219 / 222] [Prepa] Executing genrule //services/api-edge:next_build_keys
+[220 / 222] next build //services/api-edge:next_build; 0s local
+[221 / 222] [Prepa] Laying out the //services/api-edge:app_tree tree
+[221 / 222] Laying out the //services/api-edge:app_tree tree; 1s darwin-sandbox
+INFO: Found 1 target...
+Target //services/api-edge:app_tree up-to-date:
+  /private/var/folders/p1/z3w0rmys1r3b_f__c31hqgp00000gn/T/tmp.TduCqmW4Vx/base/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/services/api-edge/app_tree
+INFO: Elapsed time: 15.932s, Critical Path: 15.55s
+INFO: 6 processes: 216 action cache hit, 1 internal, 4 darwin-sandbox, 1 local.
+INFO: Build completed successfully, 6 total actions
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //services/api-edge:app_tree (1 packages loaded, 0 targets configured)
+Analyzing: target //services/api-edge:app_tree (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //services/api-edge:app_tree (1 packages loaded, 22 targets configured).
+[18 / 21] [Prepa] Executing genrule //services/api-edge:next_build_keys
+[19 / 21] next build //services/api-edge:next_build; 0s local
+[19 / 21] next build //services/api-edge:next_build; 10s local
+[20 / 21] [Prepa] Laying out the //services/api-edge:app_tree tree
+[20 / 21] Laying out the //services/api-edge:app_tree tree; 1s darwin-sandbox
+INFO: Found 1 target...
+Target //services/api-edge:app_tree up-to-date:
+  /private/var/folders/p1/z3w0rmys1r3b_f__c31hqgp00000gn/T/tmp.TduCqmW4Vx/base/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/services/api-edge/app_tree
+INFO: Elapsed time: 17.317s, Critical Path: 16.96s
+INFO: 5 processes: 16 action cache hit, 1 internal, 3 darwin-sandbox, 1 local.
+INFO: Build completed successfully, 5 total actions
+next-stale-inputs: the tree after adding and deleting a route equals the first build (1978 entries)
+EXIT=0 (78 s)

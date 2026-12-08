@@ -1,0 +1,16 @@
+2026-12-08 16:26:07
+16:26  up 19 days,  6:03, 2 users, load averages: 3.09 4.50 5.74
+ %CPU COMM
+165.3 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  5.9 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  5.2 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+  5.1 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  4.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)
+2026-12-08 16:26:17
+16:26  up 19 days,  6:04, 2 users, load averages: 3.22 4.48 5.72
+ %CPU COMM
+210.7 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd
+131.4 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 18.2 /usr/libexec/spotlightknowledged.updater
+  7.6 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
+  4.7 /Users/euihyeon/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude

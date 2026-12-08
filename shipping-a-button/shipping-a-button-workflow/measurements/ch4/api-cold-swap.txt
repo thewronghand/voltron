@@ -1,0 +1,19 @@
+# api-edge cold start: Chapter 3 image swap (control), 2026-12-08
+Trigger: api-cold.ch4 median 7.910 s vs Chapter 3's 5.62 s = +41% (over the +-30% rule).
+
+Swap (15:35:59 KST), two objects changed in the running cluster, nothing in the repository:
+- Knative Service api-edge: infra/k8s/45-api-edge.yaml with the revision name api-edge-r4 -> api-edge-r4c3 and the image
+  acme/api-edge:chapter-4 -> acme/api-edge:chapter-3 (api-cold-swap.45-api-edge-c3.yaml). A new image needs a new
+  revision name (the template names its revision). acme/api-edge:chapter-3 (4eb6d900b9268) was already on the kind node.
+- VirtualService chapter-1: infra/k8s/50-ingress.yaml with api-edge-r4 -> api-edge-r4c3 in the activator header and
+  the destination host (api-cold-swap.50-ingress-c3.yaml).
+- kubectl apply both, ksvc Ready, latestCreated = latestReady = api-edge-r4c3, rev image acme/api-edge:chapter-3,
+  GET /api/periods.json 200 on the first try.
+- Measured: api-cold.sh ch3img api-edge-r4c3 (same script, same five-sample procedure).
+
+Revert (15:45:48 KST):
+- kubectl apply -f infra/k8s/45-api-edge.yaml -f infra/k8s/50-ingress.yaml (the committed files). Knative reused the
+  existing revision api-edge-r4 (same name, same spec): ksvc generation 6, latestCreated = latestReady = api-edge-r4,
+  template image acme/api-edge:chapter-4. VirtualService header and host back to api-edge-r4.
+- kubectl delete rev api-edge-r4c3 (made by this swap); its pod terminated. Revisions left: r1-r4 as before.
+- Then a second chapter-4 set (api-cold.ch4b) and parity (t8-parity-after-swap.log).

@@ -1,0 +1,19 @@
+warm: build 0.667 s, all nine archives 766,687,744 B
+warm2: build 0.648 s, all nine archives 766,687,744 B
+src: build 4.335 s, all nine archives 766,687,744 B
+  images changed 6 / 9: ingest hierarchy settlement button counter interactions
+  layers changed 6 (summed over images), distinct new layers 1, 93,318 B
+  archives of the changed images 488,542,208 B
+dep: build 40.166 s, all nine archives 766,687,744 B
+  images changed 8 / 9: ingest hierarchy settlement button counter interactions portal-next api-edge
+  layers changed 10 (summed over images), distinct new layers 4, 22,346,565 B
+  archives of the changed images 685,925,376 B
+
+Notes (review r1, b6e7cb0; our layers now gzip -6 via the pinned zstd, deterministic)
+- Same script and states as layer-cache-ch4.sh at 859a31e; one warm run each, not a median.
+- docker save of the nine loaded images (what up.sh pipes to kind): 766,734,336 B
+  (layer-cache-ch4-r1-docker-save.raw.txt), vs the oci_load tarballs 766,687,744 B.
+  Before: 1,028,547,072 B (uncompressed layers). Chapter 3: 771,096,064 B.
+- up.sh still sends all nine every run and twice (host->Docker, Docker->kind).
+- src new layer 93,318 B gzip (was 343,040 raw). dep new layers 22,346,565 B gzip (was 70,695,936 raw).
+- Build times now include gzip compression of changed layers (src 4.3 s, dep 40.2 s; before 1.5 s, 10.9 s).

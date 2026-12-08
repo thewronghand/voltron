@@ -1,0 +1,13 @@
+# Bazel server (JVM) memory, Chapter 4 at 3112a02; Bazel 9.3.3, default JVM flags (max heap = 1/4 of 24 GiB host RAM)
+# RSS = ps rss of the process named bazel(shipping-a-button-code); heap = bazel info used/committed/max-heap-size
+## during builds (build.sh samples RSS every second; build.*.raw.txt)
+warm  (5 runs, server already up):        peak 581 / 656 / 665 / 671 / 672 MiB
+cold  (expunge, repo cache kept):         peak 521 / 523 / 510 MiB
+cold-extract (contents cache emptied):    peak 585 / 585 / 547 MiB
+cold-dl (whole repository cache emptied): peak 392 / 440 / 540 MiB
+## at rest
+earlier (15:5x, fresh server after build //:images): RSS 425 MiB; heap used 201 MB, committed 297 MB, max 6,442 MB;
+  used 129 MB after a GC; RSS 500 MiB right after that info call
+earlier, after a cached `bazel test //...` on the same server: RSS 638 MiB; heap used 219 MB, committed 490 MB
+16:24 after cold-dl run 3 (fresh server, build //:images with every download): RSS 202 MiB idle; heap used 121 MB, committed 327 MB, max 6,442 MB; RSS 241 MiB after the info call
+# macOS compresses idle pages, so RSS at rest moves with time since the last command; peaks during builds are the comparable figure

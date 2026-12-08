@@ -1,0 +1,36 @@
+== Chapter 3 (fec8705 Dockerfile, docker build, layer sizes gzip) ==
+warm: build 3.249 s, all nine archives 771,096,064 B
+warm2: build 3.129 s, all nine archives 771,096,064 B
+src: build 15.335 s, all nine archives 771,096,064 B
+  images changed 8 / 9: ingest hierarchy settlement button counter interactions portal-next api-edge
+  layers changed 20 (summed over images), distinct new layers 20, 43,125,077 B
+  archives of the changed images 687,880,192 B
+dep: build 160.949 s, all nine archives 771,096,064 B
+  images changed 8 / 9: ingest hierarchy settlement button counter interactions portal-next api-edge
+  layers changed 26 (summed over images), distinct new layers 26, 56,212,879 B
+  archives of the changed images 687,880,192 B
+
+== Chapter 4 (859a31e, bazel build //:images, our layers uncompressed tar) ==
+warm: build 0.375 s, all nine archives 1,028,547,072 B
+warm2: build 0.338 s, all nine archives 1,028,547,072 B
+src: build 1.545 s, all nine archives 1,028,547,072 B
+  images changed 6 / 9: ingest hierarchy settlement button counter interactions
+  layers changed 6 (summed over images), distinct new layers 1, 343,040 B
+  archives of the changed images 565,362,688 B
+dep: build 10.913 s, all nine archives 1,028,547,072 B
+  images changed 8 / 9: ingest hierarchy settlement button counter interactions portal-next api-edge
+  layers changed 10 (summed over images), distinct new layers 4, 70,695,936 B
+  archives of the changed images 833,719,296 B
+
+Notes
+- archives: Chapter 3 = docker save | wc -c (what up.sh pipes to ctr import). Chapter 4 = oci_load tarball.tar,
+  which bazel run :image_load sends to Docker; docker save of the loaded image is the same size
+  (hierarchy 93,138,432 tarball vs 93,143,552 docker save), so up.sh sends it twice (host->Docker, Docker->kind).
+- up.sh loads all nine images every run, so its kind transfer is the "all nine" figure whatever changed.
+- Chapter 4 our layers are uncompressed: summed over the nine images 368,860,160 B raw, 106,969,264 B with gzip -6
+  (261,890,896 B more). All nine with gzipped layers would be about 766.7 MB vs Chapter 3's 771.1 MB.
+  src new layer: 343,040 B raw (93,109 B gzip). dep new layers: runtime node_modules 13,853,696, Next node_modules
+  53,630,976, portal-next app 1,562,624, api-edge app 1,648,640 (the app layers move because the Next build ID is
+  derived from inputs that include pnpm-lock.yaml).
+- Chapter 4 times exclude oci_load's tarball (up.sh builds it in bazel run). Chapter 3 times are the nine docker builds.
+- dep Chapter 4 time includes re-reading pnpm-lock.yaml (bazel query) and the label edit in tools/defs.bzl.

@@ -1,0 +1,10 @@
+warm 1 15:57:16 load=[5.31 4.78 7.44] disk_free=20GiB
+warm 1 .409 s EXIT=0 server_rss_peak=581MiB
+warm 2 15:57:17 load=[5.31 4.78 7.44] disk_free=20GiB
+warm 2 .356 s EXIT=0 server_rss_peak=656MiB
+warm 3 15:57:18 load=[5.31 4.78 7.44] disk_free=20GiB
+warm 3 .344 s EXIT=0 server_rss_peak=665MiB
+warm 4 15:57:18 load=[5.31 4.78 7.44] disk_free=20GiB
+warm 4 .336 s EXIT=0 server_rss_peak=671MiB
+warm 5 15:57:19 load=[5.31 4.78 7.44] disk_free=20GiB
+warm 5 .588 s EXIT=0 server_rss_peak=672MiB

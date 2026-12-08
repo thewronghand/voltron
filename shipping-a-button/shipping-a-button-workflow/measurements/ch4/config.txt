@@ -1,0 +1,80 @@
+# config lines at 3112a02 (wc -l), Chapter 3 method (ch2 note 13) + Chapter 4's new files counted apart
+## hand-written YAML (the same 15 files as Chapter 3; only image tags and the api-edge revision name changed, no line count changed)
+      59 infra/istio.yaml
+      13 infra/k8s/00-namespaces.yaml
+      64 infra/k8s/05-identities.yaml
+     229 infra/k8s/10-data.yaml
+      48 infra/k8s/15-kafka-volume-migration.yaml
+     189 infra/k8s/20-mesh.yaml
+     207 infra/k8s/25-authorization.yaml
+      31 infra/k8s/30-ingest.yaml
+      18 infra/k8s/35-transition.yaml
+     340 infra/k8s/40-services.yaml
+      68 infra/k8s/45-api-edge.yaml
+      82 infra/k8s/50-ingress.yaml
+      14 infra/kind.yaml
+     149 infra/knative/kustomization.yaml
+       9 infra/mtls.yaml
+    1520 total
+## vendored Knative release YAML (unchanged)
+     667 infra/knative/release/net-istio-v1.23.0.yaml
+    9564 infra/knative/release/serving-core-v1.23.1.yaml
+    6719 infra/knative/release/serving-crds-v1.23.1.yaml
+   16950 total
+## ch2 non-YAML config (next.config.ts gained generateBuildId in Chapter 4)
+      23 services/portal-next/next.config.ts
+      21 services/api-edge/next.config.ts
+      27 services/button-worker/config.capnp
+      71 total
+## ch3 non-YAML config (not in the §9 figure; eslint.config.js grew in Chapter 3's later commits: 142 at 27d8791, 209 at fec8705; main.ts gained disableProjectJson)
+     209 services/eslint.config.js
+      13 services/design-system/.storybook/main.ts
+       8 services/design-system/.storybook/preview.ts
+     230 total
+## new in Chapter 4: YAML
+      19 services/pnpm-workspace.yaml
+## new in Chapter 4: Bazel settings (non-Starlark)
+      16 .bazelrc
+       1 .bazelversion
+      14 .bazelignore
+      31 total
+## new in Chapter 4: Starlark (also counted as code in loc.txt)
+     167 MODULE.bazel
+    1229 BUILD.bazel (16 files)
+      73 ./tools/defs.bzl
+     203 ./tools/image.bzl
+     240 ./tools/next_app.bzl
+      82 ./tools/next_build_secret.bzl
+     598 total
+## machine-local, git-ignored, not counted: .bazelrc.user (output_user_root, repository cache)
+## lockfiles (not counted, as bun.lock never was)
+    1056 services/bun.lock
+    4364 services/pnpm-lock.yaml
+     715 MODULE.bazel.lock
+    6135 total
+## patches (not configuration, not counted by tokei)
+      12 services/patches/kafkajs@2.2.4.patch
+      25 tools/aspect_rules_js-recursive-readdir.patch
+      37 total
+## longest line per file (bytes, awk length), top
+28754 ./infra/k8s/20-mesh.yaml
+505 ./infra/knative/release/serving-core-v1.23.1.yaml
+391 ./services/pnpm-lock.yaml
+270 ./infra/knative/release/serving-crds-v1.23.1.yaml
+209 ./services/button-worker/BUILD.bazel
+161 ./MODULE.bazel
+160 ./services/eslint.config.js
+149 ./infra/knative/release/net-istio-v1.23.0.yaml
+142 ./tools/next_app.bzl
+139 ./tools/image.bzl
+136 ./infra/envoy/BUILD.bazel
+119 ./infra/k8s/10-data.yaml
+
+## sums
+Chapter 3 method, same files: YAML 18,470 (18 files) + next.config.ts 23 + 21 + config.capnp 27 = 18,541; hand-written 1,520 + 71 = 1,591
+  (Chapter 3: 18,535, hand-written 1,585; the +6 are generateBuildId in the two next.config.ts)
+with pnpm-workspace.yaml (YAML, new): 18,560 (18,489 YAML); hand-written 1,610
+ch3 non-YAML (eslint 209 + storybook 13 + 8 = 230): hand-written 1,821 without Chapter 4's new files
+Chapter 4 new: pnpm-workspace.yaml 19 + .bazelrc 16 + .bazelversion 1 + .bazelignore 14 + Starlark 1,994 = 2,044 (Starlark alone 1,994; the rest 50)
+hand-written total with everything: 1,821 + 2,044 = 3,865
+lockfiles: bun.lock 1,056 + pnpm-lock.yaml 4,364 + MODULE.bazel.lock 715 = 6,135

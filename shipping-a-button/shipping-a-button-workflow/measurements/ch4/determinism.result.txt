@@ -1,0 +1,8 @@
+Chapter 4 T6 deterministic build gate (tools/determinism.sh), commit 859a31e (gate script fixed in 52140fd, same digests)
+same digest: 11 / 11 (9 images, http1_guard_wasm, http1_guard_yaml) — EXIT 0
+runs: before commit 2 builds (22 s / 21 s), at 859a31e 2 builds (23 s / 31 s), at 52140fd 2 builds; all six give identical digests
+cold = new empty --output_base each run, repository cache kept (downloads pinned by hash, not repeated)
+Chapter 3 starting point (T1): 0 / 9 images; Chapter 4 before T6 (T5): 7 / 9 images
+mutation (Math.random seeded from Date.now()): 10 / 11, EXIT 1; first difference portal-next app layer,
+  .next/server/app/m/[mid].segments/_full.segment.rsc and [mid]/[period].segments/_full.segment.rsc (sha256)
+Storybook static (not deployed, not in the gate): 31 files identical across bazel clean + rebuild; project.json no longer written

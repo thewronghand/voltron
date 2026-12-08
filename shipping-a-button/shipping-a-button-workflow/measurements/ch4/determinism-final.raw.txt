@@ -1,0 +1,319 @@
+2026-12-08 15:09:26
+15:09  up 19 days,  4:47, 2 users, load averages: 12.46 12.06 10.81
+3112a02
+Starting local Bazel server (9.3.3) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 2 packages loaded
+    currently loading: services/button ... (9 packages)
+Analyzing: 11 targets (15 packages loaded, 6 targets configured)
+Analyzing: 11 targets (15 packages loaded, 6 targets configured)
+
+Analyzing: 11 targets (101 packages loaded, 21 targets configured)
+
+Analyzing: 11 targets (252 packages loaded, 2916 targets configured)
+[30 / 52] Extracting npm package rxjs@7.8.2; 0s darwin-sandbox ... (4 actions running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[38 / 93] Writing image layer //services:runtime_sources_layer; 1s darwin-sandbox ... (7 actions, 6 running)
+INFO: From Executing genrule //services/button-worker:dist:
+Bundled 3 modules in 33ms
+
+  worker.js  1.18 KB  (entry point)
+  probes.js  0.53 KB  (entry point)
+
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[239 / 356] Writing image layer //services:runtime_sources_layer; 2s darwin-sandbox ... (10 actions, 8 running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[288 / 375] Writing image layer //services:runtime_node_modules_layer; 2s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[328 / 375] Writing image layer //services:runtime_node_modules_layer; 3s darwin-sandbox ... (8 actions running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[331 / 375] Writing image layer //services:runtime_node_modules_layer; 4s darwin-sandbox ... (7 actions running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[332 / 375] Writing image layer //services:runtime_node_modules_layer; 5s darwin-sandbox ... (6 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[332 / 375] Writing image layer //services:runtime_node_modules_layer; 6s darwin-sandbox ... (6 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[343 / 375] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 5s darwin-sandbox ... (10 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[346 / 375] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 6s darwin-sandbox ... (8 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[352 / 375] Writing image layer //services/button-worker:workerd_layer; 6s darwin-sandbox ... (4 actions running)
+Analyzing: 11 targets (260 packages loaded, 7909 targets configured)
+[354 / 375] Writing image layer //services/button-worker:workerd_layer; 7s darwin-sandbox ... (3 actions running)
+INFO: Analyzed 11 targets (260 packages loaded, 7919 targets configured).
+[511 / 537] Writing image layer //services/button-worker:workerd_layer; 8s darwin-sandbox ... (4 actions running)
+[516 / 537] Writing image layer //services/button-worker:workerd_layer; 10s darwin-sandbox ... (4 actions running)
+[517 / 537] Writing image layer //services/button-worker:workerd_layer; 12s darwin-sandbox ... (4 actions, 3 running)
+[519 / 537] Writing image layer //services/button-worker:workerd_layer; 13s darwin-sandbox ... (4 actions, 3 running)
+[520 / 537] Writing image layer //services/button-worker:workerd_layer; 14s darwin-sandbox ... (3 actions running)
+[521 / 537] next build //services/api-edge:next_build; 6s local ... (3 actions, 2 running)
+[522 / 537] next build //services/api-edge:next_build; 7s local ... (3 actions, 2 running)
+[523 / 537] next build //services/api-edge:next_build; 9s local ... (2 actions running)
+[524 / 537] next build //services/portal-next:next_build; 17s local ... (2 actions, 1 running)
+[524 / 537] next build //services/portal-next:next_build; 18s local ... (2 actions running)
+[525 / 537] Laying out the //services/api-edge:app_tree tree; 2s darwin-sandbox ... (2 actions, 1 running)
+[526 / 537] Laying out the //services/portal-next:app_tree tree; 1s darwin-sandbox ... (3 actions running)
+[528 / 537] Laying out the //services/portal-next:app_tree tree; 2s darwin-sandbox ... (2 actions running)
+[529 / 537] Writing image layer //services/api-edge:node_modules_layer; 3s darwin-sandbox ... (3 actions running)
+[531 / 537] Writing image layer //services/api-edge:node_modules_layer; 4s darwin-sandbox ... (2 actions running)
+[533 / 537] Writing image layer //services/portal-next:node_modules_layer; 2s darwin-sandbox ... (2 actions running)
+[534 / 537] Writing image layer //services/portal-next:node_modules_layer; 3s darwin-sandbox
+[536 / 537] OCI Image //services/portal-next:image; 0s darwin-sandbox
+INFO: Found 11 targets...
+INFO: Elapsed time: 49.142s, Critical Path: 39.66s
+INFO: 528 processes: 329 internal, 197 darwin-sandbox, 2 local.
+INFO: Build completed successfully, 528 total actions
+Starting local Bazel server (9.3.3) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 11 packages loaded
+Analyzing: 11 targets (15 packages loaded, 6 targets configured)
+Analyzing: 11 targets (15 packages loaded, 6 targets configured)
+
+Analyzing: 11 targets (130 packages loaded, 1366 targets configured)
+
+Analyzing: 11 targets (253 packages loaded, 7875 targets configured)
+[47 / 232] Writing image layer //services:runtime_sources_layer; 0s darwin-sandbox ... (7 actions running)
+INFO: From Executing genrule //services/button-worker:dist:
+Bundled 3 modules in 11ms
+
+  worker.js  1.18 KB  (entry point)
+  probes.js  0.53 KB  (entry point)
+
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[257 / 374] Writing image layer //services:runtime_sources_layer; 1s darwin-sandbox ... (9 actions, 8 running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[329 / 375] Executing genrule //services/button-worker:accounts; 2s darwin-sandbox ... (8 actions, 7 running)
+Analyzing: 11 targets (253 packages loaded, 7876 targets configured)
+[332 / 375] Executing genrule //services/button-worker:accounts; 3s darwin-sandbox ... (6 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[334 / 375] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 3s darwin-sandbox ... (6 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[336 / 375] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 4s darwin-sandbox ... (5 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[343 / 375] Extracting npm package next@16.5.0(@babel/core@7.29.17)(@types/node@24.10.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1); 5s darwin-sandbox ... (10 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[345 / 375] Writing image layer //services/button-worker:workerd_layer; 5s darwin-sandbox ... (9 actions running)
+Analyzing: 11 targets (259 packages loaded, 7904 targets configured)
+[349 / 375] Writing image layer //services/button-worker:workerd_layer; 6s darwin-sandbox ... (7 actions running)
+INFO: Analyzed 11 targets (260 packages loaded, 7919 targets configured).
+[381 / 536] Writing image layer //services/button-worker:workerd_layer; 7s darwin-sandbox ... (4 actions, 3 running)
+[511 / 537] Writing image layer //services/button-worker:workerd_layer; 8s darwin-sandbox ... (4 actions running)
+[512 / 537] Writing image layer //services/button-worker:workerd_layer; 9s darwin-sandbox ... (4 actions running)
+[516 / 537] Writing image layer //services/button-worker:workerd_layer; 10s darwin-sandbox ... (4 actions running)
+[517 / 537] Writing image layer //services/button-worker:workerd_layer; 12s darwin-sandbox ... (4 actions, 3 running)
+[519 / 537] Writing image layer //services/button-worker:workerd_layer; 13s darwin-sandbox ... (4 actions, 3 running)
+[520 / 537] Writing image layer //services/button-worker:workerd_layer; 15s darwin-sandbox ... (3 actions running)
+[521 / 537] next build //services/portal-next:next_build; 6s local ... (3 actions running)
+[522 / 537] next build //services/portal-next:next_build; 7s local ... (3 actions running)
+[523 / 537] next build //services/portal-next:next_build; 8s local ... (2 actions running)
+[523 / 537] next build //services/portal-next:next_build; 17s local ... (2 actions running)
+[524 / 537] next build //services/portal-next:next_build; 19s local ... (2 actions running)
+[525 / 537] Laying out the //services/api-edge:app_tree tree; 1s darwin-sandbox ... (2 actions running)
+[526 / 537] Laying out the //services/portal-next:app_tree tree; 1s darwin-sandbox ... (3 actions, 1 running)
+[527 / 537] Laying out the //services/portal-next:app_tree tree; 2s darwin-sandbox ... (3 actions, 2 running)
+[529 / 537] Writing image layer //services/api-edge:node_modules_layer; 2s darwin-sandbox ... (3 actions running)
+[531 / 537] Writing image layer //services/api-edge:node_modules_layer; 3s darwin-sandbox ... (2 actions running)
+[532 / 537] Writing image layer //services/portal-next:node_modules_layer; 3s darwin-sandbox ... (2 actions, 1 running)
+[534 / 537] OCI Image //services/api-edge:image; 0s darwin-sandbox ... (2 actions, 1 running)
+[536 / 537] OCI Image //services/portal-next:image; 0s darwin-sandbox
+INFO: Found 11 targets...
+INFO: Elapsed time: 48.622s, Critical Path: 41.23s
+INFO: 528 processes: 329 internal, 197 darwin-sandbox, 2 local.
+INFO: Build completed successfully, 528 total actions
+Starting local Bazel server (9.3.3) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Loading: 5 packages loaded
+    currently loading: services/settlement ... (12 packages)
+Analyzing: 148 targets (21 packages loaded)
+Analyzing: 148 targets (21 packages loaded, 6 targets configured)
+Analyzing: 148 targets (21 packages loaded, 6 targets configured)
+
+INFO: From Executing genrule //services/button-worker:dist:
+Bundled 3 modules in 10ms
+
+  worker.js  1.18 KB  (entry point)
+  probes.js  0.53 KB  (entry point)
+
+Analyzing: 148 targets (117 packages loaded, 146 targets configured)
+[2 / 2] no actions running
+Analyzing: 148 targets (387 packages loaded, 2065 targets configured)
+[17 / 52] Writing image layer //services:runtime_sources_layer; 0s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (462 packages loaded, 2854 targets configured)
+[101 / 165] Writing image layer //services:runtime_sources_layer; 1s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (495 packages loaded, 5009 targets configured)
+[268 / 325] Extracting npm package @cloudflare/workerd-linux-arm64@1.20261202.1; 2s darwin-sandbox ... (7 actions, 6 running)
+Analyzing: 148 targets (499 packages loaded, 9250 targets configured)
+[305 / 342] Extracting npm package @cloudflare/workerd-linux-arm64@1.20261202.1; 3s darwin-sandbox ... (4 actions running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[594 / 799] Executing genrule //services/button-worker:accounts; 1s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[950 / 1,225] Executing genrule //services/button-worker:accounts; 2s darwin-sandbox ... (9 actions, 8 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,489 / 1,968] Executing genrule //services/button-worker:accounts; 3s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,594 / 2,023] Executing genrule //services/button-worker:accounts; 4s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,688 / 2,049] BaselineFixtures baseline/data; 4s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,751 / 2,056] Writing image layer //services:runtime_node_modules_layer; 5s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,800 / 2,056] Writing image layer //services:runtime_node_modules_layer; 6s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,887 / 2,088] Writing image layer //services:runtime_node_modules_layer; 7s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (500 packages loaded, 9341 targets configured)
+[1,982 / 2,118] Writing image layer //services:runtime_node_modules_layer; 8s darwin-sandbox ... (10 actions, 9 running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,019 / 2,127] Writing image layer //services/button-worker:workerd_layer; 9s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,023 / 2,127] 2 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 10s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,025 / 2,127] 3 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 11s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,028 / 2,127] 6 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 12s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,033 / 2,127] 7 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 13s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,034 / 2,127] 8 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 14s darwin-sandbox ... (10 actions running)
+Analyzing: 148 targets (506 packages loaded, 9369 targets configured)
+[2,037 / 2,127] 9 / 36 tests; Writing image layer //services/button-worker:workerd_layer; 15s darwin-sandbox ... (10 actions running)
+INFO: Analyzed 148 targets (507 packages loaded, 9386 targets configured).
+[2,041 / 2,127] 13 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 16s darwin-sandbox ... (10 actions running)
+[2,045 / 2,127] 14 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 17s darwin-sandbox ... (10 actions running)
+[2,047 / 2,127] 16 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 18s darwin-sandbox ... (9 actions running)
+[2,047 / 2,127] 16 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 19s darwin-sandbox ... (10 actions running)
+[2,052 / 2,127] 18 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 20s darwin-sandbox ... (10 actions running)
+[2,053 / 2,127] 19 / 37 tests; Writing image layer //services/button-worker:workerd_layer; 21s darwin-sandbox ... (10 actions running)
+[2,054 / 2,127] 19 / 37 tests; Testing //tools:lint-gate; 13s darwin-sandbox ... (10 actions running)
+[2,055 / 2,127] 19 / 37 tests; Testing //tools:lint-gate; 14s darwin-sandbox ... (10 actions running)
+[2,055 / 2,127] 19 / 37 tests; Testing //tools:lint-gate; 16s darwin-sandbox ... (10 actions running)
+[2,057 / 2,127] 21 / 37 tests; Testing //tools:lint-gate; 17s darwin-sandbox ... (10 actions running)
+[2,058 / 2,127] 21 / 37 tests; Testing //tools:lint-gate; 19s darwin-sandbox ... (10 actions, 9 running)
+[2,060 / 2,127] 22 / 37 tests; Testing //tools:lint-gate; 21s darwin-sandbox ... (10 actions running)
+[2,079 / 2,294] 22 / 37 tests; Testing //tools:lint-gate; 22s darwin-sandbox ... (10 actions running)
+[2,140 / 2,294] 23 / 37 tests; Testing //tools:lint-gate; 23s darwin-sandbox ... (9 actions running)
+[2,204 / 2,299] 25 / 37 tests; Testing //tools:lint-gate; 24s darwin-sandbox ... (9 actions, 8 running)
+[2,218 / 2,299] 25 / 37 tests; Testing //tools:lint-gate; 25s darwin-sandbox ... (8 actions running)
+[2,219 / 2,299] 25 / 37 tests; Testing //tools:lint-gate; 26s darwin-sandbox ... (9 actions, 8 running)
+[2,236 / 2,299] 26 / 37 tests; Testing //tools:lint-gate; 27s darwin-sandbox ... (10 actions running)
+[2,237 / 2,299] 26 / 37 tests; Testing //tools:lint-gate; 31s darwin-sandbox ... (10 actions, 9 running)
+[2,243 / 2,301] 27 / 37 tests; Testing //tools:lint-gate; 32s darwin-sandbox ... (10 actions running)
+[2,244 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 33s darwin-sandbox ... (10 actions running)
+[2,247 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 34s darwin-sandbox ... (10 actions running)
+[2,248 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 35s darwin-sandbox ... (10 actions running)
+[2,252 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 36s darwin-sandbox ... (10 actions running)
+[2,256 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 37s darwin-sandbox ... (9 actions running)
+[2,257 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 39s darwin-sandbox ... (9 actions, 8 running)
+[2,261 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 40s darwin-sandbox ... (8 actions, 7 running)
+[2,262 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 42s darwin-sandbox ... (8 actions running)
+[2,264 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 43s darwin-sandbox ... (7 actions running)
+[2,265 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 46s darwin-sandbox ... (7 actions, 6 running)
+[2,266 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 48s darwin-sandbox ... (7 actions running)
+[2,266 / 2,301] 28 / 37 tests; Testing //tools:lint-gate; 52s darwin-sandbox ... (7 actions running)
+[2,269 / 2,301] 29 / 37 tests; Testing //tools:lint-gate; 53s darwin-sandbox ... (5 actions, 4 running)
+[2,273 / 2,302] 30 / 37 tests; Testing //tools:lint-gate; 55s darwin-sandbox ... (4 actions running)
+[2,274 / 2,302] 31 / 37 tests; Testing //tools:lint-gate; 56s darwin-sandbox ... (3 actions running)
+[2,274 / 2,302] 31 / 37 tests; Testing //tools:lint-gate; 66s darwin-sandbox ... (3 actions running)
+[2,275 / 2,302] 31 / 37 tests; Testing //tools:lint-gate; 74s darwin-sandbox ... (4 actions, 2 running)
+[2,281 / 2,307] 31 / 37 tests; Testing //tools:lint-gate; 76s darwin-sandbox ... (8 actions running)
+[2,281 / 2,307] 31 / 37 tests; Testing //tools:lint-gate; 77s darwin-sandbox ... (8 actions running)
+[2,282 / 2,307] 32 / 37 tests; Testing //tools:lint-gate; 78s darwin-sandbox ... (7 actions running)
+[2,283 / 2,307] 33 / 37 tests; Testing //tools:lint-gate; 80s darwin-sandbox ... (6 actions running)
+[2,284 / 2,307] 33 / 37 tests; Testing //tools:lint-gate; 81s darwin-sandbox ... (7 actions running)
+[2,287 / 2,307] 35 / 37 tests; Testing //tools:lint-gate; 82s darwin-sandbox ... (6 actions running)
+[2,290 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 83s darwin-sandbox ... (4 actions running)
+[2,292 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 84s darwin-sandbox ... (3 actions running)
+[2,293 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 85s darwin-sandbox ... (3 actions running)
+[2,296 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 86s darwin-sandbox ... (3 actions running)
+[2,299 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 87s darwin-sandbox ... (3 actions running)
+[2,304 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 88s darwin-sandbox ... (2 actions running)
+[2,305 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 90s darwin-sandbox ... (2 actions, 1 running)
+[2,306 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 91s darwin-sandbox
+[2,306 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 101s darwin-sandbox
+[2,306 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 131s darwin-sandbox
+[2,306 / 2,307] 36 / 37 tests; Testing //tools:lint-gate; 143s darwin-sandbox
+INFO: Found 111 targets and 37 test targets...
+INFO: Elapsed time: 164.132s, Critical Path: 148.95s
+INFO: 1769 processes: 1104 internal, 700 darwin-sandbox, 2 local.
+INFO: Build completed successfully, 1769 total actions
+//:http1_guard_yaml_test                                                 PASSED in 0.7s
+//services:lint                                                          PASSED in 21.1s
+//services:typecheck                                                     PASSED in 13.7s
+//services/api-edge:src_edge-imports                                     PASSED in 1.3s
+//services/api-edge:src_front                                            PASSED in 2.9s
+//services/api-edge:typecheck                                            PASSED in 4.2s
+//services/button:src_handler                                            PASSED in 3.1s
+//services/button-worker:src_handler                                     PASSED in 2.1s
+//services/counter:src_projection                                        PASSED in 9.5s
+//services/design-system:src_gpu                                         PASSED in 2.3s
+//services/design-system:src_scale                                       PASSED in 0.8s
+//services/design-system:typecheck                                       PASSED in 12.5s
+//services/hierarchy:src_graphs                                          PASSED in 3.6s
+//services/interactions:src_handler                                      PASSED in 4.0s
+//services/kernel:src_figures                                            PASSED in 9.4s
+//services/kernel:src_front                                              PASSED in 2.6s
+//services/kernel:src_http                                               PASSED in 7.9s
+//services/kernel:src_json                                               PASSED in 2.8s
+//services/kernel:src_kafka                                              PASSED in 2.9s
+//services/kernel:src_presentation                                       PASSED in 7.5s
+//services/kernel:src_replay                                             PASSED in 1.7s
+//services/kernel:src_routes                                             PASSED in 2.6s
+//services/portal-next:src_front                                         PASSED in 1.5s
+//services/portal-next:src_next-render                                   PASSED in 3.6s
+//services/portal-next:typecheck                                         PASSED in 4.7s
+//tools:baseline-http                                                    PASSED in 8.2s
+//tools:bootstrap                                                        PASSED in 12.1s
+//tools:fault-probe                                                      PASSED in 8.7s
+//tools:http1-guard                                                      PASSED in 2.4s
+//tools:kafkajs-patch                                                    PASSED in 9.3s
+//tools:lint-gate                                                        PASSED in 142.7s
+//tools:lockfiles                                                        PASSED in 1.6s
+//tools:next-build-keys                                                  PASSED in 2.1s
+//tools:parity                                                           PASSED in 2.9s
+//tools:raw-http                                                         PASSED in 4.3s
+//tools:shellcheck                                                       PASSED in 9.0s
+//tools:up-transition                                                    PASSED in 1.8s
+
+Executed 37 out of 37 tests: 37 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 11 targets (0 packages loaded, 0 targets configured)
+Analyzing: 11 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 11 targets (0 packages loaded, 0 targets configured).
+INFO: Found 11 targets...
+INFO: Elapsed time: 2.081s, Critical Path: 0.16s
+INFO: 1 process: 6 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+same    run 2 api-edge sha256:fd53bade235b85e7b04c926632a58e5c25f074dc96f54fa3808fe4ca753d9762
+same    run 2 button sha256:92e0c093803db86a8e4d3b2780b47df00a1987c14a54bdba25083c4bd497b360
+same    run 2 button-worker sha256:7f599ad2ebfea78cc0889b64f6946021b965f23d2638631d07d87b869bcd93c4
+same    run 2 counter sha256:43bb07dd5a4235bad514e8555c71311e5a42bf6f56ea3e0c116506cecdfe3a2e
+same    run 2 hierarchy sha256:e83cb6c4563ea86a0a59d516789e7b2f519ee10f704a88edf155c427e1e06650
+same    run 2 ingest sha256:e0996e566da3badd438138350f4b7b21880519549b471c5fb85b0be885f76b80
+same    run 2 interactions sha256:81ba5213354d2a2c8ff10eb6de784380b031828074f652d092c6c5d0b40f9641
+same    run 2 portal-next sha256:a99f747a9a1b2a7016108cc884aa3494080d4e9fbcbca0e4d0c5183793e21394
+same    run 2 settlement sha256:3c810737262d6118c8dd29964dbb24554f8be40b90de420eb039c81aec8d3348
+same    run 2 http1_guard_wasm sha256:78e1b1669fcba1a23a9701d2f90482064388c9a90f164e997b6708fb0ad1a4fa
+same    run 2 http1_guard_yaml sha256:c4d5938c5259d53bd8f2a3fd94e55da15c42fdc7e996da57dc0ff8ed641d51fd
+determinism: run 1 vs run 2: 11 / 11 artifacts with the same digest (/private/tmp/claude-501/s/980738414991/scratchpad/final/det)
+same    run 3 api-edge sha256:fd53bade235b85e7b04c926632a58e5c25f074dc96f54fa3808fe4ca753d9762
+same    run 3 button sha256:92e0c093803db86a8e4d3b2780b47df00a1987c14a54bdba25083c4bd497b360
+same    run 3 button-worker sha256:7f599ad2ebfea78cc0889b64f6946021b965f23d2638631d07d87b869bcd93c4
+same    run 3 counter sha256:43bb07dd5a4235bad514e8555c71311e5a42bf6f56ea3e0c116506cecdfe3a2e
+same    run 3 hierarchy sha256:e83cb6c4563ea86a0a59d516789e7b2f519ee10f704a88edf155c427e1e06650
+same    run 3 ingest sha256:e0996e566da3badd438138350f4b7b21880519549b471c5fb85b0be885f76b80
+same    run 3 interactions sha256:81ba5213354d2a2c8ff10eb6de784380b031828074f652d092c6c5d0b40f9641
+same    run 3 portal-next sha256:a99f747a9a1b2a7016108cc884aa3494080d4e9fbcbca0e4d0c5183793e21394
+same    run 3 settlement sha256:3c810737262d6118c8dd29964dbb24554f8be40b90de420eb039c81aec8d3348
+same    run 3 http1_guard_wasm sha256:78e1b1669fcba1a23a9701d2f90482064388c9a90f164e997b6708fb0ad1a4fa
+same    run 3 http1_guard_yaml sha256:c4d5938c5259d53bd8f2a3fd94e55da15c42fdc7e996da57dc0ff8ed641d51fd
+determinism: run 1 vs run 3: 11 / 11 artifacts with the same digest (/private/tmp/claude-501/s/980738414991/scratchpad/final/det)
+EXIT=0

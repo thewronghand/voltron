@@ -1,0 +1,10 @@
+warm: build 0.214 s, all nine archives 766,687,744 B
+warm2: build 0.199 s, all nine archives 766,687,744 B
+src: build 1.408 s, all nine archives 766,687,744 B
+  images changed 6 / 9: ingest hierarchy settlement button counter interactions
+  layers changed 6 (summed over images), distinct new layers 1, 93,318 B
+  archives of the changed images 488,542,208 B
+dep: build 18.783 s, all nine archives 766,687,744 B
+  images changed 8 / 9: ingest hierarchy settlement button counter interactions portal-next api-edge
+  layers changed 10 (summed over images), distinct new layers 4, 22,346,293 B
+  archives of the changed images 685,925,376 B

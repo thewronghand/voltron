@@ -1,0 +1,136 @@
+# Time until the button worked, Chapter 4 (queried 2026-12-08 15:17)
+clock: start 2026-12-08 10:15:50 KST (.ch4-clock; git reflog: feat/chapter-4-build@{2026-12-08 10:15:50 +0900}: branch: Created from origin/main fec8705)
+
+## ButtonPressed records, topic interaction.button-pressed.v1 partition 0 (single partition), Kafka CreateTime in KST
+## kafka-console-consumer --offset 24570 --max-messages 55 --property print.timestamp=true --property print.offset=true
+## offset KST-date KST-time merchant period occurred_at(UTC)
+24570 2026-12-05 04:53:09.176 KST M001 2026-07 2026-12-04T19:53:09.176Z
+24571 2026-12-05 04:53:09.187 KST M001 2026-07 2026-12-04T19:53:09.187Z
+24572 2026-12-05 04:53:09.196 KST M001 2026-07 2026-12-04T19:53:09.196Z
+24573 2026-12-05 04:53:26.526 KST M001 2026-07 2026-12-04T19:53:26.526Z
+24574 2026-12-05 04:53:55.589 KST M001 2026-07 2026-12-04T19:53:55.589Z
+24575 2026-12-08 10:18:34.249 KST M001 2026-07 2026-12-08T01:18:34.235Z
+24576 2026-12-08 10:18:34.323 KST M001 2026-07 2026-12-08T01:18:34.250Z
+24577 2026-12-08 10:18:34.325 KST M001 2026-07 2026-12-08T01:18:34.260Z
+24578 2026-12-08 10:18:34.327 KST M001 2026-07 2026-12-08T01:18:34.324Z
+24579 2026-12-08 10:18:34.334 KST M001 2026-07 2026-12-08T01:18:34.334Z
+24580 2026-12-08 10:18:36.521 KST M001 2026-07 2026-12-08T01:18:36.521Z
+24581 2026-12-08 10:18:36.538 KST M001 2026-07 2026-12-08T01:18:36.538Z
+24582 2026-12-08 10:18:45.593 KST M001 2026-07 2026-12-08T01:18:45.590Z
+24583 2026-12-08 10:18:45.664 KST M001 2026-07 2026-12-08T01:18:45.644Z
+24584 2026-12-08 10:18:45.769 KST M001 2026-07 2026-12-08T01:18:45.768Z
+24585 2026-12-08 10:18:45.782 KST M001 2026-07 2026-12-08T01:18:45.782Z
+24586 2026-12-08 10:19:40.159 KST M001 2026-07 2026-12-08T01:19:40.158Z
+24587 2026-12-08 10:19:40.177 KST M001 2026-07 2026-12-08T01:19:40.176Z
+24588 2026-12-08 10:19:40.193 KST M001 2026-07 2026-12-08T01:19:40.193Z
+24589 2026-12-08 10:19:40.207 KST M001 2026-07 2026-12-08T01:19:40.207Z
+24590 2026-12-08 10:19:49.446 KST M001 2026-07 2026-12-08T01:19:49.445Z
+24591 2026-12-08 10:19:49.469 KST M001 2026-07 2026-12-08T01:19:49.469Z
+24592 2026-12-08 10:19:49.490 KST M001 2026-07 2026-12-08T01:19:49.490Z
+24593 2026-12-08 10:19:49.508 KST M001 2026-07 2026-12-08T01:19:49.508Z
+24594 2026-12-08 10:19:49.524 KST M001 2026-07 2026-12-08T01:19:49.523Z
+24595 2026-12-08 10:20:06.921 KST M001 2026-07 2026-12-08T01:20:06.921Z
+24596 2026-12-08 10:20:36.210 KST M001 2026-07 2026-12-08T01:20:36.210Z
+24597 2026-12-08 12:24:43.718 KST M001 2026-07 2026-12-08T03:24:43.697Z
+24598 2026-12-08 12:25:14.598 KST M001 2026-07 2026-12-08T03:25:14.597Z
+24599 2026-12-08 12:25:14.610 KST M001 2026-07 2026-12-08T03:25:14.609Z
+24600 2026-12-08 12:25:14.618 KST M001 2026-07 2026-12-08T03:25:14.618Z
+24601 2026-12-08 12:25:14.626 KST M001 2026-07 2026-12-08T03:25:14.626Z
+24602 2026-12-08 12:25:14.633 KST M001 2026-07 2026-12-08T03:25:14.633Z
+24603 2026-12-08 12:25:16.806 KST M001 2026-07 2026-12-08T03:25:16.805Z
+24604 2026-12-08 12:25:16.828 KST M001 2026-07 2026-12-08T03:25:16.828Z
+24605 2026-12-08 12:25:25.793 KST M001 2026-07 2026-12-08T03:25:25.792Z
+24606 2026-12-08 12:25:25.824 KST M001 2026-07 2026-12-08T03:25:25.824Z
+24607 2026-12-08 12:25:25.838 KST M001 2026-07 2026-12-08T03:25:25.838Z
+24608 2026-12-08 12:25:25.850 KST M001 2026-07 2026-12-08T03:25:25.849Z
+24609 2026-12-08 12:26:20.084 KST M001 2026-07 2026-12-08T03:26:20.083Z
+24610 2026-12-08 12:26:20.128 KST M001 2026-07 2026-12-08T03:26:20.127Z
+24611 2026-12-08 12:26:20.152 KST M001 2026-07 2026-12-08T03:26:20.151Z
+24612 2026-12-08 12:26:20.168 KST M001 2026-07 2026-12-08T03:26:20.168Z
+24613 2026-12-08 12:26:29.260 KST M001 2026-07 2026-12-08T03:26:29.259Z
+24614 2026-12-08 12:26:29.273 KST M001 2026-07 2026-12-08T03:26:29.273Z
+24615 2026-12-08 12:26:29.286 KST M001 2026-07 2026-12-08T03:26:29.286Z
+24616 2026-12-08 12:26:29.298 KST M001 2026-07 2026-12-08T03:26:29.298Z
+24617 2026-12-08 12:26:29.310 KST M001 2026-07 2026-12-08T03:26:29.310Z
+24618 2026-12-08 12:26:46.815 KST M001 2026-07 2026-12-08T03:26:46.815Z
+24619 2026-12-08 12:27:15.939 KST M001 2026-07 2026-12-08T03:27:15.939Z
+24620 2026-12-08 12:44:23.551 KST M001 2026-07 2026-12-08T03:44:23.544Z
+24621 2026-12-08 12:44:23.645 KST M001 2026-07 2026-12-08T03:44:23.644Z
+24622 2026-12-08 12:44:23.653 KST M001 2026-07 2026-12-08T03:44:23.653Z
+24623 2026-12-08 12:44:23.748 KST M001 2026-07 2026-12-08T03:44:23.748Z
+24624 2026-12-08 12:44:23.757 KST M001 2026-07 2026-12-08T03:44:23.757Z
+
+## kafka-get-offsets --time (epoch ms): 10:15:50 KST -> 24575, 12:22:24 (T5 up.sh start) -> 24597, 12:24:00 -> 24597, 12:30:00 -> 24620, latest (15:17) -> 24708
+
+## ReplicaSets in acme (creationTimestamp UTC, image), last 4 per app
+api-edge-r1-deployment 2026-12-04T07:21:44Z  api-edge-r1-deployment-7f575b95cb  acme/api-edge:chapter-2,gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c
+api-edge-r2-deployment 2026-12-04T08:11:03Z  api-edge-r2-deployment-b6d868f6  acme/api-edge:chapter-3,gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c
+api-edge-r3-deployment 2026-12-04T18:37:06Z  api-edge-r3-deployment-85dbb854d4  acme/api-edge:chapter-3,gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c
+api-edge-r4-deployment 2026-12-08T03:24:22Z  api-edge-r4-deployment-5bfc5454f6  acme/api-edge:chapter-4,gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c
+button 2026-12-08T03:43:46Z  button-7bdb779c5b  acme/button:chapter-4
+button 2026-12-08T04:37:07Z  button-855bc75dc5  acme/button:chapter-4
+button 2026-12-08T04:54:49Z  button-fb964c7fb  acme/button:chapter-4
+button 2026-12-08T05:46:14Z  button-5c5b89d75b  acme/button:chapter-4
+button-worker 2026-12-08T03:43:48Z  button-worker-5686bffbf5  acme/button-worker:chapter-4
+button-worker 2026-12-08T04:37:07Z  button-worker-7559bdf8f6  acme/button-worker:chapter-4
+button-worker 2026-12-08T04:54:50Z  button-worker-84d76b6ccf  acme/button-worker:chapter-4
+button-worker 2026-12-08T05:46:15Z  button-worker-bbc8cc8f5  acme/button-worker:chapter-4
+counter 2026-12-08T03:43:47Z  counter-5f8995bb4b  acme/counter:chapter-4
+counter 2026-12-08T04:37:07Z  counter-66dd58dfbf  acme/counter:chapter-4
+counter 2026-12-08T04:54:49Z  counter-6f687777c8  acme/counter:chapter-4
+counter 2026-12-08T05:46:15Z  counter-7d7db7f8f8  acme/counter:chapter-4
+hierarchy 2026-12-08T03:43:46Z  hierarchy-798879f5cf  acme/hierarchy:chapter-4
+hierarchy 2026-12-08T04:37:06Z  hierarchy-6f84c4c4d8  acme/hierarchy:chapter-4
+hierarchy 2026-12-08T04:54:49Z  hierarchy-65f74fbd5f  acme/hierarchy:chapter-4
+hierarchy 2026-12-08T05:46:14Z  hierarchy-6dd54756c9  acme/hierarchy:chapter-4
+interactions 2026-12-08T03:43:46Z  interactions-59749595fb  acme/interactions:chapter-4
+interactions 2026-12-08T04:37:07Z  interactions-5b94fc4875  acme/interactions:chapter-4
+interactions 2026-12-08T04:54:49Z  interactions-5b489988cb  acme/interactions:chapter-4
+interactions 2026-12-08T05:46:14Z  interactions-78fdb4455b  acme/interactions:chapter-4
+portal-next 2026-12-08T03:43:47Z  portal-next-765bd89857  acme/portal-next:chapter-4
+portal-next 2026-12-08T04:37:06Z  portal-next-67c895d6f6  acme/portal-next:chapter-4
+portal-next 2026-12-08T04:54:50Z  portal-next-757f8484df  acme/portal-next:chapter-4
+portal-next 2026-12-08T05:46:14Z  portal-next-86c68bc66f  acme/portal-next:chapter-4
+settlement 2026-12-08T03:43:46Z  settlement-6cdf5d757  acme/settlement:chapter-4
+settlement 2026-12-08T04:37:06Z  settlement-6776b9d  acme/settlement:chapter-4
+settlement 2026-12-08T04:54:50Z  settlement-76c89784f  acme/settlement:chapter-4
+settlement 2026-12-08T05:46:14Z  settlement-55d4dd86b9  acme/settlement:chapter-4
+## Knative revisions
+api-edge-r1 2026-12-04T07:21:44Z acme/api-edge:chapter-2
+api-edge-r2 2026-12-04T08:11:03Z acme/api-edge:chapter-3
+api-edge-r3 2026-12-04T18:37:06Z acme/api-edge:chapter-3
+api-edge-r4 2026-12-08T03:24:22Z acme/api-edge:chapter-4
+## button ReplicaSets, all (UTC)
+2026-12-04T06:55:14Z  button-546fd4fcfb  acme/button:chapter-2  10
+2026-12-04T07:39:34Z  button-68774445cb  acme/button:chapter-2  11
+2026-12-04T07:42:48Z  button-798d79cd84  acme/button:chapter-2  12
+2026-12-04T08:10:51Z  button-7d45bd477f  acme/button:chapter-3  13
+2026-12-04T18:36:55Z  button-68847bd4b7  acme/button:chapter-3  14
+2026-12-04T19:48:29Z  button-f8569dfd8  acme/button:chapter-3  15
+2026-12-08T03:24:10Z  button-5c5fcc8c95  acme/button:chapter-4  16
+2026-12-08T03:43:46Z  button-7bdb779c5b  acme/button:chapter-4  17
+2026-12-08T04:37:07Z  button-855bc75dc5  acme/button:chapter-4  18
+2026-12-08T04:54:49Z  button-fb964c7fb  acme/button:chapter-4  19
+2026-12-08T05:46:14Z  button-5c5b89d75b  acme/button:chapter-4  20
+
+## commits (author time KST) on feat/chapter-4-build
+517654f 12-08 11:26:16 Derive pnpm-lock.yaml from bun.lock for Bazel and gate it in up.sh
+72e979d 12-08 11:34:38 Add Bazel 9 workspace with library, test, typecheck and lint targets for kernel, services and tools
+d0c0eaf 12-08 11:54:15 Build the Next apps, the Worker bundle, workerd and Storybook with Bazel, and typecheck the three remaining projects
+f86c03f 12-08 12:04:44 Build the HTTP/1 guard Wasm with rules_rust and check the embedded payload in bazel test
+ca8aed7 12-08 12:28:04 Build the nine images with rules_oci, Debian packages from pinned snapshot debs, and deploy them from infra/up.sh
+859a31e 12-08 12:46:37 Pin Next's build ID, keys and Math.random from the build inputs, drop Storybook's project.json, and add a two-cold-bu
+52140fd 12-08 12:55:10 Remove the determinism gate's emptied output bases
+6cf60ae 12-08 13:27:19 Address review r1 in the build: cross-check the lockfiles and kafkajs patches, key Next's secrets to this machine, gz
+d545668 12-08 13:27:19 Gate up.sh on bazel test and the Bazel version, read the image list from //:images, and add a test-first run and clea
+b6e7cb0 12-08 13:32:50 Pin pnpm 10.34.9, the patched 10.x, since bun audit now covers it
+020f7d6 12-08 14:43:54 Address review r2 in the build: run next build in a directory of its declared inputs with a stale-route check, requir
+3112a02 12-08 15:09:21 Address review r3 in the build: turn off disk and remote caches in the determinism gate, exit 2 when the stale-input 
+
+## reading
+- 10:18:34-10:20:36 (offsets 24575-24596, 22 presses): T0 parity re-check on the running Chapter 3 stack (button ReplicaSet chapter-3 until 12-08 03:24:10Z) -> excluded
+- first Chapter 4 rollout: button ReplicaSet acme/button:chapter-4 at 03:24:10Z = 12:24:10 KST, api-edge-r4 (chapter-4) 12:24:22 KST; all nine images built by Bazel (T5, ca8aed7 committed 12:28:04 from the same tree)
+- first press on it: offset 24597, 2026-12-08 12:24:43.718 KST (T5's curl of /m/M001/2026-07.csv, 200, through ingress -> button-worker -> button)
+
+## elapsed from 10:15:50
+2026-12-08T12:24:43.718+09:00 2h 08m 53.7s

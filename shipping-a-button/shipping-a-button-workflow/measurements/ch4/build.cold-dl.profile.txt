@@ -1,0 +1,13 @@
+# cold-dl run 3 (152.0 s): Bazel 9's JSON trace profile (command.profile.gz, copied to scratchpad/final/prof/cold-dl-3.profile.gz;
+# bazel analyze-profile is gone in Bazel 9, so the events were summed with a few lines of Python). Runs 1 and 2's profiles were
+# removed by the next run's clean --expunge; only their logs remain.
+phase markers: Initialize command 0.0 s -> Evaluate target patterns 36.9 s -> Load/analyze/build 40.3 s -> Complete 150.8 s
+"Fetching repository" events: 1,922, wall-clock union 121.1 s (0.3-128.6 s)
+"bazel module processing": 766 events, union 43.1 s (0.2-60.8 s); the longest is "parse starlark options" 30.1 s,
+  which waits for the rules_rust module source (28.7 s) because .bazelrc sets --@rules_rust//rust/settings:lto=manual on every command
+longest fetches: nodejs_darwin_arm64 66.9 s, node_slim_linux_arm64_v8 (base image) 65.4 s, bun_darwin_aarch64 41.0 s,
+  npm next-swc darwin-arm64 40.3 s, npm next 39.7 s, oci_regctl 38.7 s, npm workerd-linux-arm64 31.1 s, rules_rust 28.7 s,
+  debian_slim (base image) 28.4 s, hermetic_launcher finalize stub 24.5 s
+actions: 366 processes (193 darwin-sandbox) in every run; critical path 24.6 / 20.7 / 21.5 s (runs 1/2/3)
+reading: the three runs did the same work (same process count, critical path 21-25 s); the 152-621 s spread is the download time
+  (486 MiB into content_addressable for //:images), i.e. network throughput of about 0.8-4 MB/s

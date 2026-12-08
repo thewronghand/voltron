@@ -1,0 +1,11 @@
+# revision api-edge-r4, image acme/api-edge:chapter-4
+sample 1 15:46:36 pods_before=0 waited_for_zero=0s result=200 6.401859 load=[2.65 7.60 11.43]
+  warm-follow 200 0.061020
+sample 2 15:48:22 pods_before=0 waited_for_zero=95s result=200 5.863446 load=[3.32 6.32 10.48]
+  warm-follow 200 0.055358
+sample 3 15:50:03 pods_before=0 waited_for_zero=90s result=200 6.810182 load=[2.42 5.17 9.57]
+  warm-follow 200 0.052199
+sample 4 15:51:46 pods_before=0 waited_for_zero=90s result=200 7.080161 load=[1.70 4.28 8.74]
+  warm-follow 200 0.032900
+sample 5 15:53:32 pods_before=0 waited_for_zero=95s result=200 6.687933 load=[2.64 3.86 8.03]
+  warm-follow 200 0.056065
