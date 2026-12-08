@@ -36,3 +36,4 @@
 | [export-modal.md](export-modal.md) | 내보내기 모달 |
 | [external-url.md](external-url.md) | 외부 주소 열기 |
 | [running-close-toast.md](running-close-toast.md) | 진행 중 작업 창 닫기 경고 토스트 |
+| [action-toast.md](action-toast.md) | 액션 토스트 주인 관리·초기화 확인·닫기 경고 버튼 |
