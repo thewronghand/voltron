@@ -210,6 +210,7 @@
 ## 데스크톱 각주 (D6, `build.desktop-*`, `desktop-headless.sh`, `seq-desktop-cold-layer.raw.txt`)
 
 - 대상은 `bazel build -c opt //desktop/dashboard`(Dioxus Native, macOS arm64 전용)다. 창 앱은 열지 않았다.
+- **D6 ③ (측정 뒤, 2026-12-09)**: 메인 세션이 fastbuild 바이너리(sha256 `99ddd248…`)를 로컬 `.app` 번들로 감싸 띄우고 `/m/M001/2026-07.html`에서 "Download settlement statement (CSV)"를 눌렀다. 실제 macOS 저장 패널이 열렸다(Save As `acme-statement-M001-2026-07`, `.csv`는 Finder 기본 설정으로 숨김, 위치 Documents). Cancel로 닫혔고 파일은 생기지 않았으며, 카운터는 전후 모두 전체 33,805 / M001 33,782. 스크린샷 `d6/save-dialog.jpg`(공개 레포에는 넣지 않음).
 - 시간이 모자라 cold는 3회가 아니라 각 1회만 쟀다:
 
 | 모드 | 시간 | critical path | 프로세스 | load(시작 때) |
