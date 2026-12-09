@@ -38,7 +38,7 @@ node compare.mjs ../before ../after --threshold=10    # 채널 차이 10 이하�
 | 08-make, 08a-taste | 다시 만들기(음원 처리) 모달, 맛보기 패널 |
 | 09-make-lyrics | 다시 만들기 [다음] → 가사 넣기 단계 |
 | 10a-inspector-lyrics-tab, 10-lyrics-editor, 10b-inspector-screen-tab | 인스펙터 가사 탭, 가사 편집 모달(LyricsEditor), 화면 탭 |
-| 11-export-format, 11-export-settings | 내보내기 모달 형식·설정 단계 |
+| 11-export-settings | 내보내기 모달(한 화면) |
 | 12-separator-before, 12-separator-after | 인스펙터 폭(−120px)·타임라인 높이(위로 100px) 드래그 전후. 값은 `texts.json`의 `12-separator-after.separators` |
 
 `texts.json` 영역: 편집기 단계는 header·monitor·controls·mixer·inspector·timeline, 모달 단계는 dialog.

@@ -213,14 +213,10 @@ try {
     await inspector.getByRole('tab', { name: '블록' }).click()
   })
 
-  // 9. 내보내기 모달(형식 → 설정)
+  // 9. 내보내기 모달(한 화면)
   await step('11-export', async () => {
     await page.getByRole('button', { name: '내보내기' }).first().click()
-    await dialog().getByLabel('내보내기 단계').waitFor()
-    await page.waitForTimeout(800)
-    await stableShot(page, '11-export-format')
-    await textOf('11-export-format', { dialog: dialog() })
-    await dialog().getByRole('button', { name: '다음', exact: true }).click()
+    await dialog().getByRole('group', { name: '출력 형식' }).waitFor()
     await page.waitForTimeout(800)
     await stableShot(page, '11-export-settings')
     await textOf('11-export-settings', { dialog: dialog() })
