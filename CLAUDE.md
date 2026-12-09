@@ -23,7 +23,9 @@
 ## 커밋
 
 - **제목 한 줄만** — body, Co-Authored-By 트레일러 금지.
+- **Claude 표기 금지** — 커밋, PR 제목·본문, 머지 커밋에 Claude/Anthropic 관련 문구("Generated with Claude Code", `claude-projects-attribution` 주석, 세션·스레드 링크)를 넣지 않는다.
 - 브랜치 전략: [`guides/git-workflow.md`](guides/git-workflow.md) (`main` + `develop` + `feat/*` 3종, 공통).
+- 머지 방식(로컬 `--no-ff` 또는 PR 머지)은 프로젝트 `CLAUDE.md`를 따른다. PR 방식이어도 머지는 사용자 승인 후 Claude가 직접 한다.
 
 ## 오케스트레이션
 

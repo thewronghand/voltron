@@ -22,7 +22,21 @@
 - **성격**: 개인용 웹앱(나 혼자 사용). 흐름은 PC에서 띠 작업 → 폰에서 완성본을 받아 인스타그램 업로드. 배포는 Vercel.
 - **스택**: Next.js(App Router, TS) + Astryx(`@astryxdesign/core`, React 19 + StyleX peer dep, beta, MIT — https://github.com/facebook/astryx, https://astryx.atmeta.com). 이미지 합성·내보내기는 canvas. 저장은 1차 MVP는 브라우저 IndexedDB, 클라우드 앨범 단계부터 Supabase(Auth·Postgres) + Cloudflare R2(사진·로고) + Vercel 배포.
 - **보유 카메라(시드)**: 교세라 사무라이, 미놀타 AF-E, 펜탁스 280-p, 미놀타 카피오스 140 — 모두 자동 노출 똑딱이라 조리개·셔터는 선택 입력.
-- **git**: 개인 계정 `thewronghand` (local config). GitHub `thewronghand/filmstrip`(공개 — 의도한 것, 2026-12-07 확인. 커밋에 비밀 키·개인 사진을 넣지 않는다). **브랜치는 `main`만** — `develop` 없이 `feat/*` → `main` 머지(2026-11-16 사용자 결정 "굳이 개발계 분기가 필요 없음", 공통 git-workflow의 develop 단계 예외). `main` 직접 작업 금지는 유지. **PR은 만들지 않는다** — reviewer PASS → 사용자 머지 승인 → 로컬 `git merge --no-ff` → push(Vercel 배포). "머지해"는 머지와 push를 함께 허락한 것이다.
+- **git**: 개인 계정 `thewronghand` (local config). GitHub `thewronghand/filmstrip`(공개 — 의도한 것, 2026-12-07 확인. 커밋에 비밀 키·개인 사진을 넣지 않는다). **브랜치는 `main`만** — `develop` 없이 `feat/*` → `main` 머지(2026-11-16 사용자 결정 "굳이 개발계 분기가 필요 없음", 공통 git-workflow의 develop 단계 예외). `main` 직접 작업 금지는 유지. 머지는 **PR로, Claude가 직접 한다** — 아래 [머지 절차](#머지-절차--pr-2026-12-09).
+
+## 머지 절차 — PR (2026-12-09~)
+
+2026-12-09 사용자 결정으로 로컬 `git merge --no-ff`에서 PR 방식으로 바꿨다. 사용자 승인은 전과 같이 머지 한 번이고, 기록이 PR로 남는 것만 다르다. **PR을 만들고 머지하는 것까지 Claude가 한다. 사용자에게 GitHub에서 확인·리뷰·머지하라고 넘기지 않는다.** 이 절차는 코드 레포 `thewronghand/filmstrip`에만 쓴다. 하네스 레포(voltron)는 지금처럼 PR 없이 `main`에 직접 커밋·push한다(승인 후).
+
+1. `origin/main`에서 `feat/*`·`chore/*` 브랜치를 딴다.
+2. 게이트 `pnpm typecheck`·`pnpm lint`·`pnpm test`·`pnpm build`를 직접 돌려 EXIT=0을 확인하고, `reviewer` 루프를 PASS(CRITICAL·HIGH 0)까지 돌린다.
+3. 브랜치 push: `git push git@github-personal:thewronghand/filmstrip.git <브랜치>` 후 `git fetch origin` (gh 활성 계정이 회사라 https push는 403).
+4. PR 생성: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr create --repo thewronghand/filmstrip --base main --head <브랜치> --title "<한국어 요약>" --body "<본문>"`. 본문은 한국어로 변경 요약, 사용자에게 보이는 동작 변화, 확인 결과(게이트·리뷰·실제 화면)만 쓴다.
+5. 사용자에게는 PR 링크와 함께 **"머지할까요?"만** 묻는다. 리뷰 요청·assignee 지정 같은 GitHub 쪽 절차를 사용자에게 요구하지 않는다.
+6. 승인("머지해", "머지 승인" 등)을 받으면 Claude가 직접 머지한다: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr merge <번호> --repo thewronghand/filmstrip --merge --subject "<요약> 머지" --body ""`. **merge commit만 쓴다 — squash·rebase 금지**(작업 커밋을 그대로 남기는, 이전 `--no-ff`와 같은 이력). 머지 커밋도 한국어 제목 한 줄이라 `--subject`·빈 `--body`를 준다. 머지 승인은 머지와 배포를 함께 허락한 것이라 다시 묻지 않는다.
+7. 머지 후 `git fetch origin`, merge 커밋의 Vercel 배포가 성공했는지 확인해 보고한다.
+
+**Claude 표기 금지** — 커밋 메시지, PR 제목·본문, 머지 커밋 어디에도 Claude/Anthropic 관련 문구를 넣지 않는다. "Generated with Claude Code", `Co-Authored-By: Claude`, `claude-projects-attribution` 주석, "Requested by … · project thread" 줄, claude.ai 세션·스레드 링크 모두 해당한다(Claude Code 자체 표기는 `~/.claude/settings.json`의 `attribution`을 빈 값으로 꺼 두었다). 커밋은 한국어 제목 한 줄(body 금지).
 
 ## 구조
 

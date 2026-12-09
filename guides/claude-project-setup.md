@@ -44,8 +44,10 @@
 - **필독**: 작업 전에 `~/.claude/CLAUDE.md`, `voltron-personal/CLAUDE.md`, `<project>/CLAUDE.md`, `<project>-workflow/planning/`의 기획 정본과 해당 주제 문서, 이어서 하는 작업이면 `<project>-workflow/exec/<작업명>/README.md`를 먼저 읽는다. 공통 절차는 [`git-workflow.md`](git-workflow.md), [`codex-executor.md`](codex-executor.md), `.claude/commands/ralph.md`.
 - **브랜치**: `origin/main`에서 `feat/*`·`chore/*`를 딴다. `main` 직접 작업 금지(develop 유무는 프로젝트 CLAUDE.md를 따른다).
 - **리뷰 루프**: 큰 작업은 `/ralph` Phase 0(태스크 분해) 사용자 승인 → 구현(5개+ 파일은 서브에이전트에 지시서로 위임 — Codex는 2026-11-24부터 사용 불가) → 메인이 게이트(lint·typecheck·test·build)를 직접 돌려 EXIT 확인 → `reviewer` 에이전트를 구현 의도 없이 무히스토리로 → CRITICAL·HIGH 0개(PASS)까지 반복. 루프가 막히면 미봉책으로 진행하지 말고 멈춰서 상황과 선택지를 보고한다.
-- **PR은 만들지 않는다.** reviewer PASS → 사용자에게 머지 승인 요청 → 로컬 `git merge --no-ff` → push. **"머지해"는 머지와 push를 함께 허락한 것**이라 push를 따로 묻지 않는다. push·운영 DB 변경 등 되돌리기 어려운 단계는 승인 후.
-- **커밋**: 한국어 제목 한 줄. body·Co-Authored-By·Claude 서명·세션 링크 금지.
+- **머지 방식은 프로젝트 CLAUDE.md에 둘 중 하나로 정해 적는다.** 어느 쪽이든 사용자 승인은 머지 한 번이고, push·운영 DB 변경 등 되돌리기 어려운 단계는 승인 후.
+  - **로컬 머지** (thebooth): PR은 만들지 않는다. reviewer PASS → 사용자에게 머지 승인 요청 → 로컬 `git merge --no-ff` → push. **"머지해"는 머지와 push를 함께 허락한 것**이라 push를 따로 묻지 않는다.
+  - **PR 머지** (filmstrip, 2026-12-09~): reviewer PASS → 브랜치 push → gh 래퍼로 PR 생성 → 사용자에게 "머지할까요?"만 묻기 → 승인 시 Claude가 `gh pr merge <번호> --merge`(merge commit, squash·rebase 금지)로 직접 머지 → 배포 확인. **사용자에게 GitHub에서 확인·리뷰·머지하라고 넘기지 않는다** — 이 문장 없이 PR로 바꾸면 스레드가 "확인하고 머지해 주세요"에서 멈춘다. 예: `filmstrip/CLAUDE.md`의 "머지 절차".
+- **커밋**: 한국어 제목 한 줄. body·Co-Authored-By·Claude 서명·세션 링크 금지. PR을 쓰는 프로젝트는 PR 제목·본문·머지 커밋에도 Claude/Anthropic 표기("Generated with Claude Code", `claude-projects-attribution` 주석, 프로젝트 스레드 링크)를 넣지 않는다.
 - **실행 기록**: `<project>-workflow/exec/<작업명>/`에 `rN-지시.md`·`rN-보고.md`, README 표에 라운드·리뷰 결과. 하네스 레포(voltron-personal)는 `main`에 직접 커밋·push해도 된다.
 
 ## 6. 알려진 문제
@@ -82,7 +84,7 @@
 4. [ ] 코드 레포·하네스 레포 원격과 공개 여부 확인 → CLAUDE.md 표기와 일치시킴.
 5. [ ] 코드 레포 `.gitignore`에 `.claude/`·`CLAUDE.md`·`AGENTS.md`가 있는지.
 6. [ ] `bash <project>-workflow/sync-claude.sh`로 `.claude/` 동기화. reviewer가 thewrong-ui 기준이면 8절대로 전용 reviewer 추가.
-7. [ ] 프로젝트 CLAUDE.md에 머지 방식(PR 없음, 로컬 `--no-ff`, "머지해" = 머지+push)과 브랜치(develop 유무) 명시.
+7. [ ] 프로젝트 CLAUDE.md에 머지 방식(로컬 `--no-ff` 또는 PR 머지 — 5절)과 브랜치(develop 유무) 명시.
 8. [ ] 하네스 레포의 미커밋 기록(planning·exec) 커밋 — 7절대로 이미지·비밀 확인 후.
 9. [ ] 운영 DB 등 대기 중인 운영 변경의 실제 상태 확인(예: 마이그레이션은 `migration list --remote`로 이미 적용됐는지).
 10. [ ] 오래된 사본(예: 컨테이너의 `AGENTS.md`)이 CLAUDE.md와 어긋나면 표시해 두거나 정리.
