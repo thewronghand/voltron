@@ -149,12 +149,12 @@ try {
 
   // 5. 재생: 처음부터 PLAY_SECONDS 동안 재생하며 rAF 간격을 잰다 → 일시 정지
   await step('06-playback-frames', async () => {
-    await page.getByRole('button', { name: '▶ 곡 전체 재생' }).click()
-    await page.getByRole('button', { name: '⏸ 일시 정지' }).waitFor()
+    await page.getByRole('button', { name: '곡 전체 재생', exact: true }).click()
+    await page.getByRole('button', { name: '일시 정지', exact: true }).waitFor()
     await page.waitForTimeout(500)
     const frames = await measureFrames(PLAY_SECONDS)
-    await page.getByRole('button', { name: '⏸ 일시 정지' }).click()
-    await page.getByRole('button', { name: '▶ 곡 전체 재생' }).waitFor()
+    await page.getByRole('button', { name: '일시 정지', exact: true }).click()
+    await page.getByRole('button', { name: '곡 전체 재생', exact: true }).waitFor()
     frames.positionAfterPause = await page.locator('[aria-label="재생 컨트롤"] span').first().innerText()
     writeFileSync(join(OUT, 'frames.json'), JSON.stringify(frames, null, 2) + '\n')
     log('프레임', JSON.stringify(frames))
