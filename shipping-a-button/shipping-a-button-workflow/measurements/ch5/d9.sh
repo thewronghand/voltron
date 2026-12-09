@@ -9,7 +9,8 @@ here=$(cd "$(dirname "$0")" && pwd); out=$here/load-in; mkdir -p "$out"
 stages='[{"duration":"30s","target":1000},{"duration":"60s","target":1000},{"duration":"10s","target":0}]'
 echo "$stages" > "$out/u1000.stages.json"
 loadcheck() { date '+%F %T'; uptime; ps -Ao %cpu,comm -r | head -6; }
-offset() { kubectl -n acme-data exec kafka-0 -c kafka -- /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic interaction.button-pressed.v1 --time -1 2>/dev/null; }
+# KAFKA_OPTS is the broker's: since Chapter 6 it starts a JMX agent on a port, which a tool in the same container cannot take again.
+offset() { kubectl -n acme-data exec kafka-0 -c kafka -- env -u KAFKA_OPTS /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic interaction.button-pressed.v1 --time -1 || echo "NOT READ (EXIT=$?)"; }
 cd /Users/euihyeon/dev/voltron-personal/shipping-a-button/shipping-a-button-code || exit
 loadcheck > "$out/u1000.loadcheck.txt"
 curl -s -o /dev/null -m 60 -w 'api-edge wake %{http_code} %{time_total}\n' http://127.0.0.1:8098/api/periods.json >> "$out/u1000.loadcheck.txt"
