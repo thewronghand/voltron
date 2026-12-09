@@ -1,0 +1,31 @@
+phase markers: Launch Blaze 0.0 s -> Initialize command 1.6 s -> Evaluate target patterns 68.3 s -> Load, analyze dependencies and build artifacts 78.8 s -> Complete build 989.7 s
+fetch events: 2751, wall-clock union 536.0 s (1.9-558.9 s)
+    343.3 s  @@rules_nodejs++node+nodejs_darwin_arm64
+    321.9 s  @@rules_oci++oci+node_slim_linux_arm64_v8
+    253.1 s  @@aspect_rules_js++npm+npm__next__16.5.0_1281310567
+    205.6 s  @@aspect_rules_js++npm+npm__at_next_swc-darwin-arm64__16.5.0
+    157.1 s  @@rules_rust++rust+rust_macos_aarch64__aarch64-unknown-linux-gnu__stable_tools
+    150.4 s  @@rules_rust++rust+rust_macos_aarch64__aarch64-apple-darwin__stable_tools
+    147.4 s  @@rules_oci++oci+debian_slim_linux_arm64_v8
+    133.6 s  @@aspect_rules_js++npm+npm__at_cloudflare_workerd-linux-arm64__1.20261202.1
+     54.9 s  @@hermetic_cc_toolchain++toolchains+zig_config
+     43.1 s  @@aspect_rules_js++npm+npm__at_img_sharp-libvips-linux-arm64__1.3.5
+     43.0 s  @@aspect_rules_js++npm+npm__at_babel_helper-globals__7.29.17
+     42.9 s  @@aspect_rules_js++npm+npm__at_babel_helper-module-transforms__7.29.17_at_babel_core_7.29.17
+     34.3 s  @@rules_rust+
+     33.1 s  @@hermetic_launcher++non_module_dependencies+runfiles_stub_aarch64_macos
+     32.4 s  @@rules_rust++rust+rust_macos_aarch64__wasm32-unknown-unknown__stable_tools
+bazel module processing: 831 events, union 77.4 s; longest parse starlark options 39.3 s
+action processing: 882 events, union 429.7 s (79.5-989.6 s)
+event categories (count): general information 8524, Fetching repository 2751, Unknown event 1763, action processing 882, action count (local) 873, bazel module processing 831, Starlark user function call 692, package creation 587, Starlark builtin function call 559, Starlark repository function call 513, Starlark thread context 487, gc notification 68
+node/bun                                   7 fetches, union  349.0 s (92-525 s), longest 343.3 s @@rules_nodejs++node+nodejs_darwin_arm64
+oci base images/regctl                    15 fetches, union  321.9 s (92-497 s), longest 321.9 s @@rules_oci++oci+node_slim_linux_arm64_v8
+npm                                     1558 fetches, union  278.1 s (79-456 s), longest 253.1 s @@aspect_rules_js++npm+npm__next__16.5.0_1281310567
+Rust toolchains (rustc+std)               15 fetches, union  235.3 s (92-559 s), longest 157.1 s @@rules_rust++rust+rust_macos_aarch64__aarch64-unknown-linux-gnu__stable_tools
+crate (crate_universe crate repos)       682 fetches, union  142.1 s (325-501 s), longest 30.1 s @@rules_rust++crate+crates__rdkafka-sys-4.11.1-2.16.0
+modules (rule sets)                       71 fetches, union  107.3 s (29-453 s), longest 34.3 s @@rules_rust+
+other                                    215 fetches, union   96.7 s (2-525 s), longest 33.1 s @@hermetic_launcher++non_module_dependencies+runfiles_stub_aarch64_macos
+zig                                       14 fetches, union   61.5 s (92-175 s), longest 54.9 s @@hermetic_cc_toolchain++toolchains+zig_config
+crate_universe hubs/splicing             153 fetches, union   48.2 s (79-467 s), longest 6.8 s @@rules_rust++i2+rrc__cargo-util-schemas-0.3.1
+librdkafka                                10 fetches, union    7.2 s (2-9 s), longest 7.1 s @@librdkafka+
+python                                    11 fetches, union    3.8 s (92-113 s), longest 3.8 s @@rules_python+

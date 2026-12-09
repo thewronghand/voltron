@@ -1,0 +1,11 @@
+warm-b 1 08:06:16 load=[4.42 4.92 4.40] disk_free=15GiB top=[133.5 bazel(shipping-a-button-code); 46.7 com.apple.Virtualization.VirtualMachine; 23.0 fseventsd; ]
+warm-b 1 .375 s EXIT=0 server_rss_peak=543MiB Critical Path: 0.00s  disk_free_after=15GiB
+warm-b 2 08:06:16 load=[4.42 4.92 4.40] disk_free=15GiB top=[226.5 bazel(shipping-a-button-code); 52.1 com.apple.Virtualization.VirtualMachine; 27.3 fseventsd; ]
+warm-b 2 .350 s EXIT=0 server_rss_peak=755MiB Critical Path: 0.00s  disk_free_after=15GiB
+warm-b 3 08:06:17 load=[4.42 4.92 4.40] disk_free=15GiB top=[230.9 bazel(shipping-a-button-code); 60.7 com.apple.Virtualization.VirtualMachine; 25.4 mediaanalysisd; ]
+warm-b 3 .362 s EXIT=0 server_rss_peak=765MiB Critical Path: 0.00s  disk_free_after=15GiB
+warm-b 4 08:06:18 load=[4.42 4.92 4.40] disk_free=15GiB top=[207.1 bazel(shipping-a-button-code); 75.0 com.apple.Virtualization.VirtualMachine; 29.0 fseventsd; ]
+warm-b 4 .341 s EXIT=0 server_rss_peak=772MiB Critical Path: 0.00s  disk_free_after=15GiB
+warm-b 5 08:06:19 load=[4.42 4.92 4.40] disk_free=15GiB top=[231.4 bazel(shipping-a-button-code); 58.1 com.apple.Virtualization.VirtualMachine; 33.1 fseventsd; ]
+warm-b 5 .366 s EXIT=0 server_rss_peak=774MiB Critical Path: 0.00s  disk_free_after=15GiB
+EXIT=0

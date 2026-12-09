@@ -1,0 +1,10 @@
+phase markers: Launch Blaze 0.0 s -> Initialize command 1.1 s -> Evaluate target patterns 1.9 s -> Load, analyze dependencies and build artifacts 2.0 s -> Complete build 346.8 s
+fetch events: 3610, wall-clock union 17.9 s (1.5-21.2 s)
+      6.9 s  @@hermetic_cc_toolchain++toolchains+zig_config
+      5.5 s  @@hermetic_cc_toolchain++toolchains+zig_config
+      2.3 s  @@rules_cc++cc_configure_extension+local_config_cc
+      1.6 s  @@bazel_tools+xcode_configure_extension+local_config_xcode
+      1.0 s  @@rules_swift++non_module_deps+build_bazel_rules_swift_local_config
+bazel module processing: 831 events, union 1.0 s; longest evaluate module extension: @@aspect_rules_js+//npm:extensions.bzl%npm 0.5 s
+action processing: 1173 events, union 324.6 s (2.1-346.7 s)
+event categories (count): general information 5886, Fetching repository 3610, Unknown event 1334, action processing 1173, package creation 926, bazel module processing 831, action count (local) 812, complete action execution 360, Starlark user function call 81, critical path component 47, gc notification 41, Starlark builtin function call 30

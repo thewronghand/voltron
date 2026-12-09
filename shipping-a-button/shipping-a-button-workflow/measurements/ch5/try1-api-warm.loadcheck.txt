@@ -1,0 +1,16 @@
+2026-12-09 07:47:04
+ 7:47  up 19 days, 21:24, 2 users, load averages: 2.55 3.68 5.89
+ %CPU COMM
+156.3 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  3.5 /usr/sbin/cfprefsd
+  3.1 bash
+  3.0 /usr/libexec/opendirectoryd
+  2.9 /opt/homebrew/bin/limactl
+2026-12-09 07:47:12
+ 7:47  up 19 days, 21:24, 2 users, load averages: 2.35 3.62 5.86
+ %CPU COMM
+138.6 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 17.6 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
+  3.5 /usr/sbin/cfprefsd
+  3.2 /usr/libexec/opendirectoryd
+  3.1 /opt/homebrew/bin/limactl

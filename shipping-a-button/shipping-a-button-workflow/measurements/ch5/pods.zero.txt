@@ -1,0 +1,62 @@
+2026-12-09 07:46:50
+acme-data/dgraph-0 phase=Running running_containers=2 spec=dgraph init=istio-init,istio-proxy(sidecar)
+acme-data/kafka-0 phase=Running running_containers=2 spec=kafka init=istio-init,istio-proxy(sidecar)
+acme-data/neo4j-0 phase=Running running_containers=2 spec=neo4j init=istio-init,istio-proxy(sidecar)
+acme/button-59f8c446c4-kgrf6 phase=Running running_containers=2 spec=button init=istio-init,istio-proxy(sidecar)
+acme/button-worker-c667c8fc-2kjbp phase=Running running_containers=2 spec=button-worker init=istio-init,istio-proxy(sidecar)
+acme/counter-56b8876b5b-g9st7 phase=Running running_containers=2 spec=counter init=istio-init,istio-proxy(sidecar)
+acme/hierarchy-787c99565c-ldjss phase=Running running_containers=2 spec=hierarchy init=istio-init,istio-proxy(sidecar)
+acme/ingest-qqmns phase=Succeeded running_containers=0 spec=ingest init=istio-init,istio-proxy(sidecar)
+acme/interactions-5b85f58986-45l79 phase=Running running_containers=2 spec=interactions init=istio-init,istio-proxy(sidecar)
+acme/portal-leptos-7c9cb4d5bd-m45c7 phase=Running running_containers=2 spec=portal-leptos init=istio-init,istio-proxy(sidecar)
+acme/portal-next-74f7b95f9-ntn2l phase=Running running_containers=2 spec=portal-next init=istio-init,istio-proxy(sidecar)
+acme/settlement-56f766cd7-nc6g4 phase=Running running_containers=2 spec=settlement init=istio-init,istio-proxy(sidecar)
+istio-system/istio-ingressgateway-75fb7c6686-nrt7q phase=Running running_containers=1 spec=istio-proxy init=
+istio-system/istiod-5745d64657-qw8lx phase=Running running_containers=1 spec=discovery init=
+knative-serving/activator-74bf66d98c-4hdqd phase=Running running_containers=2 spec=activator init=istio-init,istio-proxy(sidecar)
+knative-serving/autoscaler-79f4c4c55-8bg9f phase=Running running_containers=2 spec=autoscaler init=istio-init,istio-proxy(sidecar)
+knative-serving/controller-78688966c6-2lb4g phase=Running running_containers=1 spec=controller init=
+knative-serving/net-istio-controller-554c74bf7b-xqlkj phase=Running running_containers=1 spec=controller init=
+knative-serving/net-istio-webhook-569d8b9d88-c5fsn phase=Running running_containers=1 spec=webhook init=
+knative-serving/webhook-6487f79464-vz885 phase=Running running_containers=1 spec=webhook init=
+kube-system/coredns-7d764666f9-gp9bp phase=Running running_containers=1 spec=coredns init=
+kube-system/coredns-7d764666f9-skgqh phase=Running running_containers=1 spec=coredns init=
+kube-system/etcd-shipping-a-button-control-plane phase=Running running_containers=1 spec=etcd init=
+kube-system/kindnet-7zsqw phase=Running running_containers=1 spec=kindnet-cni init=
+kube-system/kube-apiserver-shipping-a-button-control-plane phase=Running running_containers=1 spec=kube-apiserver init=
+kube-system/kube-controller-manager-shipping-a-button-control-plane phase=Running running_containers=1 spec=kube-controller-manager init=
+kube-system/kube-proxy-2xpgt phase=Running running_containers=1 spec=kube-proxy init=
+kube-system/kube-scheduler-shipping-a-button-control-plane phase=Running running_containers=1 spec=kube-scheduler init=
+local-path-storage/local-path-provisioner-67b778fdf6-6r2gr phase=Running running_containers=1 spec=local-path-provisioner init=
+pods=29 running_containers=41 (regular 28 + native sidecar init 13)
+distinct pod images=28
+acme/button-worker:chapter-5
+acme/button:chapter-5
+acme/counter:chapter-5
+acme/hierarchy:chapter-5
+acme/ingest:chapter-5
+acme/interactions:chapter-5
+acme/portal-leptos:chapter-5
+acme/portal-next:chapter-5
+acme/settlement:chapter-5
+apache/kafka:3.9.1@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed
+dgraph/standalone:v23.1.1@sha256:6528847c4a9cb94c3329d798ced4da5d5cfd38cd0d39f84ab66f845391456054
+docker.io/istio/pilot:1.31.2@sha256:cc1376dfd15b82c2e1a5dae72c3064503391bc20969805c7901ed823dad94e94
+docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256
+docker.io/kindest/kindnetd:v20260820-69b56db7
+docker.io/kindest/local-path-provisioner:v20260820-69b56db7
+gcr.io/knative-releases/knative.dev/net-istio/cmd/controller@sha256:cf1530d3b625d247114f006e4902ba8c0f2a3196d1d7a6b7acbeb7d7db11d148
+gcr.io/knative-releases/knative.dev/net-istio/cmd/webhook@sha256:ac5c0458f32e353a635919ccd89fe77a7bf650c5354dd76c71e9316eff5de65d
+gcr.io/knative-releases/knative.dev/serving/cmd/activator@sha256:f76dc52d6d8905c8c6c488509246ba8c7d7fcff78c52f826937c59ab567d755e
+gcr.io/knative-releases/knative.dev/serving/cmd/autoscaler@sha256:9f5e69ba05b6b8fe76943c721d98f6dc7709ffb809160d5d8ddab44017c7af35
+gcr.io/knative-releases/knative.dev/serving/cmd/controller@sha256:0e914faca51088b1fc4d2ca6f331661e5b1b369aa522666f8dfcc8191f3f1a11
+gcr.io/knative-releases/knative.dev/serving/cmd/webhook@sha256:ca719a80b9c3f74b002ad646b53de4116a8e805eb9845dbd639cbd1aa2d46fcf
+neo4j:5.26-community@sha256:eaee4488d580749ce332bd028f5be3917edf91f562d76c5443a51c08ec347b1f
+registry.k8s.io/coredns/coredns:v1.13.1
+registry.k8s.io/etcd:3.6.6-0
+registry.k8s.io/kube-apiserver:v1.35.8
+registry.k8s.io/kube-controller-manager:v1.35.8
+registry.k8s.io/kube-proxy:v1.35.8
+registry.k8s.io/kube-scheduler:v1.35.8
+# loadtest namespace:
+u1000-xwxdx   0/1   Completed   0     4d3h

@@ -1,0 +1,55 @@
+== 10:07:14 move the server repository cache aside: /private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache -> /private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache-server-keep
+798M	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/content_addressable
+4.3G	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/contents
+desktop-cold-dl 1 10:07:23 load=[47.43 39.14 24.03] disk_free=24GiB top=[118.8 fseventsd; 52.4 com.apple.Virtualization.VirtualMachine; 14.2 mdworker_shared; ]
+desktop-cold-dl 1 385.372 s EXIT=0 server_rss_peak=924MiB Critical Path: 123.75s 1431 processes disk_free_after=22GiB
+== 10:13:48 desktop downloads in the repository cache:
+386M	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/content_addressable
+1.6G	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/contents
+desktop-cold 1 10:13:52 load=[45.90 35.95 26.03] disk_free=23GiB top=[81.9 com.apple.Virtualization.VirtualMachine; 63.4 assetsubscriptiond; 27.5 fseventsd; ]
+desktop-cold 1 234.800 s EXIT=0 server_rss_peak=761MiB Critical Path: 184.07s 1431 processes disk_free_after=22GiB
+desktop-warm 1 10:17:47 load=[45.50 38.46 29.24] disk_free=22GiB top=[190.5 bazel(shipping-a-button-code); 96.7 fseventsd; 57.9 com.apple.Virtualization.VirtualMachine; ]
+desktop-warm 1 .374 s EXIT=0 server_rss_peak=764MiB Critical Path: 0.00s  disk_free_after=22GiB
+desktop-warm 2 10:17:48 load=[45.50 38.46 29.24] disk_free=22GiB top=[342.8 bazel(shipping-a-button-code); 103.7 fseventsd; 51.2 node; ]
+desktop-warm 2 .295 s EXIT=0 server_rss_peak=785MiB Critical Path: 0.00s  disk_free_after=22GiB
+desktop-warm 3 10:17:49 load=[45.50 38.46 29.24] disk_free=22GiB top=[183.4 bazel(shipping-a-button-code); 103.0 fseventsd; 55.8 com.apple.Virtualization.VirtualMachine; ]
+desktop-warm 3 .267 s EXIT=0 server_rss_peak=787MiB Critical Path: 0.00s  disk_free_after=22GiB
+desktop-warm 4 10:17:49 load=[45.50 38.46 29.24] disk_free=22GiB top=[136.4 bazel(shipping-a-button-code); 101.7 fseventsd; 71.2 node; ]
+desktop-warm 4 .247 s EXIT=0 server_rss_peak=791MiB Critical Path: 0.00s  disk_free_after=22GiB
+desktop-warm 5 10:17:50 load=[45.50 38.46 29.24] disk_free=22GiB top=[102.0 fseventsd; 91.1 bazel(shipping-a-button-code); 90.0 node; ]
+desktop-warm 5 .226 s EXIT=0 server_rss_peak=792MiB Critical Path: 0.00s  disk_free_after=22GiB
+== binary opt: bazel-out/darwin_arm64-opt/bin/desktop/dashboard/dashboard 22976384 B
+== binary fastbuild: bazel-out/darwin_arm64-fastbuild/bin/desktop/dashboard/dashboard 73597736 B (build after the opt one, same output base: 62.037 s EXIT=0 769 processes)
+== 10:18:53 headless runs
+10:18  up 19 days, 23:56, 2 users, load averages: 34.86 36.81 29.30
+api-edge wake 200 18.964721
+dump 1 wall=1.525 EXIT=0 maxrss=25395200 bytes=8667
+dump 2 wall=.197 EXIT=1 maxrss=23724032 bytes=2951
+dump 3 wall=.172 EXIT=0 maxrss=27181056 bytes=8667
+dump 4 wall=.297 EXIT=0 maxrss=26345472 bytes=8667
+dump 5 wall=.240 EXIT=0 maxrss=26509312 bytes=8667
+api-edge wake 200 0.014035
+press 1 wall=.849 EXIT=0 maxrss=26525696 file_after_start=.823810918 file_bytes=1639 same_as_1=yes
+/Users/euihyeon/dev/voltron-personal/shipping-a-button/shipping-a-button-workflow/measurements/ch5/desktop-headless.sh: 줄 25: /private/tmp/claude-501/s/412317647065/scratchpad/t8a-desktop/headless/press.2.csv: No such file or directory
+press 2 wall=.266 EXIT=1 maxrss=23822336 file_after_start=-1796779156.404 file_bytes= same_as_1=no
+/Users/euihyeon/dev/voltron-personal/shipping-a-button/shipping-a-button-workflow/measurements/ch5/desktop-headless.sh: 줄 25: /private/tmp/claude-501/s/412317647065/scratchpad/t8a-desktop/headless/press.3.csv: No such file or directory
+press 3 wall=.096 EXIT=1 maxrss=23838720 file_after_start=-1796779156.712 file_bytes= same_as_1=no
+/Users/euihyeon/dev/voltron-personal/shipping-a-button/shipping-a-button-workflow/measurements/ch5/desktop-headless.sh: 줄 25: /private/tmp/claude-501/s/412317647065/scratchpad/t8a-desktop/headless/press.4.csv: No such file or directory
+press 4 wall=.211 EXIT=1 maxrss=23805952 file_after_start=-1796779156.890 file_bytes= same_as_1=no
+/Users/euihyeon/dev/voltron-personal/shipping-a-button/shipping-a-button-workflow/measurements/ch5/desktop-headless.sh: 줄 25: /private/tmp/claude-501/s/412317647065/scratchpad/t8a-desktop/headless/press.5.csv: No such file or directory
+press 5 wall=.162 EXIT=1 maxrss=23805952 file_after_start=-1796779157.154 file_bytes= same_as_1=no
+10:19  up 19 days, 23:57, 2 users, load averages: 26.66 34.72 28.76
+== 10:19:17 restore the server repository cache
+798M	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/content_addressable
+4.2G	/private/tmp/claude-501/s/980738414991/scratchpad/br/repo-cache/contents
+cold 1 10:19:29 load=[25.17 34.12 28.62] disk_free=25GiB top=[94.7 fseventsd; 83.5 node; 80.0 com.apple.Virtualization.VirtualMachine; ]
+cold 1 344.643 s EXIT=0 server_rss_peak=869MiB Critical Path: 195.95s 3414 processes disk_free_after=22GiB
+cold 2 10:25:22 load=[56.06 50.23 37.69] disk_free=25GiB top=[196.4 node; 70.3 com.apple.Virtualization.VirtualMachine; 58.6 replayd; ]
+cold 2 346.969 s EXIT=0 server_rss_peak=957MiB Critical Path: 245.80s 3414 processes disk_free_after=22GiB
+cold 3 10:31:18 load=[92.65 98.53 64.38] disk_free=25GiB top=[94.4 fseventsd; 60.9 com.apple.Virtualization.VirtualMachine; 49.2 mobileassetd; ]
+cold 3 413.293 s EXIT=0 server_rss_peak=854MiB Critical Path: 339.24s 3414 processes disk_free_after=21GiB
+== 10:38:12 layer cache
+layer-cache EXIT=0
+git status EXIT=0
+== 10:38:54 done
+seq EXIT=0

@@ -1,0 +1,489 @@
+# Time until the button worked, Chapter 5 (queried 2026-12-09 07:44:25)
+clock: start 2026-12-08 23:25:25 KST (.ch5-clock: 2026-12-08 23:25:25 KST; git reflog: 2b9bb18 feat/chapter-5-rust@{2026-12-08 23:25:25 +0900}: branch: Created from origin/main)
+commit measured: 5cc7cb21374c6c26ab0e9a75bfee8d892d00b981
+
+## ButtonPressed records, topic interaction.button-pressed.v1 partition 0 (single partition), Kafka CreateTime in KST
+## kafka-console-consumer --offset 26343 (= kafka-get-offsets --time <23:25:25 KST>) --max-messages 270 --property print.timestamp/offset/key=true
+## offset KST-date KST-time merchant period occurred_at(UTC) payload-keys ('--' = gap > 60 s)
+--
+26343 2026-12-08 23:26:18.797 KST M001 2026-07 2026-12-08T14:26:18.788Z schema_version,event_id,type,merchant_id,period,occurred_at
+26344 2026-12-08 23:26:18.810 KST M001 2026-07 2026-12-08T14:26:18.800Z schema_version,event_id,type,merchant_id,period,occurred_at
+26345 2026-12-08 23:26:18.814 KST M001 2026-07 2026-12-08T14:26:18.813Z schema_version,event_id,type,merchant_id,period,occurred_at
+26346 2026-12-08 23:26:18.880 KST M001 2026-07 2026-12-08T14:26:18.880Z schema_version,event_id,type,merchant_id,period,occurred_at
+26347 2026-12-08 23:26:18.892 KST M001 2026-07 2026-12-08T14:26:18.892Z schema_version,event_id,type,merchant_id,period,occurred_at
+26348 2026-12-08 23:26:21.303 KST M001 2026-07 2026-12-08T14:26:21.302Z schema_version,event_id,type,merchant_id,period,occurred_at
+26349 2026-12-08 23:26:21.323 KST M001 2026-07 2026-12-08T14:26:21.323Z schema_version,event_id,type,merchant_id,period,occurred_at
+26350 2026-12-08 23:26:30.485 KST M001 2026-07 2026-12-08T14:26:30.485Z schema_version,event_id,type,merchant_id,period,occurred_at
+26351 2026-12-08 23:26:30.545 KST M001 2026-07 2026-12-08T14:26:30.544Z schema_version,event_id,type,merchant_id,period,occurred_at
+26352 2026-12-08 23:26:30.560 KST M001 2026-07 2026-12-08T14:26:30.560Z schema_version,event_id,type,merchant_id,period,occurred_at
+26353 2026-12-08 23:26:30.579 KST M001 2026-07 2026-12-08T14:26:30.579Z schema_version,event_id,type,merchant_id,period,occurred_at
+26354 2026-12-08 23:27:28.752 KST M001 2026-07 2026-12-08T14:27:28.751Z schema_version,event_id,type,merchant_id,period,occurred_at
+26355 2026-12-08 23:27:28.780 KST M001 2026-07 2026-12-08T14:27:28.780Z schema_version,event_id,type,merchant_id,period,occurred_at
+26356 2026-12-08 23:27:28.795 KST M001 2026-07 2026-12-08T14:27:28.795Z schema_version,event_id,type,merchant_id,period,occurred_at
+26357 2026-12-08 23:27:28.809 KST M001 2026-07 2026-12-08T14:27:28.809Z schema_version,event_id,type,merchant_id,period,occurred_at
+26358 2026-12-08 23:27:38.000 KST M001 2026-07 2026-12-08T14:27:38.000Z schema_version,event_id,type,merchant_id,period,occurred_at
+26359 2026-12-08 23:27:38.013 KST M001 2026-07 2026-12-08T14:27:38.013Z schema_version,event_id,type,merchant_id,period,occurred_at
+26360 2026-12-08 23:27:38.026 KST M001 2026-07 2026-12-08T14:27:38.026Z schema_version,event_id,type,merchant_id,period,occurred_at
+26361 2026-12-08 23:27:38.039 KST M001 2026-07 2026-12-08T14:27:38.039Z schema_version,event_id,type,merchant_id,period,occurred_at
+26362 2026-12-08 23:27:38.052 KST M001 2026-07 2026-12-08T14:27:38.052Z schema_version,event_id,type,merchant_id,period,occurred_at
+26363 2026-12-08 23:27:55.502 KST M001 2026-07 2026-12-08T14:27:55.501Z schema_version,event_id,type,merchant_id,period,occurred_at
+26364 2026-12-08 23:28:24.879 KST M001 2026-07 2026-12-08T14:28:24.879Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26365 2026-12-09 02:36:13.421 KST M001 2026-07 2026-12-08T17:36:13.420Z schema_version,event_id,type,merchant_id,period,occurred_at
+26366 2026-12-09 02:36:13.432 KST M001 2026-07 2026-12-08T17:36:13.432Z schema_version,event_id,type,merchant_id,period,occurred_at
+26367 2026-12-09 02:36:13.444 KST M001 2026-07 2026-12-08T17:36:13.444Z schema_version,event_id,type,merchant_id,period,occurred_at
+26368 2026-12-09 02:36:13.452 KST M001 2026-07 2026-12-08T17:36:13.452Z schema_version,event_id,type,merchant_id,period,occurred_at
+26369 2026-12-09 02:36:13.516 KST M001 2026-07 2026-12-08T17:36:13.516Z schema_version,event_id,type,merchant_id,period,occurred_at
+26370 2026-12-09 02:36:15.655 KST M001 2026-07 2026-12-08T17:36:15.655Z schema_version,event_id,type,merchant_id,period,occurred_at
+26371 2026-12-09 02:36:15.676 KST M001 2026-07 2026-12-08T17:36:15.676Z schema_version,event_id,type,merchant_id,period,occurred_at
+26372 2026-12-09 02:36:24.876 KST M001 2026-07 2026-12-08T17:36:24.876Z schema_version,event_id,type,merchant_id,period,occurred_at
+26373 2026-12-09 02:36:24.910 KST M001 2026-07 2026-12-08T17:36:24.910Z schema_version,event_id,type,merchant_id,period,occurred_at
+26374 2026-12-09 02:36:24.923 KST M001 2026-07 2026-12-08T17:36:24.923Z schema_version,event_id,type,merchant_id,period,occurred_at
+26375 2026-12-09 02:36:25.044 KST M001 2026-07 2026-12-08T17:36:25.044Z schema_version,event_id,type,merchant_id,period,occurred_at
+26376 2026-12-09 02:37:18.756 KST M001 2026-07 2026-12-08T17:37:18.756Z schema_version,event_id,type,merchant_id,period,occurred_at
+26377 2026-12-09 02:37:18.772 KST M001 2026-07 2026-12-08T17:37:18.772Z schema_version,event_id,type,merchant_id,period,occurred_at
+26378 2026-12-09 02:37:18.787 KST M001 2026-07 2026-12-08T17:37:18.786Z schema_version,event_id,type,merchant_id,period,occurred_at
+26379 2026-12-09 02:37:18.909 KST M001 2026-07 2026-12-08T17:37:18.909Z schema_version,event_id,type,merchant_id,period,occurred_at
+26380 2026-12-09 02:37:28.380 KST M001 2026-07 2026-12-08T17:37:28.380Z schema_version,event_id,type,merchant_id,period,occurred_at
+26381 2026-12-09 02:37:28.396 KST M001 2026-07 2026-12-08T17:37:28.396Z schema_version,event_id,type,merchant_id,period,occurred_at
+26382 2026-12-09 02:37:28.523 KST M001 2026-07 2026-12-08T17:37:28.523Z schema_version,event_id,type,merchant_id,period,occurred_at
+26383 2026-12-09 02:37:28.649 KST M001 2026-07 2026-12-08T17:37:28.649Z schema_version,event_id,type,merchant_id,period,occurred_at
+26384 2026-12-09 02:37:28.663 KST M001 2026-07 2026-12-08T17:37:28.663Z schema_version,event_id,type,merchant_id,period,occurred_at
+26385 2026-12-09 02:37:46.008 KST M001 2026-07 2026-12-08T17:37:46.008Z schema_version,event_id,type,merchant_id,period,occurred_at
+26386 2026-12-09 02:38:14.841 KST M001 2026-07 2026-12-08T17:38:14.841Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26387 2026-12-09 02:40:37.938 KST M001 2026-07 2026-12-08T17:40:37.938Z schema_version,event_id,type,merchant_id,period,occurred_at
+26388 2026-12-09 02:40:37.944 KST M001 2026-07 2026-12-08T17:40:37.944Z schema_version,event_id,type,merchant_id,period,occurred_at
+26389 2026-12-09 02:40:37.951 KST M001 2026-07 2026-12-08T17:40:37.951Z schema_version,event_id,type,merchant_id,period,occurred_at
+26390 2026-12-09 02:40:37.958 KST M001 2026-07 2026-12-08T17:40:37.958Z schema_version,event_id,type,merchant_id,period,occurred_at
+26391 2026-12-09 02:40:37.963 KST M001 2026-07 2026-12-08T17:40:37.963Z schema_version,event_id,type,merchant_id,period,occurred_at
+26392 2026-12-09 02:40:40.118 KST M001 2026-07 2026-12-08T17:40:40.118Z schema_version,event_id,type,merchant_id,period,occurred_at
+26393 2026-12-09 02:40:40.149 KST M001 2026-07 2026-12-08T17:40:40.149Z schema_version,event_id,type,merchant_id,period,occurred_at
+26394 2026-12-09 02:40:49.117 KST M001 2026-07 2026-12-08T17:40:49.117Z schema_version,event_id,type,merchant_id,period,occurred_at
+26395 2026-12-09 02:40:49.163 KST M001 2026-07 2026-12-08T17:40:49.163Z schema_version,event_id,type,merchant_id,period,occurred_at
+26396 2026-12-09 02:40:49.177 KST M001 2026-07 2026-12-08T17:40:49.177Z schema_version,event_id,type,merchant_id,period,occurred_at
+26397 2026-12-09 02:40:49.300 KST M001 2026-07 2026-12-08T17:40:49.300Z schema_version,event_id,type,merchant_id,period,occurred_at
+26398 2026-12-09 02:41:43.224 KST M001 2026-07 2026-12-08T17:41:43.224Z schema_version,event_id,type,merchant_id,period,occurred_at
+26399 2026-12-09 02:41:43.237 KST M001 2026-07 2026-12-08T17:41:43.237Z schema_version,event_id,type,merchant_id,period,occurred_at
+26400 2026-12-09 02:41:43.358 KST M001 2026-07 2026-12-08T17:41:43.358Z schema_version,event_id,type,merchant_id,period,occurred_at
+26401 2026-12-09 02:41:43.480 KST M001 2026-07 2026-12-08T17:41:43.480Z schema_version,event_id,type,merchant_id,period,occurred_at
+26402 2026-12-09 02:41:52.791 KST M001 2026-07 2026-12-08T17:41:52.791Z schema_version,event_id,type,merchant_id,period,occurred_at
+26403 2026-12-09 02:41:52.879 KST M001 2026-07 2026-12-08T17:41:52.879Z schema_version,event_id,type,merchant_id,period,occurred_at
+26404 2026-12-09 02:41:52.893 KST M001 2026-07 2026-12-08T17:41:52.893Z schema_version,event_id,type,merchant_id,period,occurred_at
+26405 2026-12-09 02:41:52.908 KST M001 2026-07 2026-12-08T17:41:52.908Z schema_version,event_id,type,merchant_id,period,occurred_at
+26406 2026-12-09 02:41:53.030 KST M001 2026-07 2026-12-08T17:41:53.030Z schema_version,event_id,type,merchant_id,period,occurred_at
+26407 2026-12-09 02:42:10.421 KST M001 2026-07 2026-12-08T17:42:10.421Z schema_version,event_id,type,merchant_id,period,occurred_at
+26408 2026-12-09 02:42:39.601 KST M001 2026-07 2026-12-08T17:42:39.601Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26409 2026-12-09 03:30:26.857 KST M001 2026-07 2026-12-08T18:30:26.856Z schema_version,event_id,type,merchant_id,period,occurred_at
+26410 2026-12-09 03:30:26.867 KST M001 2026-07 2026-12-08T18:30:26.867Z schema_version,event_id,type,merchant_id,period,occurred_at
+26411 2026-12-09 03:30:26.871 KST M001 2026-07 2026-12-08T18:30:26.871Z schema_version,event_id,type,merchant_id,period,occurred_at
+26412 2026-12-09 03:30:26.876 KST M001 2026-07 2026-12-08T18:30:26.876Z schema_version,event_id,type,merchant_id,period,occurred_at
+26413 2026-12-09 03:30:26.881 KST M001 2026-07 2026-12-08T18:30:26.881Z schema_version,event_id,type,merchant_id,period,occurred_at
+26414 2026-12-09 03:30:29.160 KST M001 2026-07 2026-12-08T18:30:29.160Z schema_version,event_id,type,merchant_id,period,occurred_at
+26415 2026-12-09 03:30:29.178 KST M001 2026-07 2026-12-08T18:30:29.178Z schema_version,event_id,type,merchant_id,period,occurred_at
+26416 2026-12-09 03:30:38.175 KST M001 2026-07 2026-12-08T18:30:38.175Z schema_version,event_id,type,merchant_id,period,occurred_at
+26417 2026-12-09 03:30:38.221 KST M001 2026-07 2026-12-08T18:30:38.221Z schema_version,event_id,type,merchant_id,period,occurred_at
+26418 2026-12-09 03:30:38.233 KST M001 2026-07 2026-12-08T18:30:38.233Z schema_version,event_id,type,merchant_id,period,occurred_at
+26419 2026-12-09 03:30:38.356 KST M001 2026-07 2026-12-08T18:30:38.356Z schema_version,event_id,type,merchant_id,period,occurred_at
+26420 2026-12-09 03:31:32.663 KST M001 2026-07 2026-12-08T18:31:32.663Z schema_version,event_id,type,merchant_id,period,occurred_at
+26421 2026-12-09 03:31:32.698 KST M001 2026-07 2026-12-08T18:31:32.698Z schema_version,event_id,type,merchant_id,period,occurred_at
+26422 2026-12-09 03:31:32.743 KST M001 2026-07 2026-12-08T18:31:32.743Z schema_version,event_id,type,merchant_id,period,occurred_at
+26423 2026-12-09 03:31:32.788 KST M001 2026-07 2026-12-08T18:31:32.788Z schema_version,event_id,type,merchant_id,period,occurred_at
+26424 2026-12-09 03:31:41.889 KST M001 2026-07 2026-12-08T18:31:41.889Z schema_version,event_id,type,merchant_id,period,occurred_at
+26425 2026-12-09 03:31:41.917 KST M001 2026-07 2026-12-08T18:31:41.917Z schema_version,event_id,type,merchant_id,period,occurred_at
+26426 2026-12-09 03:31:41.944 KST M001 2026-07 2026-12-08T18:31:41.944Z schema_version,event_id,type,merchant_id,period,occurred_at
+26427 2026-12-09 03:31:41.968 KST M001 2026-07 2026-12-08T18:31:41.968Z schema_version,event_id,type,merchant_id,period,occurred_at
+26428 2026-12-09 03:31:42.035 KST M001 2026-07 2026-12-08T18:31:42.035Z schema_version,event_id,type,merchant_id,period,occurred_at
+26429 2026-12-09 03:31:59.459 KST M001 2026-07 2026-12-08T18:31:59.459Z schema_version,event_id,type,merchant_id,period,occurred_at
+26430 2026-12-09 03:32:30.176 KST M001 2026-07 2026-12-08T18:32:30.176Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26431 2026-12-09 03:43:16.079 KST M001 2026-07 2026-12-08T18:43:16.079Z schema_version,event_id,type,merchant_id,period,occurred_at
+26432 2026-12-09 03:43:16.083 KST M001 2026-07 2026-12-08T18:43:16.083Z schema_version,event_id,type,merchant_id,period,occurred_at
+26433 2026-12-09 03:43:16.088 KST M001 2026-07 2026-12-08T18:43:16.088Z schema_version,event_id,type,merchant_id,period,occurred_at
+26434 2026-12-09 03:43:16.093 KST M001 2026-07 2026-12-08T18:43:16.093Z schema_version,event_id,type,merchant_id,period,occurred_at
+26435 2026-12-09 03:43:16.098 KST M001 2026-07 2026-12-08T18:43:16.098Z schema_version,event_id,type,merchant_id,period,occurred_at
+26436 2026-12-09 03:43:18.246 KST M001 2026-07 2026-12-08T18:43:18.246Z schema_version,event_id,type,merchant_id,period,occurred_at
+26437 2026-12-09 03:43:18.274 KST M001 2026-07 2026-12-08T18:43:18.274Z schema_version,event_id,type,merchant_id,period,occurred_at
+26438 2026-12-09 03:43:27.240 KST M001 2026-07 2026-12-08T18:43:27.240Z schema_version,event_id,type,merchant_id,period,occurred_at
+26439 2026-12-09 03:43:27.277 KST M001 2026-07 2026-12-08T18:43:27.277Z schema_version,event_id,type,merchant_id,period,occurred_at
+26440 2026-12-09 03:43:27.292 KST M001 2026-07 2026-12-08T18:43:27.292Z schema_version,event_id,type,merchant_id,period,occurred_at
+26441 2026-12-09 03:43:27.304 KST M001 2026-07 2026-12-08T18:43:27.304Z schema_version,event_id,type,merchant_id,period,occurred_at
+26442 2026-12-09 03:44:21.041 KST M001 2026-07 2026-12-08T18:44:21.041Z schema_version,event_id,type,merchant_id,period,occurred_at
+26443 2026-12-09 03:44:21.055 KST M001 2026-07 2026-12-08T18:44:21.055Z schema_version,event_id,type,merchant_id,period,occurred_at
+26444 2026-12-09 03:44:21.180 KST M001 2026-07 2026-12-08T18:44:21.180Z schema_version,event_id,type,merchant_id,period,occurred_at
+26445 2026-12-09 03:44:21.303 KST M001 2026-07 2026-12-08T18:44:21.303Z schema_version,event_id,type,merchant_id,period,occurred_at
+26446 2026-12-09 03:44:30.618 KST M001 2026-07 2026-12-08T18:44:30.618Z schema_version,event_id,type,merchant_id,period,occurred_at
+26447 2026-12-09 03:44:30.742 KST M001 2026-07 2026-12-08T18:44:30.742Z schema_version,event_id,type,merchant_id,period,occurred_at
+26448 2026-12-09 03:44:30.743 KST M001 2026-07 2026-12-08T18:44:30.743Z schema_version,event_id,type,merchant_id,period,occurred_at
+26449 2026-12-09 03:44:30.864 KST M001 2026-07 2026-12-08T18:44:30.864Z schema_version,event_id,type,merchant_id,period,occurred_at
+26450 2026-12-09 03:44:30.989 KST M001 2026-07 2026-12-08T18:44:30.989Z schema_version,event_id,type,merchant_id,period,occurred_at
+26451 2026-12-09 03:44:48.328 KST M001 2026-07 2026-12-08T18:44:48.328Z schema_version,event_id,type,merchant_id,period,occurred_at
+26452 2026-12-09 03:45:17.242 KST M001 2026-07 2026-12-08T18:45:17.242Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26453 2026-12-09 04:28:48.545 KST M001 2026-07 2026-12-08T19:28:48.545Z schema_version,event_id,type,merchant_id,period,occurred_at
+26454 2026-12-09 04:29:03.435 KST M001 2026-07 2026-12-08T19:29:03.435Z schema_version,event_id,type,merchant_id,period,occurred_at
+26455 2026-12-09 04:29:03.442 KST M001 2026-07 2026-12-08T19:29:03.442Z schema_version,event_id,type,merchant_id,period,occurred_at
+26456 2026-12-09 04:29:03.447 KST M001 2026-07 2026-12-08T19:29:03.447Z schema_version,event_id,type,merchant_id,period,occurred_at
+26457 2026-12-09 04:29:03.454 KST M001 2026-07 2026-12-08T19:29:03.454Z schema_version,event_id,type,merchant_id,period,occurred_at
+26458 2026-12-09 04:29:03.460 KST M001 2026-07 2026-12-08T19:29:03.460Z schema_version,event_id,type,merchant_id,period,occurred_at
+26459 2026-12-09 04:29:05.734 KST M001 2026-07 2026-12-08T19:29:05.734Z schema_version,event_id,type,merchant_id,period,occurred_at
+26460 2026-12-09 04:29:05.753 KST M001 2026-07 2026-12-08T19:29:05.753Z schema_version,event_id,type,merchant_id,period,occurred_at
+26461 2026-12-09 04:29:14.710 KST M001 2026-07 2026-12-08T19:29:14.710Z schema_version,event_id,type,merchant_id,period,occurred_at
+26462 2026-12-09 04:29:14.734 KST M001 2026-07 2026-12-08T19:29:14.734Z schema_version,event_id,type,merchant_id,period,occurred_at
+26463 2026-12-09 04:29:14.860 KST M001 2026-07 2026-12-08T19:29:14.860Z schema_version,event_id,type,merchant_id,period,occurred_at
+26464 2026-12-09 04:29:14.986 KST M001 2026-07 2026-12-08T19:29:14.986Z schema_version,event_id,type,merchant_id,period,occurred_at
+26465 2026-12-09 04:30:08.335 KST M001 2026-07 2026-12-08T19:30:08.335Z schema_version,event_id,type,merchant_id,period,occurred_at
+26466 2026-12-09 04:30:08.349 KST M001 2026-07 2026-12-08T19:30:08.349Z schema_version,event_id,type,merchant_id,period,occurred_at
+26467 2026-12-09 04:30:08.474 KST M001 2026-07 2026-12-08T19:30:08.474Z schema_version,event_id,type,merchant_id,period,occurred_at
+26468 2026-12-09 04:30:08.600 KST M001 2026-07 2026-12-08T19:30:08.600Z schema_version,event_id,type,merchant_id,period,occurred_at
+26469 2026-12-09 04:30:17.867 KST M001 2026-07 2026-12-08T19:30:17.867Z schema_version,event_id,type,merchant_id,period,occurred_at
+26470 2026-12-09 04:30:17.883 KST M001 2026-07 2026-12-08T19:30:17.883Z schema_version,event_id,type,merchant_id,period,occurred_at
+26471 2026-12-09 04:30:17.896 KST M001 2026-07 2026-12-08T19:30:17.896Z schema_version,event_id,type,merchant_id,period,occurred_at
+26472 2026-12-09 04:30:18.021 KST M001 2026-07 2026-12-08T19:30:18.021Z schema_version,event_id,type,merchant_id,period,occurred_at
+26473 2026-12-09 04:30:18.143 KST M001 2026-07 2026-12-08T19:30:18.143Z schema_version,event_id,type,merchant_id,period,occurred_at
+26474 2026-12-09 04:30:35.694 KST M001 2026-07 2026-12-08T19:30:35.694Z schema_version,event_id,type,merchant_id,period,occurred_at
+26475 2026-12-09 04:31:04.650 KST M001 2026-07 2026-12-08T19:31:04.650Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26476 2026-12-09 04:51:31.488 KST M001 2026-07 2026-12-08T19:51:31.488Z schema_version,event_id,type,merchant_id,period,occurred_at
+26477 2026-12-09 04:51:31.494 KST M001 2026-07 2026-12-08T19:51:31.494Z schema_version,event_id,type,merchant_id,period,occurred_at
+26478 2026-12-09 04:51:31.500 KST M001 2026-07 2026-12-08T19:51:31.500Z schema_version,event_id,type,merchant_id,period,occurred_at
+26479 2026-12-09 04:51:31.507 KST M001 2026-07 2026-12-08T19:51:31.507Z schema_version,event_id,type,merchant_id,period,occurred_at
+26480 2026-12-09 04:51:31.512 KST M001 2026-07 2026-12-08T19:51:31.512Z schema_version,event_id,type,merchant_id,period,occurred_at
+26481 2026-12-09 04:51:33.618 KST M001 2026-07 2026-12-08T19:51:33.618Z schema_version,event_id,type,merchant_id,period,occurred_at
+26482 2026-12-09 04:51:33.635 KST M001 2026-07 2026-12-08T19:51:33.635Z schema_version,event_id,type,merchant_id,period,occurred_at
+26483 2026-12-09 04:51:42.819 KST M001 2026-07 2026-12-08T19:51:42.819Z schema_version,event_id,type,merchant_id,period,occurred_at
+26484 2026-12-09 04:51:42.849 KST M001 2026-07 2026-12-08T19:51:42.849Z schema_version,event_id,type,merchant_id,period,occurred_at
+26485 2026-12-09 04:51:42.863 KST M001 2026-07 2026-12-08T19:51:42.863Z schema_version,event_id,type,merchant_id,period,occurred_at
+26486 2026-12-09 04:51:42.875 KST M001 2026-07 2026-12-08T19:51:42.875Z schema_version,event_id,type,merchant_id,period,occurred_at
+26487 2026-12-09 04:52:36.621 KST M001 2026-07 2026-12-08T19:52:36.621Z schema_version,event_id,type,merchant_id,period,occurred_at
+26488 2026-12-09 04:52:36.639 KST M001 2026-07 2026-12-08T19:52:36.639Z schema_version,event_id,type,merchant_id,period,occurred_at
+26489 2026-12-09 04:52:36.653 KST M001 2026-07 2026-12-08T19:52:36.653Z schema_version,event_id,type,merchant_id,period,occurred_at
+26490 2026-12-09 04:52:36.775 KST M001 2026-07 2026-12-08T19:52:36.775Z schema_version,event_id,type,merchant_id,period,occurred_at
+26491 2026-12-09 04:52:46.164 KST M001 2026-07 2026-12-08T19:52:46.164Z schema_version,event_id,type,merchant_id,period,occurred_at
+26492 2026-12-09 04:52:46.179 KST M001 2026-07 2026-12-08T19:52:46.179Z schema_version,event_id,type,merchant_id,period,occurred_at
+26493 2026-12-09 04:52:46.304 KST M001 2026-07 2026-12-08T19:52:46.304Z schema_version,event_id,type,merchant_id,period,occurred_at
+26494 2026-12-09 04:52:46.318 KST M001 2026-07 2026-12-08T19:52:46.318Z schema_version,event_id,type,merchant_id,period,occurred_at
+26495 2026-12-09 04:52:46.439 KST M001 2026-07 2026-12-08T19:52:46.439Z schema_version,event_id,type,merchant_id,period,occurred_at
+26496 2026-12-09 04:53:03.970 KST M001 2026-07 2026-12-08T19:53:03.970Z schema_version,event_id,type,merchant_id,period,occurred_at
+26497 2026-12-09 04:53:32.946 KST M001 2026-07 2026-12-08T19:53:32.946Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26498 2026-12-09 05:19:17.527 KST M002 2026-07 2026-12-08T20:19:17.527Z schema_version,event_id,type,merchant_id,period,occurred_at
+26499 2026-12-09 05:19:18.752 KST M008 2026-08 2026-12-08T20:19:18.752Z schema_version,event_id,type,merchant_id,period,occurred_at
+26500 2026-12-09 05:19:19.888 KST M016 2026-09 2026-12-08T20:19:19.888Z schema_version,event_id,type,merchant_id,period,occurred_at
+26501 2026-12-09 05:19:21.166 KST M005 2026-08 2026-12-08T20:19:21.166Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26502 2026-12-09 05:43:09.283 KST M001 2026-07 2026-12-08T20:43:09.283Z schema_version,event_id,type,merchant_id,period,occurred_at
+26503 2026-12-09 05:43:09.298 KST M001 2026-07 2026-12-08T20:43:09.298Z schema_version,event_id,type,merchant_id,period,occurred_at
+26504 2026-12-09 05:43:09.303 KST M001 2026-07 2026-12-08T20:43:09.303Z schema_version,event_id,type,merchant_id,period,occurred_at
+26505 2026-12-09 05:43:09.309 KST M001 2026-07 2026-12-08T20:43:09.309Z schema_version,event_id,type,merchant_id,period,occurred_at
+26506 2026-12-09 05:43:09.314 KST M001 2026-07 2026-12-08T20:43:09.314Z schema_version,event_id,type,merchant_id,period,occurred_at
+26507 2026-12-09 05:43:11.433 KST M001 2026-07 2026-12-08T20:43:11.433Z schema_version,event_id,type,merchant_id,period,occurred_at
+26508 2026-12-09 05:43:11.451 KST M001 2026-07 2026-12-08T20:43:11.451Z schema_version,event_id,type,merchant_id,period,occurred_at
+26509 2026-12-09 05:43:20.491 KST M001 2026-07 2026-12-08T20:43:20.491Z schema_version,event_id,type,merchant_id,period,occurred_at
+26510 2026-12-09 05:43:20.511 KST M001 2026-07 2026-12-08T20:43:20.511Z schema_version,event_id,type,merchant_id,period,occurred_at
+26511 2026-12-09 05:43:20.634 KST M001 2026-07 2026-12-08T20:43:20.634Z schema_version,event_id,type,merchant_id,period,occurred_at
+26512 2026-12-09 05:43:20.757 KST M001 2026-07 2026-12-08T20:43:20.757Z schema_version,event_id,type,merchant_id,period,occurred_at
+26513 2026-12-09 05:44:14.619 KST M001 2026-07 2026-12-08T20:44:14.619Z schema_version,event_id,type,merchant_id,period,occurred_at
+26514 2026-12-09 05:44:14.746 KST M001 2026-07 2026-12-08T20:44:14.746Z schema_version,event_id,type,merchant_id,period,occurred_at
+26515 2026-12-09 05:44:14.759 KST M001 2026-07 2026-12-08T20:44:14.759Z schema_version,event_id,type,merchant_id,period,occurred_at
+26516 2026-12-09 05:44:14.882 KST M001 2026-07 2026-12-08T20:44:14.882Z schema_version,event_id,type,merchant_id,period,occurred_at
+26517 2026-12-09 05:44:24.287 KST M001 2026-07 2026-12-08T20:44:24.287Z schema_version,event_id,type,merchant_id,period,occurred_at
+26518 2026-12-09 05:44:24.303 KST M001 2026-07 2026-12-08T20:44:24.303Z schema_version,event_id,type,merchant_id,period,occurred_at
+26519 2026-12-09 05:44:24.317 KST M001 2026-07 2026-12-08T20:44:24.317Z schema_version,event_id,type,merchant_id,period,occurred_at
+26520 2026-12-09 05:44:24.438 KST M001 2026-07 2026-12-08T20:44:24.438Z schema_version,event_id,type,merchant_id,period,occurred_at
+26521 2026-12-09 05:44:24.560 KST M001 2026-07 2026-12-08T20:44:24.560Z schema_version,event_id,type,merchant_id,period,occurred_at
+26522 2026-12-09 05:44:42.191 KST M001 2026-07 2026-12-08T20:44:42.191Z schema_version,event_id,type,merchant_id,period,occurred_at
+26523 2026-12-09 05:45:11.352 KST M001 2026-07 2026-12-08T20:45:11.352Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26524 2026-12-09 05:47:16.328 KST M001 2026-07 2026-12-08T20:47:16.328Z schema_version,event_id,type,merchant_id,period,occurred_at
+26525 2026-12-09 05:47:28.224 KST M002 2026-07 2026-12-08T20:47:28.224Z schema_version,event_id,type,merchant_id,period,occurred_at
+26526 2026-12-09 05:47:29.419 KST M008 2026-08 2026-12-08T20:47:29.419Z schema_version,event_id,type,merchant_id,period,occurred_at
+26527 2026-12-09 05:47:30.591 KST M016 2026-09 2026-12-08T20:47:30.591Z schema_version,event_id,type,merchant_id,period,occurred_at
+26528 2026-12-09 05:47:31.951 KST M005 2026-08 2026-12-08T20:47:31.951Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26529 2026-12-09 05:49:10.054 KST M001 2026-07 2026-12-08T20:49:10.054Z schema_version,event_id,type,merchant_id,period,occurred_at
+26530 2026-12-09 05:49:10.061 KST M001 2026-07 2026-12-08T20:49:10.061Z schema_version,event_id,type,merchant_id,period,occurred_at
+26531 2026-12-09 05:49:10.066 KST M001 2026-07 2026-12-08T20:49:10.066Z schema_version,event_id,type,merchant_id,period,occurred_at
+26532 2026-12-09 05:49:10.071 KST M001 2026-07 2026-12-08T20:49:10.071Z schema_version,event_id,type,merchant_id,period,occurred_at
+26533 2026-12-09 05:49:10.077 KST M001 2026-07 2026-12-08T20:49:10.077Z schema_version,event_id,type,merchant_id,period,occurred_at
+26534 2026-12-09 05:49:12.352 KST M001 2026-07 2026-12-08T20:49:12.352Z schema_version,event_id,type,merchant_id,period,occurred_at
+26535 2026-12-09 05:49:12.372 KST M001 2026-07 2026-12-08T20:49:12.372Z schema_version,event_id,type,merchant_id,period,occurred_at
+26536 2026-12-09 05:49:21.437 KST M001 2026-07 2026-12-08T20:49:21.437Z schema_version,event_id,type,merchant_id,period,occurred_at
+26537 2026-12-09 05:49:21.463 KST M001 2026-07 2026-12-08T20:49:21.463Z schema_version,event_id,type,merchant_id,period,occurred_at
+26538 2026-12-09 05:49:21.587 KST M001 2026-07 2026-12-08T20:49:21.587Z schema_version,event_id,type,merchant_id,period,occurred_at
+26539 2026-12-09 05:49:21.714 KST M001 2026-07 2026-12-08T20:49:21.714Z schema_version,event_id,type,merchant_id,period,occurred_at
+26540 2026-12-09 05:50:15.687 KST M001 2026-07 2026-12-08T20:50:15.687Z schema_version,event_id,type,merchant_id,period,occurred_at
+26541 2026-12-09 05:50:15.702 KST M001 2026-07 2026-12-08T20:50:15.702Z schema_version,event_id,type,merchant_id,period,occurred_at
+26542 2026-12-09 05:50:15.827 KST M001 2026-07 2026-12-08T20:50:15.827Z schema_version,event_id,type,merchant_id,period,occurred_at
+26543 2026-12-09 05:50:15.950 KST M001 2026-07 2026-12-08T20:50:15.950Z schema_version,event_id,type,merchant_id,period,occurred_at
+26544 2026-12-09 05:50:25.335 KST M001 2026-07 2026-12-08T20:50:25.335Z schema_version,event_id,type,merchant_id,period,occurred_at
+26545 2026-12-09 05:50:25.348 KST M001 2026-07 2026-12-08T20:50:25.348Z schema_version,event_id,type,merchant_id,period,occurred_at
+26546 2026-12-09 05:50:25.360 KST M001 2026-07 2026-12-08T20:50:25.360Z schema_version,event_id,type,merchant_id,period,occurred_at
+26547 2026-12-09 05:50:25.480 KST M001 2026-07 2026-12-08T20:50:25.480Z schema_version,event_id,type,merchant_id,period,occurred_at
+26548 2026-12-09 05:50:25.602 KST M001 2026-07 2026-12-08T20:50:25.602Z schema_version,event_id,type,merchant_id,period,occurred_at
+26549 2026-12-09 05:50:43.240 KST M001 2026-07 2026-12-08T20:50:43.240Z schema_version,event_id,type,merchant_id,period,occurred_at
+26550 2026-12-09 05:51:12.554 KST M001 2026-07 2026-12-08T20:51:12.554Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26551 2026-12-09 07:05:23.087 KST M001 2026-07 2026-12-08T22:05:23.086Z schema_version,event_id,type,merchant_id,period,occurred_at
+26552 2026-12-09 07:05:23.101 KST M001 2026-07 2026-12-08T22:05:23.101Z schema_version,event_id,type,merchant_id,period,occurred_at
+26553 2026-12-09 07:05:23.106 KST M001 2026-07 2026-12-08T22:05:23.106Z schema_version,event_id,type,merchant_id,period,occurred_at
+26554 2026-12-09 07:05:23.113 KST M001 2026-07 2026-12-08T22:05:23.113Z schema_version,event_id,type,merchant_id,period,occurred_at
+26555 2026-12-09 07:05:23.119 KST M001 2026-07 2026-12-08T22:05:23.119Z schema_version,event_id,type,merchant_id,period,occurred_at
+26556 2026-12-09 07:05:25.233 KST M001 2026-07 2026-12-08T22:05:25.233Z schema_version,event_id,type,merchant_id,period,occurred_at
+26557 2026-12-09 07:05:25.248 KST M001 2026-07 2026-12-08T22:05:25.248Z schema_version,event_id,type,merchant_id,period,occurred_at
+26558 2026-12-09 07:05:34.414 KST M001 2026-07 2026-12-08T22:05:34.414Z schema_version,event_id,type,merchant_id,period,occurred_at
+26559 2026-12-09 07:05:34.437 KST M001 2026-07 2026-12-08T22:05:34.437Z schema_version,event_id,type,merchant_id,period,occurred_at
+26560 2026-12-09 07:05:34.450 KST M001 2026-07 2026-12-08T22:05:34.450Z schema_version,event_id,type,merchant_id,period,occurred_at
+26561 2026-12-09 07:05:34.572 KST M001 2026-07 2026-12-08T22:05:34.572Z schema_version,event_id,type,merchant_id,period,occurred_at
+26562 2026-12-09 07:06:28.443 KST M001 2026-07 2026-12-08T22:06:28.443Z schema_version,event_id,type,merchant_id,period,occurred_at
+26563 2026-12-09 07:06:28.458 KST M001 2026-07 2026-12-08T22:06:28.458Z schema_version,event_id,type,merchant_id,period,occurred_at
+26564 2026-12-09 07:06:28.582 KST M001 2026-07 2026-12-08T22:06:28.582Z schema_version,event_id,type,merchant_id,period,occurred_at
+26565 2026-12-09 07:06:28.708 KST M001 2026-07 2026-12-08T22:06:28.708Z schema_version,event_id,type,merchant_id,period,occurred_at
+26566 2026-12-09 07:06:38.131 KST M001 2026-07 2026-12-08T22:06:38.131Z schema_version,event_id,type,merchant_id,period,occurred_at
+26567 2026-12-09 07:06:38.148 KST M001 2026-07 2026-12-08T22:06:38.148Z schema_version,event_id,type,merchant_id,period,occurred_at
+26568 2026-12-09 07:06:38.275 KST M001 2026-07 2026-12-08T22:06:38.275Z schema_version,event_id,type,merchant_id,period,occurred_at
+26569 2026-12-09 07:06:38.290 KST M001 2026-07 2026-12-08T22:06:38.290Z schema_version,event_id,type,merchant_id,period,occurred_at
+26570 2026-12-09 07:06:38.410 KST M001 2026-07 2026-12-08T22:06:38.410Z schema_version,event_id,type,merchant_id,period,occurred_at
+26571 2026-12-09 07:06:56.033 KST M001 2026-07 2026-12-08T22:06:56.033Z schema_version,event_id,type,merchant_id,period,occurred_at
+26572 2026-12-09 07:07:24.957 KST M001 2026-07 2026-12-08T22:07:24.957Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26573 2026-12-09 07:10:07.363 KST M002 2026-07 2026-12-08T22:10:07.363Z schema_version,event_id,type,merchant_id,period,occurred_at
+26574 2026-12-09 07:10:08.532 KST M008 2026-08 2026-12-08T22:10:08.532Z schema_version,event_id,type,merchant_id,period,occurred_at
+26575 2026-12-09 07:10:09.817 KST M016 2026-09 2026-12-08T22:10:09.817Z schema_version,event_id,type,merchant_id,period,occurred_at
+26576 2026-12-09 07:10:11.124 KST M005 2026-08 2026-12-08T22:10:11.124Z schema_version,event_id,type,merchant_id,period,occurred_at
+26577 2026-12-09 07:10:23.798 KST M002 2026-07 2026-12-08T22:10:23.798Z schema_version,event_id,type,merchant_id,period,occurred_at
+26578 2026-12-09 07:10:24.942 KST M008 2026-08 2026-12-08T22:10:24.942Z schema_version,event_id,type,merchant_id,period,occurred_at
+26579 2026-12-09 07:10:26.100 KST M016 2026-09 2026-12-08T22:10:26.100Z schema_version,event_id,type,merchant_id,period,occurred_at
+26580 2026-12-09 07:10:27.310 KST M005 2026-08 2026-12-08T22:10:27.309Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26581 2026-12-09 07:14:19.816 KST M001 2026-07 2026-12-08T22:14:19.816Z schema_version,event_id,type,merchant_id,period,occurred_at
+26582 2026-12-09 07:14:19.822 KST M001 2026-07 2026-12-08T22:14:19.822Z schema_version,event_id,type,merchant_id,period,occurred_at
+26583 2026-12-09 07:14:19.828 KST M001 2026-07 2026-12-08T22:14:19.828Z schema_version,event_id,type,merchant_id,period,occurred_at
+26584 2026-12-09 07:14:19.834 KST M001 2026-07 2026-12-08T22:14:19.834Z schema_version,event_id,type,merchant_id,period,occurred_at
+26585 2026-12-09 07:14:19.839 KST M001 2026-07 2026-12-08T22:14:19.839Z schema_version,event_id,type,merchant_id,period,occurred_at
+26586 2026-12-09 07:14:22.096 KST M001 2026-07 2026-12-08T22:14:22.096Z schema_version,event_id,type,merchant_id,period,occurred_at
+26587 2026-12-09 07:14:22.126 KST M001 2026-07 2026-12-08T22:14:22.126Z schema_version,event_id,type,merchant_id,period,occurred_at
+26588 2026-12-09 07:14:31.175 KST M001 2026-07 2026-12-08T22:14:31.175Z schema_version,event_id,type,merchant_id,period,occurred_at
+26589 2026-12-09 07:14:31.195 KST M001 2026-07 2026-12-08T22:14:31.195Z schema_version,event_id,type,merchant_id,period,occurred_at
+26590 2026-12-09 07:14:31.315 KST M001 2026-07 2026-12-08T22:14:31.315Z schema_version,event_id,type,merchant_id,period,occurred_at
+26591 2026-12-09 07:14:31.438 KST M001 2026-07 2026-12-08T22:14:31.438Z schema_version,event_id,type,merchant_id,period,occurred_at
+26592 2026-12-09 07:15:25.342 KST M001 2026-07 2026-12-08T22:15:25.342Z schema_version,event_id,type,merchant_id,period,occurred_at
+26593 2026-12-09 07:15:25.355 KST M001 2026-07 2026-12-08T22:15:25.355Z schema_version,event_id,type,merchant_id,period,occurred_at
+26594 2026-12-09 07:15:25.479 KST M001 2026-07 2026-12-08T22:15:25.479Z schema_version,event_id,type,merchant_id,period,occurred_at
+26595 2026-12-09 07:15:25.492 KST M001 2026-07 2026-12-08T22:15:25.491Z schema_version,event_id,type,merchant_id,period,occurred_at
+26596 2026-12-09 07:15:34.890 KST M001 2026-07 2026-12-08T22:15:34.890Z schema_version,event_id,type,merchant_id,period,occurred_at
+26597 2026-12-09 07:15:34.908 KST M001 2026-07 2026-12-08T22:15:34.908Z schema_version,event_id,type,merchant_id,period,occurred_at
+26598 2026-12-09 07:15:35.034 KST M001 2026-07 2026-12-08T22:15:35.033Z schema_version,event_id,type,merchant_id,period,occurred_at
+26599 2026-12-09 07:15:35.047 KST M001 2026-07 2026-12-08T22:15:35.047Z schema_version,event_id,type,merchant_id,period,occurred_at
+26600 2026-12-09 07:15:35.059 KST M001 2026-07 2026-12-08T22:15:35.059Z schema_version,event_id,type,merchant_id,period,occurred_at
+26601 2026-12-09 07:15:52.485 KST M001 2026-07 2026-12-08T22:15:52.485Z schema_version,event_id,type,merchant_id,period,occurred_at
+26602 2026-12-09 07:16:21.536 KST M001 2026-07 2026-12-08T22:16:21.536Z schema_version,event_id,type,merchant_id,period,occurred_at
+--
+26603 2026-12-09 07:39:26.441 KST M002 2026-07 2026-12-08T22:39:26.441Z schema_version,event_id,type,merchant_id,period,occurred_at
+26604 2026-12-09 07:39:27.550 KST M008 2026-08 2026-12-08T22:39:27.550Z schema_version,event_id,type,merchant_id,period,occurred_at
+26605 2026-12-09 07:39:28.748 KST M016 2026-09 2026-12-08T22:39:28.748Z schema_version,event_id,type,merchant_id,period,occurred_at
+26606 2026-12-09 07:39:51.516 KST M002 2026-07 2026-12-08T22:39:51.516Z schema_version,event_id,type,merchant_id,period,occurred_at
+26607 2026-12-09 07:39:52.643 KST M008 2026-08 2026-12-08T22:39:52.643Z schema_version,event_id,type,merchant_id,period,occurred_at
+26608 2026-12-09 07:39:53.804 KST M016 2026-09 2026-12-08T22:39:53.804Z schema_version,event_id,type,merchant_id,period,occurred_at
+26609 2026-12-09 07:39:55.014 KST M005 2026-08 2026-12-08T22:39:55.014Z schema_version,event_id,type,merchant_id,period,occurred_at
+
+## kafka-get-offsets --time: 23:25:25 -> 26343, 01:00 -> 26365, 02:00 -> 26365, 03:00 -> 26409, 04:00 -> 26453, 05:00 -> 26498, latest (07:4x) -> 26610
+
+## record batches by producer id (kafka-dump-log on the partition's segments 25260..26551; each button pod's producer gets a new id)
+producer 6050: offsets 26300-26364 batches 65 records 65 multi-record-batches 0 sizes 248 first 16:26:07.352 last 23:28:24.879
+producer 6052: offsets 26365-26408 batches 44 records 44 multi-record-batches 0 sizes 248 first 02:36:13.421 last 02:42:39.601
+producer 6056: offsets 26409-26452 batches 40 records 44 multi-record-batches 4 sizes 248 first 03:30:26.857 last 03:45:17.242
+producer 6060: offsets 26453-26501 batches 48 records 49 multi-record-batches 1 sizes 248 first 04:28:48.545 last 05:19:21.166
+producer 6064: offsets 26502-26550 batches 47 records 49 multi-record-batches 2 sizes 248 first 05:43:09.283 last 05:51:12.554
+producer 6068: offsets 26551-26609 batches 58 records 59 multi-record-batches 1 sizes 248 first 07:05:23.087 last 07:39:55.014
+
+## ReplicaSets in acme (creationTimestamp UTC = KST-9, image, deployment revision, replicas now), from 2026-12-08T03:00Z
+2026-12-08T03:24:09Z   portal-next-6cdf5557b               acme/portal-next:chapter-4     14    0
+2026-12-08T03:24:09Z   settlement-64696c66bb               acme/settlement:chapter-4      16    0
+2026-12-08T03:24:10Z   hierarchy-689f96954d                acme/hierarchy:chapter-4       16    0
+2026-12-08T03:24:10Z   counter-98d7c8d69                   acme/counter:chapter-4         16    0
+2026-12-08T03:24:10Z   button-5c5fcc8c95                   acme/button:chapter-4          16    0
+2026-12-08T03:24:11Z   button-worker-6ffb9c7664            acme/button-worker:chapter-4   14    0
+2026-12-08T03:24:11Z   interactions-59c5674cc9             acme/interactions:chapter-4    17    0
+2026-12-08T03:24:22Z   api-edge-r4-deployment-5bfc5454f6   acme/api-edge:chapter-4        1     0
+2026-12-08T03:43:46Z   button-7bdb779c5b                   acme/button:chapter-4          17    0
+2026-12-08T03:43:46Z   hierarchy-798879f5cf                acme/hierarchy:chapter-4       17    0
+2026-12-08T03:43:46Z   settlement-6cdf5d757                acme/settlement:chapter-4      17    0
+2026-12-08T03:43:46Z   interactions-59749595fb             acme/interactions:chapter-4    18    0
+2026-12-08T03:43:47Z   counter-5f8995bb4b                  acme/counter:chapter-4         17    0
+2026-12-08T03:43:47Z   portal-next-765bd89857              acme/portal-next:chapter-4     15    0
+2026-12-08T03:43:48Z   button-worker-5686bffbf5            acme/button-worker:chapter-4   15    0
+2026-12-08T04:37:06Z   settlement-6776b9d                  acme/settlement:chapter-4      18    0
+2026-12-08T04:37:06Z   portal-next-67c895d6f6              acme/portal-next:chapter-4     16    0
+2026-12-08T04:37:06Z   hierarchy-6f84c4c4d8                acme/hierarchy:chapter-4       18    0
+2026-12-08T04:37:07Z   interactions-5b94fc4875             acme/interactions:chapter-4    19    0
+2026-12-08T04:37:07Z   button-worker-7559bdf8f6            acme/button-worker:chapter-4   16    0
+2026-12-08T04:37:07Z   counter-66dd58dfbf                  acme/counter:chapter-4         18    0
+2026-12-08T04:37:07Z   button-855bc75dc5                   acme/button:chapter-4          18    0
+2026-12-08T04:54:49Z   hierarchy-65f74fbd5f                acme/hierarchy:chapter-4       19    0
+2026-12-08T04:54:49Z   counter-6f687777c8                  acme/counter:chapter-4         19    0
+2026-12-08T04:54:49Z   interactions-5b489988cb             acme/interactions:chapter-4    20    0
+2026-12-08T04:54:49Z   button-fb964c7fb                    acme/button:chapter-4          19    0
+2026-12-08T04:54:50Z   button-worker-84d76b6ccf            acme/button-worker:chapter-4   17    0
+2026-12-08T04:54:50Z   settlement-76c89784f                acme/settlement:chapter-4      19    0
+2026-12-08T04:54:50Z   portal-next-757f8484df              acme/portal-next:chapter-4     17    0
+2026-12-08T05:46:14Z   interactions-78fdb4455b             acme/interactions:chapter-4    21    0
+2026-12-08T05:46:14Z   settlement-55d4dd86b9               acme/settlement:chapter-4      20    0
+2026-12-08T05:46:14Z   portal-next-86c68bc66f              acme/portal-next:chapter-4     18    0
+2026-12-08T05:46:14Z   hierarchy-6dd54756c9                acme/hierarchy:chapter-4       20    0
+2026-12-08T05:46:14Z   button-5c5b89d75b                   acme/button:chapter-4          20    0
+2026-12-08T05:46:15Z   button-worker-bbc8cc8f5             acme/button-worker:chapter-4   18    0
+2026-12-08T05:46:15Z   counter-7d7db7f8f8                  acme/counter:chapter-4         20    0
+2026-12-08T06:21:13Z   button-worker-755894f9d7            acme/button-worker:chapter-4   19    0
+2026-12-08T06:21:13Z   interactions-6458bd944d             acme/interactions:chapter-4    22    0
+2026-12-08T06:21:13Z   portal-next-6f47899b9               acme/portal-next:chapter-4     19    0
+2026-12-08T06:21:13Z   button-566dd9c5b4                   acme/button:chapter-4          21    0
+2026-12-08T06:21:13Z   counter-f95cfb654                   acme/counter:chapter-4         21    0
+2026-12-08T06:21:13Z   settlement-5c54ff4bbf               acme/settlement:chapter-4      21    0
+2026-12-08T06:21:13Z   hierarchy-74f958b99f                acme/hierarchy:chapter-4       21    0
+2026-12-08T17:35:08Z   hierarchy-777fcb6d6d                acme/hierarchy:chapter-5       22    0
+2026-12-08T17:35:08Z   button-759fb4b6b7                   acme/button:chapter-5          22    0
+2026-12-08T17:35:09Z   counter-748fcbd565                  acme/counter:chapter-5         22    0
+2026-12-08T17:35:09Z   interactions-9d4d495bc              acme/interactions:chapter-5    23    0
+2026-12-08T17:35:09Z   portal-next-688d89f99b              acme/portal-next:chapter-5     20    0
+2026-12-08T17:35:09Z   button-worker-6ccf748b8             acme/button-worker:chapter-5   20    0
+2026-12-08T17:35:09Z   settlement-67b87f457d               acme/settlement:chapter-5      22    0
+2026-12-08T17:35:21Z   api-edge-r5-deployment-bdcbff5c6    acme/api-edge:chapter-5        1     0
+2026-12-08T18:29:37Z   portal-leptos-74f68797d9            acme/portal-leptos:chapter-5   1     0
+2026-12-08T18:29:38Z   settlement-5d6f85d6fb               acme/settlement:chapter-5      23    0
+2026-12-08T18:29:38Z   hierarchy-68758d546b                acme/hierarchy:chapter-5       23    0
+2026-12-08T18:29:39Z   interactions-6dcf5c889              acme/interactions:chapter-5    24    0
+2026-12-08T18:29:39Z   counter-bfd5d547                    acme/counter:chapter-5         23    0
+2026-12-08T18:29:39Z   button-764d767fb9                   acme/button:chapter-5          23    0
+2026-12-08T18:29:39Z   portal-next-b4f94cd7d               acme/portal-next:chapter-5     21    0
+2026-12-08T18:29:40Z   portal-leptos-8586cd59bc            acme/portal-leptos:chapter-5   2     0
+2026-12-08T18:29:40Z   button-worker-5cb7567cc8            acme/button-worker:chapter-5   21    0
+2026-12-08T19:27:55Z   button-9c85bf9bd                    acme/button:chapter-5          24    0
+2026-12-08T19:27:55Z   hierarchy-6bbdbd55ff                acme/hierarchy:chapter-5       24    0
+2026-12-08T19:27:55Z   settlement-799667f7b9               acme/settlement:chapter-5      24    0
+2026-12-08T19:27:56Z   interactions-5777f5484              acme/interactions:chapter-5    25    0
+2026-12-08T19:27:56Z   counter-644b8cb74b                  acme/counter:chapter-5         24    0
+2026-12-08T19:27:57Z   portal-leptos-5b98d7cb46            acme/portal-leptos:chapter-5   3     0
+2026-12-08T19:27:57Z   button-worker-79d78f9df5            acme/button-worker:chapter-5   22    0
+2026-12-08T19:27:58Z   portal-next-74c86cdf7               acme/portal-next:chapter-5     22    0
+2026-12-08T20:42:24Z   counter-57f567f49c                  acme/counter:chapter-5         25    0
+2026-12-08T20:42:24Z   interactions-67c668d48c             acme/interactions:chapter-5    26    0
+2026-12-08T20:42:24Z   settlement-97dc776c4                acme/settlement:chapter-5      25    0
+2026-12-08T20:42:24Z   hierarchy-57c8cbb644                acme/hierarchy:chapter-5       25    0
+2026-12-08T20:42:24Z   button-5f5457cfbc                   acme/button:chapter-5          25    0
+2026-12-08T20:42:25Z   portal-leptos-bfb549765             acme/portal-leptos:chapter-5   4     0
+2026-12-08T20:42:25Z   portal-next-5b97cccbcb              acme/portal-next:chapter-5     23    0
+2026-12-08T20:42:25Z   button-worker-79cdfb7bdd            acme/button-worker:chapter-5   23    0
+2026-12-08T22:03:00Z   settlement-56f766cd7                acme/settlement:chapter-5      26    1
+2026-12-08T22:03:00Z   button-59f8c446c4                   acme/button:chapter-5          26    1
+2026-12-08T22:03:00Z   interactions-5b85f58986             acme/interactions:chapter-5    27    1
+2026-12-08T22:03:00Z   counter-56b8876b5b                  acme/counter:chapter-5         26    1
+2026-12-08T22:03:00Z   hierarchy-787c99565c                acme/hierarchy:chapter-5       26    1
+2026-12-08T22:03:01Z   portal-leptos-7c9cb4d5bd            acme/portal-leptos:chapter-5   5     1
+2026-12-08T22:03:01Z   portal-next-74f7b95f9               acme/portal-next:chapter-5     24    1
+2026-12-08T22:03:02Z   button-worker-c667c8fc              acme/button-worker:chapter-5   24    1
+## Knative revisions
+api-edge-r1   2026-12-04T07:21:44Z   acme/api-edge:chapter-2
+api-edge-r2   2026-12-04T08:11:03Z   acme/api-edge:chapter-3
+api-edge-r3   2026-12-04T18:37:06Z   acme/api-edge:chapter-3
+api-edge-r4   2026-12-08T03:24:22Z   acme/api-edge:chapter-4
+api-edge-r5   2026-12-08T17:35:21Z   acme/api-edge:chapter-5
+## ingest job (current): 2026-12-08T22:02:48Z acme/ingest:chapter-5
+
+## commits (author = committer time, KST) on feat/chapter-5-rust after 2b9bb18
+9d97b4f 12-09 01:03:05 Port the server kernel to a Rust crate built by Bazel with zig and librdkafka
+cc07b3f 12-09 01:03:05 Check the Rust kernel's figures against Chapter 0's 54 statements
+fcfa028 12-09 01:03:05 Add contract golden files from the TypeScript kernel checked by both kernels
+7ecca6a 12-09 01:03:05 Add a determinism check for the Rust linux binaries
+9029a02 12-09 01:43:20 Keep a projection consumer in its group while an event is applied for minutes
+f8861cb 12-09 01:46:45 Port the six Node services to Rust crates with their tests and release-built images
+0a2326e 12-09 01:47:23 Deploy the six Rust images and tag all nine images chapter-5 with api-edge revision r5
+dc178d9 12-09 01:52:13 Refuse two static archives of one file name in static_libs_dir
+6ced396 12-09 01:52:46 Trim as JavaScript does in the kernel, keeping U+0085
+65b219b 12-09 01:53:21 Count a request head toward maxHeaderSize as Node does
+4b872a8 12-09 01:57:01 Answer late requests with Node's bare 408 and oversized heads with its bare 431 on the socket
+374d2db 12-09 01:57:02 Test that Response::write reports whether the response reached the client
+b9e215a 12-09 01:57:32 Note that a fatal producer error leaves readiness as KafkaJS did
+a5a9bbc 12-09 02:07:30 Format the Rust crates with rustfmt
+763ea9e 12-09 02:08:03 Read beacon bodies as JSON.parse does: lone surrogate escapes, deep nesting and huge numbers
+9333b62 12-09 02:10:03 Test serve's signal handling with a real SIGTERM and its exit 1 paths
+800fada 12-09 02:10:58 Document hyper's HTTP/1.0 status line, its refused target characters and the per-restart group id
+d294d3f 12-09 02:20:27 Delete the six TypeScript services, their image layers and their workspace entries
+419547e 12-09 02:20:27 Trim the TypeScript kernel to what portal-next, api-edge and the tools still import
+ad3137c 12-09 02:24:31 Build the golden page beacons with portal-next's code and pin the Rust-only events in their producers' tests
+29d8726 12-09 02:24:31 Check each contract golden key against the producers' key rule
+ad53ab8 12-09 02:59:39 Generate the markup contract from the React design system's three portal holes
+2264546 12-09 02:59:40 Render the portal holes with Leptos SSR in a new Rust service, portal-leptos
+941fe55 12-09 03:05:00 Count the request and header timeouts from the request's first byte as Node does
+3cd92d3 12-09 03:09:19 Count the head against maxHeaderSize as it arrives so oversized heads get Node's bare 431 at once
+ad1915d 12-09 03:11:54 Bound every Neo4j operation by the 10 s connection timeout so a silent Neo4j cannot hold the hierarchy
+4541d00 12-09 03:15:52 Exit 1 when a failed send finds the Kafka producer in librdkafka's fatal state
+b5781b9 12-09 03:17:51 Resend only the messages whose delivery failed when ingest retries a batch
+e3ddd5e 12-09 03:18:27 Decide the button press Kafka key in the handler and test it
+66ed82d 12-09 03:19:24 Close the Neo4j pool at hierarchy shutdown and note why store retries leave heartbeat empty
+74470ac 12-09 03:24:49 Insert portal-leptos's hole markup in portal-next and wait for its readiness on period pages
+d5754ef 12-09 03:24:49 Deploy portal-leptos as the tenth image with its identity and mesh policy
+331c7f9 12-09 03:24:49 Let fault-probe check every response against an expected outcome for the portal-leptos hop
+836c112 12-09 04:13:38 Port the statement Worker to workers-rs, built to wasm32 with a wasm-bindgen 0.2.130 toolchain and tested on workerd
+577f75e 12-09 04:14:23 Ship the Rust Worker in the button-worker image and delete the TypeScript Worker, its Bun bundle and IMAGE_EXCLUDE
+9b74c0c 12-09 04:14:51 Gate the Worker's rustc-written Wasm in the determinism check next to its image
+0becbda 12-09 04:18:52 Apply transition policies before narrowing authorization and keep portal-next's counter reads until old pods are gone
+30d0227 12-09 04:19:37 Make fault-probe --expect truncated require FIN and the version's framing
+bb6c611 12-09 04:19:41 Correct fault-probe's note on the status portal-leptos answers for a failing upstream
+beb1a5f 12-09 04:19:50 Count ten images in image.bzl's docstring
+e0bda0a 12-09 04:20:44 Make serde_json a dev-dependency of portal-leptos
+003d396 12-09 04:21:16 Make portal-leptos's DataTable panic on a row that does not match its columns
+7c74f1e 12-09 04:21:46 Name the Neo4j operation, not the connection, when it exceeds the 10 s limit
+a83023a 12-09 04:22:51 Close the graphs through hierarchy's shutdown function and test that path
+0482e0b 12-09 04:24:17 Test that a kernel send on a fatal Kafka client exits the process with status 1
+988588e 12-09 04:24:56 Test that ingest's send_batch on a fatal Kafka client exits the process with status 1
+9fa81f3 12-09 04:25:43 Retry the second batch in ingest's partial-delivery test within a bound instead of once
+d7c6e37 12-09 05:20:14 Add a Dioxus Native desktop client of the dashboard, built by Bazel
+39214a2 12-09 05:20:14 Link macOS binaries for macOS 11.0, not the build host's version
+cae9e66 12-09 05:20:14 Check the desktop client's screens, statements and counter against Chapter 0
+c88c8c6 12-09 05:23:10 Read the Worker's path and query with workerd's URL parser, so IDNA-invalid Hosts are forwarded as before
+51e887d 12-09 05:24:17 Let a Worker exception reach workerd, which answers its own 500 as for the TypeScript Worker
+8047053 12-09 05:26:32 Skip the Worker's wire tests outside Bazel instead of waiting forever for workerd
+180d6ba 12-09 05:28:05 Correct up.sh's comment on old portal-next pods: Recreate stops them before rollout status returns
+b4ff8f4 12-09 05:28:58 Open ingress-to-button's transition only after ingest again, keeping counter's before 25-authorization
+dc15fed 12-09 05:30:55 Keep counter's transition on a failed up.sh while a portal-next pod of an earlier rollout runs
+9d5b85a 12-09 05:31:24 Pin counter's transition after portal-next's rollout and test the final gate on each policy
+6c64dbd 12-09 05:32:01 Drop the removed TypeScript Worker from .bazelignore and the build-host note
+092160d 12-09 05:33:53 Bring the Rust Worker's JavaScript modules under the lint gate and log its critical error with console.log
+2f4d487 12-09 05:37:46 Run stylo's build script on rules_python's CPython 3.11 instead of the host's python3
+1ad2563 12-09 06:19:30 Read the desktop save seam only in the headless press mode; the window always opens the dialog
+8ae5ac7 12-09 06:21:00 Save the desktop statement through a temporary file created before the request and renamed over the target
+fd07c06 12-09 06:22:18 Fail the Worker wire tests under Bazel when workerd or the dist is missing; skip only outside Bazel
+55afe6e 12-09 06:24:45 Keep counter's transition only while a portal-next pod runs an image other than Chapter 5's
+97a9a39 12-09 06:26:26 Name stylo's interpreter by main-repository aliases of a root-declared rules_python 3.11 toolchain
+ba4de1d 12-09 06:29:07 Show a desktop press's outcome only on the screen it was made on
+922f8ae 12-09 06:29:07 Drop listener attributes from the desktop dump by event name, not by placeholder value
+a7b5cb8 12-09 06:29:07 Bound the derived fee rate by 9999/10000 of a won lost per transaction
+b7b88b8 12-09 06:34:07 Check that a cancelled desktop press shows no message instead of a file listing it could not change
+75baaa4 12-09 06:34:07 State what the forced hot-reload feature leaves in the desktop binary and build it for use with -c opt
+e821452 12-09 07:28:57 Rename the desktop app tests' screen helper so it no longer shadows period_screen
+ab842d6 12-09 07:33:32 Keep each desktop press's outcome with its screen and clear it only when a new press starts there
+0d9686b 12-09 07:34:27 State what saving the desktop statement by rename changes and name its temporary file independently of the target
+9c061d9 12-09 07:35:20 Check the desktop press directory holds exactly the three saved statements and no temporary file
+f99c01b 12-09 07:35:31 Describe the fee rate tests' intervals with the closed upper bound the derivation now uses
+a381729 12-09 07:35:36 Say that the desktop press mode refuses an unset save seam instead of opening the dialog
+561d1b4 12-09 07:36:47 Drop every Dioxus event's listener placeholder from the desktop dump, read from dioxus-html's event list
+5cc7cb2 12-09 07:37:18 Drop the desktop window props test that checked a constant, and the env lock only one test still took
+
+## reading
+- 23:26:18-23:28:24 (offsets 26343-26364, 22 presses, producer 6050 = the Chapter 4 button pod running since 12-08): T0 parity re-check on the running Chapter 4 stack (button ReplicaSet chapter-4 until 12-08 17:35:08Z) -> excluded
+- T3 rollout (six Rust services, all nine images retagged chapter-5, api-edge-r5): ReplicaSets 17:35:08-17:35:09Z = 02:35:08 KST, api-edge-r5 02:35:21 KST. Commits before it: f8861cb (Rust services, 01:46:45), 0a2326e (deploy/tag, 01:47:23), d294d3f (TS services deleted, 02:20:27). button-worker was still the TypeScript Worker (retagged) and portal-leptos did not exist.
+  first press: offset 26365, 2026-12-09 02:36:13.421 KST (new producer 6052) -> 3h 10m 48.4s  [first press through the Rust button service]
+  (26365-26386 at 02:36 and 26387-26408 at 02:40-02:42 are two 22-press parity runs; scratchpad/parity-t3 is the second)
+- T4 rollout (portal-leptos, the tenth image): portal-leptos ReplicaSet 18:29:37Z = 03:29:37 KST, the others 03:29:38-40
+  first press: offset 26409, 03:30:26.857 KST (producer 6056) -> 4h 05m 01.9s
+- T5 rollout (Rust Worker in button-worker; from here ingress -> button-worker(workers-rs) -> button(Rust) -> settlement(Rust) is all Chapter 5): button-worker ReplicaSet 19:27:57Z = 04:27:57 KST (others 04:27:55-58). Commits before it: 836c112 (04:13:38), 577f75e (04:14:23, Rust Worker shipped in the image)
+  first press: offset 26453, 04:28:48.545 KST (producer 6060) -> 5h 03m 23.5s  [PRIMARY: full Chapter 5 button path, Chapter 2-4 definition]
+- later rollouts 05:42:24 (T6/T7 fixes) and 07:03:00 KST (T7 gate3 up.sh, the current pods); the M002, M008, M016, M005 groups (05:19, 05:47, 07:10, 07:39) are the desktop client's headless --press checks (T6/T7: 4 presses each run, scratchpad/t7/desktop-check.log); 04:28:48.545 is a single press 15 s before the T5 parity run (04:29:03-04:31:04, 22 presses)
+
+## elapsed from 23:25:25
+first press through the Rust button (T3)       2026-12-09 02:36:13.421  3h 10m 48.4s
+first press after portal-leptos (T4)           2026-12-09 03:30:26.857  4h 05m 01.9s
+first press on the all-Rust button path (T5)   2026-12-09 04:28:48.545  5h 03m 23.5s   <- primary
+last commit 5cc7cb2                            2026-12-09 07:37:18      8h 11m 53.0s

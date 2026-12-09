@@ -1,0 +1,16 @@
+2026-12-09 07:46:58
+ 7:46  up 19 days, 21:24, 2 users, load averages: 2.51 3.69 5.91
+ %CPU COMM
+111.7 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
+ 78.4 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 12.8 /Users/euihyeon/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude
+  4.5 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)
+  3.3 /bin/zsh
+2026-12-09 07:47:04
+ 7:47  up 19 days, 21:24, 2 users, load averages: 2.55 3.68 5.89
+ %CPU COMM
+167.8 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  3.8 /usr/sbin/cfprefsd
+  3.3 /usr/libexec/opendirectoryd
+  3.2 /opt/homebrew/bin/limactl
+  3.0 /usr/sbin/notifyd

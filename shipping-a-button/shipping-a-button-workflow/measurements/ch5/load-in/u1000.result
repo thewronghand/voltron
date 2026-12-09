@@ -1,0 +1,1 @@
+label=u1000 k6_end=Completed counter_before=27670 counter_after=33710 SUMMARY {"reqs":15274,"rps":150.14521771737998,"failed":0.46097944218934134,"csv200":6040,"p50":4745.6774395,"p95":10297.878447649999,"vusMax":1000}

@@ -1,0 +1,10 @@
+warm: build 0.435 s, all 10 archives 490,408,960 B
+warm2: build 0.378 s, all 10 archives 490,408,960 B
+src: build 3.996 s, all 10 archives 490,408,960 B
+  images changed 0 / 10: 
+  layers changed 0 (summed over images), distinct new layers 0, 0 B
+  archives of the changed images 0 B
+dep: build 24.412 s, all 10 archives 490,408,960 B
+  images changed 0 / 10: 
+  layers changed 0 (summed over images), distinct new layers 0, 0 B
+  archives of the changed images 0 B

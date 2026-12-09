@@ -1,0 +1,14 @@
+10:51  up 20 days, 29 mins, 2 users, load averages: 4.75 12.53 27.99
+api-edge wake 200 8.081286
+dump 1 wall=.696 EXIT=1 maxrss=23822336 bytes=2951
+dump 2 wall=.049 EXIT=0 maxrss=26411008 bytes=8667
+dump 3 wall=.109 EXIT=0 maxrss=26509312 bytes=8667
+dump 4 wall=.096 EXIT=0 maxrss=26378240 bytes=8667
+dump 5 wall=.046 EXIT=0 maxrss=26329088 bytes=8667
+api-edge wake 200 0.006523
+press 1 wall=.079 EXIT=0 maxrss=26820608 file_after_start=.064098340 file_bytes=1639 same_as_1=yes
+press 2 wall=.060 EXIT=0 maxrss=26787840 file_after_start=.049442222 file_bytes=1639 same_as_1=yes
+press 3 wall=.060 EXIT=0 maxrss=26771456 file_after_start=.047655418 file_bytes=1639 same_as_1=yes
+press 4 wall=.063 EXIT=0 maxrss=26804224 file_after_start=.050639050 file_bytes=1639 same_as_1=yes
+press 5 wall=.062 EXIT=0 maxrss=26886144 file_after_start=.049901140 file_bytes=1639 same_as_1=yes
+10:52  up 20 days, 29 mins, 2 users, load averages: 4.56 12.23 27.71

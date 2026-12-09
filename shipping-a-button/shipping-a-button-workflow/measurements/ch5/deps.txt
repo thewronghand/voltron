@@ -1,0 +1,78 @@
+# npm dependencies at 5cc7cb2 (services/bun.lock), Chapter 3/4 method (README notes 16, 26), node deps.mjs <bun.lock>
+direct runtime deps: kafkajs next random-auth-package react react-dom (5)
+workspaces section keys: 5
+packages entries: 449 of which workspace: 4
+group runtime (roots kafkajs,next,random-auth-package,react,react-dom): 68
+group eslint (roots eslint,typescript-eslint): 108
+group storybook (roots @storybook/nextjs-vite,storybook): 261
+group other-dev (roots @types/node,@types/react,@types/react-dom,@webgpu/types,next,pnpm,react,react-dom,typescript,vite,workerd): 8
+unassigned none
+# the same script on Chapter 4's 3112a02 bun.lock reproduces 465 / 77 / 108 / 261 / 8:
+packages entries: 465 of which workspace: 11
+group runtime (roots kafkajs,neo4j-driver,next,random-auth-package,react,react-dom): 77
+group eslint (roots eslint,typescript-eslint): 108
+group storybook (roots @storybook/nextjs-vite,storybook): 261
+group other-dev (roots @types/node,@types/react,@types/react-dom,@webgpu/types,next,pnpm,react,react-dom,typescript,vite,workerd): 8
+# Chapter 5: the six Node services' workspaces are gone (12 -> 5 workspace keys, 11 -> 4 workspace entries); neo4j-driver (hierarchy's) is no longer a direct dependency;
+#   runtime closure 77 -> 68 (neo4j-driver and its 8 dependencies); eslint/storybook/other-dev unchanged
+
+# services/pnpm-lock.yaml (derived from bun.lock for rules_js): importers 5, packages 440, snapshots 441 (Chapter 4: 12 / 449 / 450)
+
+# Bazel modules at 5cc7cb2 (bazel mod graph --output=json, modgraph.json)
+direct 12 : aspect_rules_js@3.6.1 bazel_lib@3.9.0 hermetic_cc_toolchain@4.3.0 librdkafka@_ platforms@1.1.0 rules_cc@0.2.17 rules_nodejs@6.7.7 rules_oci@2.3.5 rules_python@1.7.0 rules_rust@0.75.0 rules_rust_wasm_bindgen@0.75.0 tar.bzl@0.10.4
+resolved 45 (direct 12 + transitive 33 )
+  abseil-cpp@20250814.1 apple_support@2.5.2 aspect_bazel_lib@2.22.5 aspect_rules_js@3.6.1 bazel_features@1.50.0 bazel_lib@3.9.0 bazel_skylib@1.9.2 boringssl@0.20241024.0 curl@8.12.0.bcr.1 googletest@1.17.0 hermetic_cc_toolchain@4.3.0 hermetic_launcher@0.0.17 jq.bzl@0.4.0 jsoncpp@1.9.6 librdkafka@_ lz4@1.9.4 mbedtls@3.6.5 nlohmann_json@3.6.1 openssl@3.3.1.bcr.1 package_metadata@0.0.6 platforms@1.1.0 protobuf@33.4 re2@2024-07-02.bcr.1 rules_android@0.1.1 rules_apple@4.1.0 rules_cc@0.2.17 rules_java@9.1.0 rules_jvm_external@6.7 rules_kotlin@1.9.6 rules_license@1.0.0 rules_nodejs@6.7.7 rules_oci@2.3.5 rules_pkg@1.0.1 rules_proto@7.1.0 rules_python@1.7.0 rules_rust@0.75.0 rules_rust_wasm_bindgen@0.75.0 rules_shell@0.6.1 rules_swift@3.1.2 stardoc@0.7.2 swift_argument_parser@1.3.1.2 tar.bzl@0.10.4 yq.bzl@0.3.4 zlib@1.3.1.bcr.5 zstd@1.5.7
+new against Chapter 4 (7 direct / 29 transitive, 36 resolved): direct + hermetic_cc_toolchain 4.3.0, librdkafka (archive_override, 2.16.0 sources with 2.15.0.bcr.1 build files),
+  rules_cc 0.2.17 and rules_python 1.7.0 (both were transitive), rules_rust_wasm_bindgen 0.75.0; transitive + boringssl, curl, lz4, mbedtls, openssl, zstd (librdkafka's
+  module dependencies: resolved though TLS and HTTP are off in the build); 9 new modules in all (36 -> 45)
+MODULE.bazel.lock (15413 lines; Chapter 4 715): registryFileHashes 268 = MODULE.bazel 219 (53 module names) + source.json 48 + bazel_registry.json 1
+  the growth is crate_universe: its extension entry stores 1117 generated repositories (four hubs + one per crate, each with its generated BUILD file), 3.54 MB of the lock
+
+# crates (crates.py: Cargo.lock; MODULE.bazel.lock's crate_universe repositories)
+== crates (rust/Cargo.lock)
+  Cargo.lock packages 283: members 9 (acme-button, acme-counter, acme-hierarchy, acme-ingest, acme-interactions, acme-kernel, acme-portal-leptos, acme-probe, acme-settlement), external 274
+  direct external deps of the members (all kinds) 12: bytes http-body-util hyper hyper-util leptos neo4rs rdkafka serde serde_json sha2 tokio uuid
+  crate_universe generated crate repositories 274
+    with any supported triple: 274; never compatible: 0
+== worker_crates (rust/button-worker/Cargo.lock)
+  Cargo.lock packages 82: members 1 (acme-button-worker), external 81
+  direct external deps of the members (all kinds) 3: wasm-bindgen web-sys worker
+  crate_universe generated crate repositories 81
+    with any supported triple: 81; never compatible: 0
+== crates_desktop (desktop/Cargo.lock)
+  Cargo.lock packages 572: members 1 (acme-desktop), external 571
+  direct external deps of the members (all kinds) 10: blitz-dom blitz-traits dioxus dioxus-native keyboard-types reqwest rfd serde serde_json tokio
+  crate_universe generated crate repositories 571
+    never compatible: 0
+== wasm_bindgen_cli (rust/button-worker/wasm-bindgen-cli/Cargo.lock)
+  Cargo.lock packages 188: members 1 (acme-wasm-bindgen-cli), external 187
+  direct external deps of the members (all kinds) 1: wasm-bindgen-cli
+  crate_universe generated crate repositories 187
+    never compatible: 0
+# what Bazel builds (bazel cquery deps(...) --output=label, crate_universe repositories with a configured target; 5cc7cb2, 08:10 KST)
+  //:images (the ten images):   crates (server) 248 of 274 [191 for linux arm64, 130 for the macOS exec host: build scripts and proc macros];
+                                worker_crates 81 of 81 [60 for wasm32, 44 exec]; wasm_bindgen_cli 151 of 187 [exec, the wasm-bindgen tool]
+  //... (with tests, --keep_going: //testdata/static-libs:duplicate fails analysis by design):
+                                crates 253 of 274 [+ macOS test builds 195, opt host 116]; worker_crates 81; wasm_bindgen_cli 151
+  -c opt //desktop/dashboard:   crates_desktop 364 of 571 [312 target (macOS arm64), 123 exec]
+  not built for the images, server workspace: windows-*, hermit-abi, redox_syscall, wasi, r-efi, schannel, security-framework(-sys), core-foundation(-sys) (other platforms or TLS),
+    pkg-config (rdkafka-sys's build script is off), toml* (dev), zerocopy-derive, bitflags (+5 name-format mismatches in the comparison: '+' build metadata)
+  the desktop lockfile's 207 crates that macOS arm64 never builds are other platforms' (windows, linux/wayland/x11, android, wasm) and optional features
+  -> direct / transitive: server 12 / 274 (Bazel builds 248 for the images, 253 with tests); Worker 3 / 81 (81); wasm-bindgen CLI 1 / 187 (151); desktop 10 / 571 (364)
+
+# toolchains and binaries Bazel downloads (darwin-arm64 host; sizes extracted, du -sL of the external repository, 08:12 KST, before the cold runs)
+Rust 1.96.0 stable tools for aarch64-apple-darwin (host)            974 MB  (Chapter 4: tests and Wasm only)
+Rust 1.96.0 stable tools + aarch64-unknown-linux-gnu std           1000 MB  (new: the eight linux images)
+Rust 1.96.0 stable tools + wasm32-unknown-unknown std               938 MB  (Chapter 4: the Envoy guard; now also the Worker)
+rust_host_tools (cargo + rustc for crate_universe's splicing)       619 MB  (new)
+rustfmt nightly-2026-10-15 (rules_rust's default rustfmt)           286 MB  (new; rustfmt targets only)
+zig 0.15.2 SDK (hermetic_cc_toolchain, linux arm64 C/linker)        406 MB  (new)
+CPython 3.11 aarch64-apple-darwin (rules_python, stylo's build)      57 MB  (new; desktop only)
+librdkafka 2.16.0 sources (archive_override)                         18 MB  (new)
+Node 24.11.1 199 MB, bun 1.3.5 58 MB, shellcheck 0.12.0 39 MB, node:24 slim base 77 MB, debian bookworm-slim base 28 MB, regctl 10 MB (as Chapter 4)
+crate sources: 253 server + 81 Worker + 151 wasm-bindgen CLI + 364 desktop repositories fetched (out of 274 / 81 / 187 / 571 declared); npm 902 repositories
+.deb x3 (ca-certificates, libssl3, openssl), kafkajs 2.2.4 tarball, helper binaries as Chapter 4 (regctl, bsdtar, zstd x2, coreutils, copy_directory,
+  copy_to_directory, spawn_binary, jq x2, yq, launcher stubs)
+
+# container images: pod images 30 (Chapter 4's 29 + acme/portal-leptos) + kind node + k6 = 32; api-edge at zero 28 + 2 = 30 (pods.warm.txt, pods.zero.txt)
+  base images (not counted, fetched by rules_oci): debian bookworm-slim now under the eight Rust images (Chapter 4: the Worker only), node:24 slim under portal-next and api-edge

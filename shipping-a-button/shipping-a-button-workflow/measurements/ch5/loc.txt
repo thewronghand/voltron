@@ -1,0 +1,189 @@
+# git archive 5cc7cb2 | tar -x; tokei 15.0.0
+# tokei -e baseline -e golden -e docs -e tools/load -e '*.md' -e '*.json' -e '*.yaml' -e 'bun.lock' .   (Chapter 2/3/4 method, unchanged)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Language              Files        Lines         Code     Comments       Blanks
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Bazel                    34         2498         1926          334          238
+ C                         2            2            2            0            0
+ CSS                       3           64           39           14           11
+ JavaScript                3          343          253           72           18
+ Shell                    10         1213          809          342           62
+ TOML                     14          338          228           75           35
+ TSX                      12          373          271           57           45
+ TypeScript               69         6606         5549          696          361
+─────────────────────────────────────────────────────────────────────────────────
+ Rust                     39        10999         9924          319          756
+ |- Markdown              37          690            0          675           15
+ (Total)                            11689         9924          994          771
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ Total                   186        23126        19001         2584         1541
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# per language physical lines (python3 -I loc.py tokei.json <archive>): Chapter 4's loc.py + Rust doc-comment blobs added to Rust + Rust tests split (see loc.py header)
+## ch5 5cc7cb2
+{"Bazel": 2498, "C": 2, "CSS": 64, "JavaScript": 343, "Rust": 11689, "Shell": 1213, "TOML": 338, "TSX": 373, "TypeScript": 3820} nontest 20340 test 2786 testFiles 28
+with Rust tests split: {"Bazel": 2498, "C": 2, "CSS": 64, "JavaScript": 343, "Rust": 7433, "Shell": 1213, "TOML": 338, "TSX": 373, "TypeScript": 3820} nontest 16084 test 7042 (TS test files 2786 + Rust test lines 4256)
+Rust area ./infra/envoy: files 1, lines 113, of which tests 0, non-test 113
+Rust area desktop: files 8, lines 2117, of which tests 709, non-test 1408
+Rust area rust (server workspace): files 27, lines 9251, of which tests 3479, non-test 5772
+Rust area rust/button-worker: files 3, lines 208, of which tests 68, non-test 140
+Bazel 319 ./MODULE.bazel
+Bazel 303 ./rust/button-worker/BUILD.bazel
+Bazel 240 ./tools/next_app.bzl
+Bazel 213 ./tools/image.bzl
+Bazel 174 ./tools/BUILD.bazel
+Bazel 140 ./tools/rust.bzl
+Bazel 124 ./BUILD.bazel
+Bazel 116 ./services/design-system/BUILD.bazel
+Bazel 86 ./services/BUILD.bazel
+Bazel 82 ./tools/next_build_secret.bzl
+Bazel 75 ./services/portal-next/BUILD.bazel
+Bazel 66 ./tools/defs.bzl
+Bazel 65 ./services/api-edge/BUILD.bazel
+Bazel 53 ./infra/envoy/BUILD.bazel
+Bazel 40 ./rust/kernel/BUILD.bazel
+Bazel 37 ./rust/ingest/BUILD.bazel
+Bazel 37 ./desktop/dashboard/BUILD.bazel
+Bazel 32 ./services/kernel/BUILD.bazel
+Bazel 30 ./testdata/contract/BUILD.bazel
+Bazel 27 ./rust/portal-leptos/BUILD.bazel
+Bazel 24 ./rust/interactions/BUILD.bazel
+Bazel 24 ./rust/button/BUILD.bazel
+Bazel 23 ./rust/settlement/BUILD.bazel
+Bazel 23 ./rust/hierarchy/BUILD.bazel
+Bazel 23 ./rust/counter/BUILD.bazel
+Bazel 23 ./desktop/BUILD.bazel
+Bazel 21 ./rust/probe/BUILD.bazel
+Bazel 20 ./third_party/librdkafka/BUILD.bazel
+Bazel 18 ./testdata/static-libs/BUILD.bazel
+Bazel 10 ./platforms/BUILD.bazel
+Bazel 9 ./testdata/static-libs/b/BUILD.bazel
+Bazel 9 ./testdata/static-libs/a/BUILD.bazel
+Bazel 6 ./rust/button-worker/wasm-bindgen-cli/BUILD.bazel
+Bazel 6 ./rust/BUILD.bazel
+Shell 386 ./infra/up.sh
+Shell 191 ./tools/image-layer.sh
+Shell 145 ./tools/determinism.sh
+Shell 120 ./tools/next-stale-inputs.sh
+Shell 119 ./tools/next-app-tree.sh
+Shell 75 ./tools/rust-determinism.sh
+Shell 72 ./tools/pnpm-lock.sh
+Shell 67 ./tools/next-build.sh
+Shell 20 ./tools/next-build-inputs.sh
+Shell 18 ./infra/down.sh
+JavaScript 210 ./services/eslint.config.js
+JavaScript 119 ./rust/button-worker/js/shim.js
+JavaScript 14 ./rust/button-worker/js/probes.js
+TOML 49 ./desktop/dashboard/Cargo.toml
+TOML 43 ./rust/Cargo.toml
+TOML 38 ./rust/button-worker/Cargo.toml
+TOML 22 ./rust/portal-leptos/Cargo.toml
+TOML 22 ./rust/button-worker/wasm-bindgen-cli/Cargo.toml
+TOML 21 ./rust/kernel/Cargo.toml
+TOML 21 ./rust/hierarchy/Cargo.toml
+TOML 20 ./rust/ingest/Cargo.toml
+TOML 20 ./rust/button/Cargo.toml
+TOML 19 ./rust/interactions/Cargo.toml
+TOML 18 ./rust/probe/Cargo.toml
+TOML 16 ./rust/settlement/Cargo.toml
+TOML 15 ./rust/counter/Cargo.toml
+TOML 14 ./desktop/Cargo.toml
+C 1 ./testdata/static-libs/b/same.c
+C 1 ./testdata/static-libs/a/same.c
+## ch4 3112a02 (the same script; reproduces README 7,811 + 2,742)
+{"Bazel": 1994, "CSS": 64, "JavaScript": 209, "Rust": 113, "Shell": 1081, "TSX": 376, "TypeScript": 3974} nontest 7811 test 2742 testFiles 31
+## ch4 main merge 2b9bb18 (Chapter 5's starting point; identical counts)
+{"Bazel": 1994, "CSS": 64, "JavaScript": 209, "Rust": 113, "Shell": 1081, "TSX": 376, "TypeScript": 3974} nontest 7811 test 2742 testFiles 31
+
+# note: Chapter 4's loc.py on 5cc7cb2 (doc-comment blobs dropped) gives Rust 10,999, nontest 19,650: the 690 lines it drops are Rust /// and //! doc comments that tokei files as an embedded Markdown blob
+# note: Rust test spans are counted with wc-style lines; tokei's per-file totals differ from wc -l by 2-4 lines in 7 files (20 lines in all), so Rust non-test is +-20
+
+# per (language, directory) physical lines, ch4 3112a02 -> ch5 5cc7cb2 (test = *.test.ts(x))
+lang dir test ch4 ch5 delta
+Bazel . - 272 443 171
+Bazel desktop - 0 23 23
+Bazel desktop/dashboard - 0 37 37
+Bazel infra/envoy - 53 53 0
+Bazel platforms - 10 10 0
+Bazel rust - 0 6 6
+Bazel rust/button - 0 24 24
+Bazel rust/button-worker - 0 309 309
+Bazel rust/counter - 0 23 23
+Bazel rust/hierarchy - 0 23 23
+Bazel rust/ingest - 0 37 37
+Bazel rust/interactions - 0 24 24
+Bazel rust/kernel - 0 40 40
+Bazel rust/portal-leptos - 0 27 27
+Bazel rust/probe - 0 21 21
+Bazel rust/settlement - 0 23 23
+Bazel services - 138 86 -52
+Bazel services/api-edge - 72 65 -7
+Bazel services/button - 39 0 -39
+Bazel services/button-worker - 246 0 -246
+Bazel services/counter - 39 0 -39
+Bazel services/design-system - 113 116 3
+Bazel services/hierarchy - 40 0 -40
+Bazel services/ingest - 45 0 -45
+Bazel services/interactions - 39 0 -39
+Bazel services/kernel - 39 32 -7
+Bazel services/portal-next - 78 75 -3
+Bazel services/settlement - 33 0 -33
+Bazel testdata/contract - 0 30 30
+Bazel testdata/static-libs - 0 36 36
+Bazel third_party/librdkafka - 0 20 20
+Bazel tools - 738 915 177
+C testdata/static-libs - 0 2 2
+CSS services/design-system - 64 64 0
+JavaScript rust/button-worker - 0 133 133
+JavaScript services - 209 210 1
+Rust desktop/dashboard - 0 2117 2117
+Rust infra/envoy - 113 113 0
+Rust rust/button - 0 309 309
+Rust rust/button-worker - 0 208 208
+Rust rust/counter - 0 237 237
+Rust rust/hierarchy - 0 1414 1414
+Rust rust/ingest - 0 534 534
+Rust rust/interactions - 0 391 391
+Rust rust/kernel - 0 5553 5553
+Rust rust/portal-leptos - 0 591 591
+Rust rust/probe - 0 32 32
+Rust rust/settlement - 0 190 190
+Shell infra - 348 404 56
+Shell tools - 733 809 76
+TOML desktop - 0 14 14
+TOML desktop/dashboard - 0 49 49
+TOML rust - 0 43 43
+TOML rust/button - 0 20 20
+TOML rust/button-worker - 0 60 60
+TOML rust/counter - 0 15 15
+TOML rust/hierarchy - 0 21 21
+TOML rust/ingest - 0 20 20
+TOML rust/interactions - 0 19 19
+TOML rust/kernel - 0 21 21
+TOML rust/portal-leptos - 0 22 22
+TOML rust/probe - 0 18 18
+TOML rust/settlement - 0 16 16
+TSX services/design-system - 231 231 0
+TSX services/portal-next - 145 142 -3
+TypeScript services/api-edge - 143 143 0
+TypeScript services/api-edge test 113 113 0
+TypeScript services/button - 31 0 -31
+TypeScript services/button test 68 0 -68
+TypeScript services/button-worker - 54 0 -54
+TypeScript services/button-worker test 40 0 -40
+TypeScript services/counter - 44 0 -44
+TypeScript services/counter test 37 0 -37
+TypeScript services/design-system - 133 133 0
+TypeScript services/design-system test 219 219 0
+TypeScript services/hierarchy - 251 0 -251
+TypeScript services/hierarchy test 134 0 -134
+TypeScript services/ingest - 77 0 -77
+TypeScript services/interactions - 38 0 -38
+TypeScript services/interactions test 34 0 -34
+TypeScript services/kernel - 1008 779 -229
+TypeScript services/kernel test 585 442 -143
+TypeScript services/portal-next - 293 302 9
+TypeScript services/portal-next test 495 526 31
+TypeScript services/settlement - 23 0 -23
+TypeScript tools - 1879 2463 584
+TypeScript tools test 1017 1486 469

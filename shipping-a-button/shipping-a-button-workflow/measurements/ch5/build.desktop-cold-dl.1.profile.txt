@@ -1,0 +1,26 @@
+phase markers: Launch Blaze 0.0 s -> Initialize command 1.2 s -> Evaluate target patterns 29.5 s -> Load, analyze dependencies and build artifacts 32.5 s -> Complete build 385.2 s
+fetch events: 2886, wall-clock union 206.3 s (1.5-214.8 s)
+    115.4 s  @@hermetic_cc_toolchain++toolchains+zig_config
+     53.4 s  @@rules_rust++rust+rust_macos_aarch64__aarch64-apple-darwin__stable_tools
+     19.2 s  @@yq.bzl++yq+yq_darwin_arm64
+     18.3 s  @@rules_rust+
+     13.8 s  @@rules_python++python+python_3_11_aarch64-apple-darwin
+      6.3 s  @@hermetic_cc_toolchain++toolchains+zig_config
+      5.6 s  @@rules_kotlin+
+      4.2 s  @@rules_rust++crate+crates_desktop__metal-0.32.0
+      3.8 s  @@rules_rust++crate+crates_desktop__icu_segmenter_data-2.4.0
+      3.1 s  @@aspect_rules_js++npm+npm__typescript__5.9.3
+bazel module processing: 830 events, union 47.9 s; longest evaluate module extension: @@aspect_rules_js+//npm:extensions.bzl%npm 19.8 s
+action processing: 431 events, union 169.0 s (32.9-385.2 s)
+event categories (count): general information 4002, Fetching repository 2886, bazel module processing 830, Unknown event 732, package creation 655, Starlark user function call 544, Starlark builtin function call 504, Starlark repository function call 479, Starlark thread context 465, action processing 431, action count (local) 428, critical path component 49
+zig                                       14 fetches, union  121.7 s (33-161 s), longest 115.4 s @@hermetic_cc_toolchain++toolchains+zig_config
+Rust toolchains (rustc+std)                5 fetches, union   53.4 s (33-215 s), longest 53.4 s @@rules_rust++rust+rust_macos_aarch64__aarch64-apple-darwin__stable_tools
+modules (rule sets)                       69 fetches, union   28.9 s (10-40 s), longest 18.3 s @@rules_rust+
+other                                    180 fetches, union   24.6 s (1-187 s), longest 19.2 s @@yq.bzl++yq+yq_darwin_arm64
+python                                    15 fetches, union   16.1 s (33-185 s), longest 13.8 s @@rules_python++python+python_3_11_aarch64-apple-darwin
+crate (crate_universe crate repos)      1092 fetches, union   15.8 s (161-177 s), longest 4.2 s @@rules_rust++crate+crates_desktop__metal-0.32.0
+crate_universe hubs/splicing             246 fetches, union    4.9 s (30-177 s), longest 0.7 s @@rules_rust++i2+rrc__winnow-0.7.15
+npm                                     1244 fetches, union    3.8 s (161-188 s), longest 3.1 s @@aspect_rules_js++npm+npm__typescript__5.9.3
+librdkafka                                10 fetches, union    2.3 s (1-4 s), longest 2.2 s @@librdkafka+
+node/bun                                   5 fetches, union    0.6 s (33-34 s), longest 0.6 s @@rules_nodejs+
+oci base images/regctl                     6 fetches, union    0.0 s (33-35 s), longest 0.0 s @@rules_oci++oci+oci_regctl_toolchains

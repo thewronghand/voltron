@@ -1,0 +1,4 @@
+cargo: build 229.227 s (warm3 0.461 s); images changed 0 / 10: 
+  layers changed 0, distinct new layers 0, 0 B; archives of the changed images 0 B; all ten 490,408,960 B
+cargo2: build 194.294 s (warm3 0.461 s); images changed 7 / 10: ingest hierarchy settlement button counter interactions portal-leptos
+  layers changed 7, distinct new layers 7, 14,081,330 B; archives of the changed images 212,389,376 B; all ten 490,569,216 B

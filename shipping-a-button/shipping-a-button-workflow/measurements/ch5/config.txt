@@ -1,0 +1,142 @@
+# config lines at 5cc7cb2 (wc -l on git archive), Chapter 3/4 method (README notes 21, 31) + Chapter 5's new files counted apart
+## hand-written YAML (Chapter 4's 15 files + infra/k8s/24-transition-counter.yaml)
+      59 infra/istio.yaml
+      13 infra/k8s/00-namespaces.yaml
+      69 infra/k8s/05-identities.yaml
+     229 infra/k8s/10-data.yaml
+      48 infra/k8s/15-kafka-volume-migration.yaml
+     189 infra/k8s/20-mesh.yaml
+      19 infra/k8s/24-transition-counter.yaml
+     234 infra/k8s/25-authorization.yaml
+      31 infra/k8s/30-ingest.yaml
+      18 infra/k8s/35-transition.yaml
+     390 infra/k8s/40-services.yaml
+      68 infra/k8s/45-api-edge.yaml
+      82 infra/k8s/50-ingress.yaml
+      14 infra/kind.yaml
+     149 infra/knative/kustomization.yaml
+       9 infra/mtls.yaml
+    1621 total
+## changed vs 3112a02 (lines ch4 -> ch5)
+  infra/k8s/05-identities.yaml 64 -> 69
+  infra/k8s/24-transition-counter.yaml 0 -> 19
+  infra/k8s/25-authorization.yaml 207 -> 234
+  infra/k8s/40-services.yaml 340 -> 390
+## vendored Knative release YAML (unchanged)
+     667 infra/knative/release/net-istio-v1.23.0.yaml
+    9564 infra/knative/release/serving-core-v1.23.1.yaml
+    6719 infra/knative/release/serving-crds-v1.23.1.yaml
+   16950 total
+## ch2 non-YAML config in the figure (config.capnp moved from services/button-worker/ (27) to rust/button-worker/ (43) with the Rust Worker)
+      23 services/portal-next/next.config.ts
+      21 services/api-edge/next.config.ts
+      43 rust/button-worker/config.capnp
+      87 total
+## ch3 non-YAML config (not in the §9 figure)
+     210 services/eslint.config.js
+      13 services/design-system/.storybook/main.ts
+       8 services/design-system/.storybook/preview.ts
+     231 total
+## ch4 config not in the figure, now (ch4 -> ch5)
+  services/pnpm-workspace.yaml 19 -> 12
+  .bazelrc 16 -> 22
+  .bazelversion 1 -> 1
+  .bazelignore 14 -> 7
+  MODULE.bazel 167 -> 319
+  BUILD.bazel files: 16 files 1229 -> 28 files 1438
+  .bzl files: 4 files 598 -> 5 files 741
+          66 ./tools/defs.bzl
+         213 ./tools/image.bzl
+         240 ./tools/next_app.bzl
+          82 ./tools/next_build_secret.bzl
+         140 ./tools/rust.bzl
+         741 total
+  Starlark total: 1994 -> 2498
+## BUILD.bazel added / removed
+  + 23 ./desktop/BUILD.bazel
+  + 37 ./desktop/dashboard/BUILD.bazel
+  + 6 ./rust/BUILD.bazel
+  + 303 ./rust/button-worker/BUILD.bazel
+  + 6 ./rust/button-worker/wasm-bindgen-cli/BUILD.bazel
+  + 24 ./rust/button/BUILD.bazel
+  + 23 ./rust/counter/BUILD.bazel
+  + 23 ./rust/hierarchy/BUILD.bazel
+  + 37 ./rust/ingest/BUILD.bazel
+  + 24 ./rust/interactions/BUILD.bazel
+  + 40 ./rust/kernel/BUILD.bazel
+  + 27 ./rust/portal-leptos/BUILD.bazel
+  + 21 ./rust/probe/BUILD.bazel
+  + 23 ./rust/settlement/BUILD.bazel
+  - 246 ./services/button-worker/BUILD.bazel
+  - 39 ./services/button/BUILD.bazel
+  - 39 ./services/counter/BUILD.bazel
+  - 40 ./services/hierarchy/BUILD.bazel
+  - 45 ./services/ingest/BUILD.bazel
+  - 39 ./services/interactions/BUILD.bazel
+  - 33 ./services/settlement/BUILD.bazel
+  + 30 ./testdata/contract/BUILD.bazel
+  + 18 ./testdata/static-libs/BUILD.bazel
+  + 9 ./testdata/static-libs/a/BUILD.bazel
+  + 9 ./testdata/static-libs/b/BUILD.bazel
+  + 20 ./third_party/librdkafka/BUILD.bazel
+## new in Chapter 5: Cargo.toml (TOML; also counted as code by tokei in loc.txt)
+      14 ./desktop/Cargo.toml
+      49 ./desktop/dashboard/Cargo.toml
+      43 ./rust/Cargo.toml
+      38 ./rust/button-worker/Cargo.toml
+      22 ./rust/button-worker/wasm-bindgen-cli/Cargo.toml
+      20 ./rust/button/Cargo.toml
+      15 ./rust/counter/Cargo.toml
+      21 ./rust/hierarchy/Cargo.toml
+      20 ./rust/ingest/Cargo.toml
+      19 ./rust/interactions/Cargo.toml
+      21 ./rust/kernel/Cargo.toml
+      22 ./rust/portal-leptos/Cargo.toml
+      18 ./rust/probe/Cargo.toml
+      16 ./rust/settlement/Cargo.toml
+     338 total
+## no Info.plist, entitlements, rust-toolchain, rustfmt.toml, .cargo/config, Dioxus.toml or build.rs in the tree
+## lockfiles (not counted)
+     975 services/bun.lock
+    4262 services/pnpm-lock.yaml
+   15413 MODULE.bazel.lock
+    5924 ./desktop/Cargo.lock
+    2819 ./rust/Cargo.lock
+     799 ./rust/button-worker/Cargo.lock
+    1697 ./rust/button-worker/wasm-bindgen-cli/Cargo.lock
+   31889 total
+  (ch4: bun.lock 1056, pnpm-lock.yaml 4364, MODULE.bazel.lock 715)
+## patches (not configuration, not counted)
+      12 ./services/patches/kafkajs@2.2.4.patch
+     384 ./third_party/librdkafka/overlay.patch
+      11 ./third_party/librdkafka/src-cpp_rdkafkacpp_int.h.patch
+      11 ./third_party/librdkafka/src_rd.h.patch
+      11 ./third_party/librdkafka/src_tinycthread.h.patch
+      11 ./third_party/librdkafka/tests_testcpp.h.patch
+      25 ./tools/aspect_rules_js-recursive-readdir.patch
+     465 total
+## longest line per file (bytes, awk length), top
+28754 ./infra/k8s/20-mesh.yaml
+505 ./infra/knative/release/serving-core-v1.23.1.yaml
+391 ./services/pnpm-lock.yaml
+270 ./infra/knative/release/serving-crds-v1.23.1.yaml
+209 ./rust/button-worker/BUILD.bazel
+169 ./tools/rust.bzl
+161 ./MODULE.bazel
+149 ./infra/knative/release/net-istio-v1.23.0.yaml
+
+## sums
+§9 figure, Chapter 3/4 method, same kinds of files: YAML 1,621 (16 hand-written files) + 16,950 vendored = 18,571 (19 files)
+  + next.config.ts 23 + 21 + config.capnp 43 = 18,658;  hand-written 1,621 + 87 = 1,708
+  (Chapter 4: 18,541 = 18,470 + 71, hand-written 1,591; +117 = YAML +101 (05-identities +5, 24-transition-counter +19 new,
+   25-authorization +27, 40-services +50: portal-leptos's identity, deployment/service and policy, counter's transition) + config.capnp +16)
+ch3 non-YAML (eslint 210 + storybook 13 + 8) = 231 (Chapter 4: 230)
+ch4-era config outside the figure, now: Starlark 2,498 (MODULE.bazel 319, 28 BUILD.bazel 1,438, 5 .bzl 741) + .bazelrc 22 + .bazelversion 1
+  + .bazelignore 7 + services/pnpm-workspace.yaml 12 = 2,540 (Chapter 4: 2,044)
+Chapter 5 new kind: Cargo.toml 14 files 338
+Chapter 5's change outside the figure: Cargo.toml +338, Starlark +504 (BUILD.bazel +209, MODULE.bazel +152, .bzl +143), .bazelrc +6,
+  .bazelignore -7, pnpm-workspace.yaml -7 = +834
+hand-written total with everything: 1,708 + 231 + 2,540 + 338 = 4,817 (Chapter 4: 3,865; +952 = figure +117, outside +834, eslint +1)
+lockfiles: bun.lock 975 + pnpm-lock.yaml 4,262 + MODULE.bazel.lock 15,413 + Cargo.lock x4 11,239
+  (desktop 5,924, rust 2,819, rust/button-worker 799, rust/button-worker/wasm-bindgen-cli 1,697) = 31,889 (Chapter 4: 6,135)
+patches: kafkajs 12, rules_js 25 (Chapter 4's) + librdkafka 5 files 428 (overlay 384) = 465

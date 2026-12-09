@@ -1,0 +1,16 @@
+2026-12-09 07:47:36
+ 7:47  up 19 days, 21:25, 2 users, load averages: 2.13 3.45 5.73
+ %CPU COMM
+ 61.3 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  3.2 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)
+  3.1 /usr/libexec/runningboardd
+  2.9 /Applications/Karabiner-Elements.app/Contents/MacOS/Karabiner-Elements
+  1.9 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+2026-12-09 07:47:42
+ 7:47  up 19 days, 21:25, 2 users, load averages: 2.12 3.43 5.71
+ %CPU COMM
+191.6 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+  3.5 /opt/homebrew/bin/limactl
+  3.5 /usr/sbin/cfprefsd
+  3.3 /usr/libexec/opendirectoryd
+  2.9 /usr/sbin/notifyd

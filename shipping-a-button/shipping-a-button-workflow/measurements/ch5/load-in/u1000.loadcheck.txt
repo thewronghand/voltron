@@ -1,0 +1,20 @@
+2026-12-09 07:56:34
+ 7:56  up 19 days, 21:34, 2 users, load averages: 1.45 2.01 3.90
+ %CPU COMM
+ 74.6 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 35.7 /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService
+  8.0 /Users/euihyeon/Library/Application Support/Claude/claude-code-fixed/a/claude.app/Contents/MacOS/claude
+  4.2 bash
+  4.2 /usr/libexec/trustd
+api-edge wake 200 0.042173
+kafka end offset before: interaction.button-pressed.v1:0:27670
+in-cluster.sh EXIT=1 window 1796770596.221 1796770992.847
+kafka end offset after: interaction.button-pressed.v1:0:33710
+2026-12-09 08:03:14
+ 8:03  up 19 days, 21:40, 2 users, load averages: 2.13 2.36 3.41
+ %CPU COMM
+107.3 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+ 20.1 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+  3.6 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+  3.4 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)
+  2.5 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.37/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)

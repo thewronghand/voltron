@@ -1,0 +1,1301 @@
+{
+  "items": [
+    {
+      "id": "5ded9ee49a2124bf78afa943e0828ecfa8551b364af54ed9a9ac0b15635b8a17",
+      "metadata": {
+        "name": "api-edge-r5-deployment-bdcbff5c6-4mlcp",
+        "uid": "dc31efb7-6bd4-438e-9d4c-e33a48bc7ae5",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796769897140955743",
+      "labels": {
+        "app": "api-edge",
+        "io.kubernetes.pod.name": "api-edge-r5-deployment-bdcbff5c6-4mlcp",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "dc31efb7-6bd4-438e-9d4c-e33a48bc7ae5",
+        "pod-template-hash": "bdcbff5c6",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "api-edge",
+        "service.istio.io/canonical-revision": "api-edge-r5",
+        "serving.knative.dev/configuration": "api-edge",
+        "serving.knative.dev/configurationGeneration": "7",
+        "serving.knative.dev/configurationUID": "dbc37dae-f938-4f28-b8c1-0ae3acc47086",
+        "serving.knative.dev/revision": "api-edge-r5",
+        "serving.knative.dev/revisionUID": "2716fb89-d45f-4429-994d-07b4084daeb5",
+        "serving.knative.dev/service": "api-edge",
+        "serving.knative.dev/serviceUID": "f4788136-b5bd-4186-95c5-44ce801a115a"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "api-edge",
+        "kubectl.kubernetes.io/default-logs-container": "api-edge",
+        "kubernetes.io/config.seen": "2026-12-08T22:44:56.803357507Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "serving.knative.dev/creator": "kubernetes-admin",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "0ed1f767b007324ee780833e05dd8f8ee1e3bb6a4ff7245a1a8a531682170cfb",
+      "metadata": {
+        "name": "portal-leptos-7c9cb4d5bd-m45c7",
+        "uid": "4b2bf63d-e9a5-4fc5-bec7-8a99b1361026",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767745012165669",
+      "labels": {
+        "app": "portal-leptos",
+        "io.kubernetes.pod.name": "portal-leptos-7c9cb4d5bd-m45c7",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "4b2bf63d-e9a5-4fc5-bec7-8a99b1361026",
+        "pod-template-hash": "7c9cb4d5bd",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "portal-leptos",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "portal-leptos",
+        "kubectl.kubernetes.io/default-logs-container": "portal-leptos",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:09:04.682933175Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "39e732ba739312e3542697d0dd7b3bfbc375bc11580c7ece4531a8801cbf993f",
+      "metadata": {
+        "name": "button-worker-c667c8fc-2kjbp",
+        "uid": "f5f79319-560c-49b3-b220-39e07e3a583e",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767382756791331",
+      "labels": {
+        "app": "button-worker",
+        "io.kubernetes.pod.name": "button-worker-c667c8fc-2kjbp",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "f5f79319-560c-49b3-b220-39e07e3a583e",
+        "pod-template-hash": "c667c8fc",
+        "public": "true",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "button-worker",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "button-worker",
+        "kubectl.kubernetes.io/default-logs-container": "button-worker",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:02.433522515Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "3bccb213917b52f0aa80919ccdb80032dd02939a40e9619600ccdc0146040d24",
+      "metadata": {
+        "name": "portal-next-74f7b95f9-ntn2l",
+        "uid": "3c785dc3-1ff8-4f33-bc0b-4f192deb90f1",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767382240341269",
+      "labels": {
+        "app": "portal-next",
+        "io.kubernetes.pod.name": "portal-next-74f7b95f9-ntn2l",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "3c785dc3-1ff8-4f33-bc0b-4f192deb90f1",
+        "pod-template-hash": "74f7b95f9",
+        "public": "true",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "portal-next",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "portal-next",
+        "kubectl.kubernetes.io/default-logs-container": "portal-next",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:01.893510832Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "a0d5548afe7fb7dd3a973d2eeb9b37a38b3effb4261f7a0cfa97b44c108f14d2",
+      "metadata": {
+        "name": "interactions-5b85f58986-45l79",
+        "uid": "a4b63a9e-74f0-4666-afb6-38e9182bd7f3",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767381415555807",
+      "labels": {
+        "app": "interactions",
+        "io.kubernetes.pod.name": "interactions-5b85f58986-45l79",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "a4b63a9e-74f0-4666-afb6-38e9182bd7f3",
+        "pod-template-hash": "5b85f58986",
+        "public": "true",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "interactions",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "interactions",
+        "kubectl.kubernetes.io/default-logs-container": "interactions",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:01.084777340Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "41a54f8921e5ee97887d70020cb77f2df1ba3b3f09a8333298df367f93635cfd",
+      "metadata": {
+        "name": "counter-56b8876b5b-g9st7",
+        "uid": "3ca61b4f-5b88-48d7-a968-1ed513d5673d",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767380887154364",
+      "labels": {
+        "app": "counter",
+        "io.kubernetes.pod.name": "counter-56b8876b5b-g9st7",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "3ca61b4f-5b88-48d7-a968-1ed513d5673d",
+        "pod-template-hash": "56b8876b5b",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "counter",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "counter",
+        "kubectl.kubernetes.io/default-logs-container": "counter",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:00.551987257Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "2fd98b3905767690b37a8b5b78826a4177c63815d08403b19cac360223636972",
+      "metadata": {
+        "name": "button-59f8c446c4-kgrf6",
+        "uid": "38492d44-f518-4836-b9b7-59a7656b7073",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767380555705657",
+      "labels": {
+        "app": "button",
+        "io.kubernetes.pod.name": "button-59f8c446c4-kgrf6",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "38492d44-f518-4836-b9b7-59a7656b7073",
+        "pod-template-hash": "59f8c446c4",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "button",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "button",
+        "kubectl.kubernetes.io/default-logs-container": "button",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:00.173507618Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "51831c38b7909e9acc988a354650fbf89fcb2a08972914a9aa158258bbf4bf5f",
+      "metadata": {
+        "name": "hierarchy-787c99565c-ldjss",
+        "uid": "7eb808fa-637e-4f54-bb15-69bf284465a2",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767380393964573",
+      "labels": {
+        "app": "hierarchy",
+        "io.kubernetes.pod.name": "hierarchy-787c99565c-ldjss",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "7eb808fa-637e-4f54-bb15-69bf284465a2",
+        "pod-template-hash": "787c99565c",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "hierarchy",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "hierarchy",
+        "kubectl.kubernetes.io/default-logs-container": "hierarchy",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:00.062194526Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "496c345b451b757c6fcbd52928b040021a5303afc41cc2fcc85ec43fdedf28bd",
+      "metadata": {
+        "name": "settlement-56f766cd7-nc6g4",
+        "uid": "6322f7dd-0485-4fb5-b448-8797dfef2978",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767380364379766",
+      "labels": {
+        "app": "settlement",
+        "io.kubernetes.pod.name": "settlement-56f766cd7-nc6g4",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "6322f7dd-0485-4fb5-b448-8797dfef2978",
+        "pod-template-hash": "56f766cd7",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "settlement",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "settlement",
+        "kubectl.kubernetes.io/default-logs-container": "settlement",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:59+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:03:00.033681481Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "5a1b864b14e3bb26995156072c529c9e382861c32dc5d82b0f6960aba2594a1e",
+      "metadata": {
+        "name": "ingest-qqmns",
+        "uid": "a7d74327-ad5a-4828-b658-199e0411f1ab",
+        "namespace": "acme",
+        "attempt": 0
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796767369198319290",
+      "labels": {
+        "app": "ingest",
+        "batch.kubernetes.io/controller-uid": "18ee62af-cb5b-4772-b733-9c409fc65cc0",
+        "batch.kubernetes.io/job-name": "ingest",
+        "controller-uid": "18ee62af-cb5b-4772-b733-9c409fc65cc0",
+        "io.kubernetes.pod.name": "ingest-qqmns",
+        "io.kubernetes.pod.namespace": "acme",
+        "io.kubernetes.pod.uid": "a7d74327-ad5a-4828-b658-199e0411f1ab",
+        "job-name": "ingest",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "ingest",
+        "service.istio.io/canonical-revision": "latest"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "ingest",
+        "kubectl.kubernetes.io/default-logs-container": "ingest",
+        "kubernetes.io/config.seen": "2026-12-08T22:02:48.868388125Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/nativeSidecar": "true",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "a4432b5257fef12e1c1c1c03ae82cd13ed90658883fc238d6c01cf9638b468b5",
+      "metadata": {
+        "name": "istio-ingressgateway-75fb7c6686-nrt7q",
+        "uid": "97120952-4b06-446d-8164-9f94c39e3834",
+        "namespace": "istio-system",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796767323215135845",
+      "labels": {
+        "app": "istio-ingressgateway",
+        "app.kubernetes.io/instance": "istio",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "istio-ingressgateway",
+        "app.kubernetes.io/part-of": "istio",
+        "app.kubernetes.io/version": "1.0.0",
+        "chart": "gateways",
+        "helm.sh/chart": "istio-ingress-1.0.0",
+        "heritage": "Tiller",
+        "install.operator.istio.io/owning-resource": "unknown",
+        "io.kubernetes.pod.name": "istio-ingressgateway-75fb7c6686-nrt7q",
+        "io.kubernetes.pod.namespace": "istio-system",
+        "io.kubernetes.pod.uid": "97120952-4b06-446d-8164-9f94c39e3834",
+        "istio": "ingressgateway",
+        "istio.io/dataplane-mode": "none",
+        "istio.io/rev": "default",
+        "operator.istio.io/component": "IngressGateways",
+        "pod-template-hash": "75fb7c6686",
+        "release": "istio",
+        "service.istio.io/canonical-name": "istio-ingressgateway",
+        "service.istio.io/canonical-revision": "latest",
+        "sidecar.istio.io/inject": "false"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/restartedAt": "2026-12-09T07:02:02+09:00",
+        "kubernetes.io/config.seen": "2026-12-08T22:02:02.878215569Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "sidecar.istio.io/inject": "false"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "1ac2d97ee6a4aba690188dd0cb80da2090c504bad698f795f02dfe23c8a3b7ff",
+      "metadata": {
+        "name": "u1000-xwxdx",
+        "uid": "51448911-40d0-44e4-911d-c426279dd794",
+        "namespace": "loadtest",
+        "attempt": 0
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796412229944406657",
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "282af63e-12ca-4626-8344-15e516a024c1",
+        "batch.kubernetes.io/job-name": "u1000",
+        "controller-uid": "282af63e-12ca-4626-8344-15e516a024c1",
+        "io.kubernetes.pod.name": "u1000-xwxdx",
+        "io.kubernetes.pod.namespace": "loadtest",
+        "io.kubernetes.pod.uid": "51448911-40d0-44e4-911d-c426279dd794",
+        "job-name": "u1000"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T19:23:49.619012741Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "86f2dc77fd100814ccd73b1dff83a8d808d84a4c450d6357e520106bcf2e9c95",
+      "metadata": {
+        "name": "webhook-6487f79464-vz885",
+        "uid": "74a56437-87d7-433a-9f07-1e34056e2eb6",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731115128719",
+      "labels": {
+        "app": "webhook",
+        "app.kubernetes.io/component": "webhook",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.1",
+        "io.kubernetes.pod.name": "webhook-6487f79464-vz885",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "74a56437-87d7-433a-9f07-1e34056e2eb6",
+        "pod-template-hash": "6487f79464",
+        "role": "webhook"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.779589569Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "1c8578a1630eba30c5601e20af84d5d0acab968d2a03054fdae3f09b93a1987e",
+      "metadata": {
+        "name": "net-istio-webhook-569d8b9d88-c5fsn",
+        "uid": "20e6f7b9-345b-4671-93ef-d54957f68e52",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731102131742",
+      "labels": {
+        "app": "net-istio-webhook",
+        "app.kubernetes.io/component": "net-istio",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.0",
+        "io.kubernetes.pod.name": "net-istio-webhook-569d8b9d88-c5fsn",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "20e6f7b9-345b-4671-93ef-d54957f68e52",
+        "pod-template-hash": "569d8b9d88",
+        "role": "net-istio-webhook"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.763411522Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "8457cf5e80d4389c49381b67e340d249f24295302ab70ca89c223e835e1d0bdb",
+      "metadata": {
+        "name": "net-istio-controller-554c74bf7b-xqlkj",
+        "uid": "ca2255ae-a7c1-41c6-8c9e-f3b7b0a10053",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731098454966",
+      "labels": {
+        "app": "net-istio-controller",
+        "app.kubernetes.io/component": "net-istio",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.0",
+        "io.kubernetes.pod.name": "net-istio-controller-554c74bf7b-xqlkj",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "ca2255ae-a7c1-41c6-8c9e-f3b7b0a10053",
+        "pod-template-hash": "554c74bf7b",
+        "sidecar.istio.io/inject": "false"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.757941899Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "769fa473609dd735d3429fc1541a1d1da25b47f40a7b7881cf84a20ccd20877c",
+      "metadata": {
+        "name": "controller-78688966c6-2lb4g",
+        "uid": "064105b0-7fc2-46a7-8675-987fee632e74",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731097704990",
+      "labels": {
+        "app": "controller",
+        "app.kubernetes.io/component": "controller",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.1",
+        "io.kubernetes.pod.name": "controller-78688966c6-2lb4g",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "064105b0-7fc2-46a7-8675-987fee632e74",
+        "pod-template-hash": "78688966c6"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.745862278Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "5e58d89723ec198d7510e35a73d51f27a26256a0c8bb802fd5c4de215f0a1e95",
+      "metadata": {
+        "name": "autoscaler-79f4c4c55-8bg9f",
+        "uid": "cf5a642d-7ecb-47d5-be7b-9cfde6b38a1b",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731067335200",
+      "labels": {
+        "app": "autoscaler",
+        "app.kubernetes.io/component": "autoscaler",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.1",
+        "io.kubernetes.pod.name": "autoscaler-79f4c4c55-8bg9f",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "cf5a642d-7ecb-47d5-be7b-9cfde6b38a1b",
+        "pod-template-hash": "79f4c4c55",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "knative-serving",
+        "service.istio.io/canonical-revision": "1.23.1",
+        "sidecar.istio.io/inject": "true"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "autoscaler",
+        "kubectl.kubernetes.io/default-logs-container": "autoscaler",
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.738111164Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "a3ab6182152fa009d8d5e720e720ca5c44e2f618998cafde450d5ebd832f395b",
+      "metadata": {
+        "name": "activator-74bf66d98c-4hdqd",
+        "uid": "15494f21-33c8-48fc-a458-33b1b7d35fbd",
+        "namespace": "knative-serving",
+        "attempt": 0
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796368731062470523",
+      "labels": {
+        "app": "activator",
+        "app.kubernetes.io/component": "activator",
+        "app.kubernetes.io/name": "knative-serving",
+        "app.kubernetes.io/version": "1.23.1",
+        "io.kubernetes.pod.name": "activator-74bf66d98c-4hdqd",
+        "io.kubernetes.pod.namespace": "knative-serving",
+        "io.kubernetes.pod.uid": "15494f21-33c8-48fc-a458-33b1b7d35fbd",
+        "pod-template-hash": "74bf66d98c",
+        "role": "activator",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "knative-serving",
+        "service.istio.io/canonical-revision": "1.23.1",
+        "sidecar.istio.io/inject": "true"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "activator",
+        "kubectl.kubernetes.io/default-logs-container": "activator",
+        "kubernetes.io/config.seen": "2026-12-04T07:18:50.728774387Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "sidecar.istio.io/proxyCPU": "10m",
+        "sidecar.istio.io/proxyCPULimit": "100m",
+        "sidecar.istio.io/proxyMemory": "64Mi",
+        "sidecar.istio.io/proxyMemoryLimit": "128Mi",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "949b9d499d3bcd1cacbd05e993d8901c4be262c53f5016e50fb8e33ed5d27003",
+      "metadata": {
+        "name": "kafka-0",
+        "uid": "cffa05c3-53b2-4f6c-b7ea-6ba7b91cf5c9",
+        "namespace": "acme-data",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137236760193",
+      "labels": {
+        "app": "kafka",
+        "apps.kubernetes.io/pod-index": "0",
+        "controller-revision-hash": "kafka-f78b9cb5c",
+        "io.kubernetes.pod.name": "kafka-0",
+        "io.kubernetes.pod.namespace": "acme-data",
+        "io.kubernetes.pod.uid": "cffa05c3-53b2-4f6c-b7ea-6ba7b91cf5c9",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "kafka",
+        "service.istio.io/canonical-revision": "latest",
+        "statefulset.kubernetes.io/pod-name": "kafka-0"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "kafka",
+        "kubectl.kubernetes.io/default-logs-container": "kafka",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697227446Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "42caaafefabc09738ec8e0b6cfb47afbb6aca50ccec35b211fcc85e9e3cc49ff",
+      "metadata": {
+        "name": "neo4j-0",
+        "uid": "cc7a0e88-aef4-40c6-a3fd-6ee6def03ffc",
+        "namespace": "acme-data",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137202752249",
+      "labels": {
+        "app": "neo4j",
+        "apps.kubernetes.io/pod-index": "0",
+        "controller-revision-hash": "neo4j-c5b974c54",
+        "io.kubernetes.pod.name": "neo4j-0",
+        "io.kubernetes.pod.namespace": "acme-data",
+        "io.kubernetes.pod.uid": "cc7a0e88-aef4-40c6-a3fd-6ee6def03ffc",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "neo4j",
+        "service.istio.io/canonical-revision": "latest",
+        "statefulset.kubernetes.io/pod-name": "neo4j-0"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "neo4j",
+        "kubectl.kubernetes.io/default-logs-container": "neo4j",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697233981Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "4d77421dfe2f5bb45340132fa69c55278db5c6293c1dede3d96ed1fb9df9bc5c",
+      "metadata": {
+        "name": "dgraph-0",
+        "uid": "ddc8e404-7fb1-45fe-b4f2-2eb32dd4ed7f",
+        "namespace": "acme-data",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137199463641",
+      "labels": {
+        "app": "dgraph",
+        "apps.kubernetes.io/pod-index": "0",
+        "controller-revision-hash": "dgraph-6448f99",
+        "io.kubernetes.pod.name": "dgraph-0",
+        "io.kubernetes.pod.namespace": "acme-data",
+        "io.kubernetes.pod.uid": "ddc8e404-7fb1-45fe-b4f2-2eb32dd4ed7f",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "dgraph",
+        "service.istio.io/canonical-revision": "latest",
+        "statefulset.kubernetes.io/pod-name": "dgraph-0"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "dgraph",
+        "kubectl.kubernetes.io/default-logs-container": "dgraph",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697217524Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "4a447feefdd2b5dcafda5a0244d16f6939033401eb8521f3feaff30e58a2f515",
+      "metadata": {
+        "name": "coredns-7d764666f9-gp9bp",
+        "uid": "dad1089d-6d2a-46b8-b558-25bce17b0071",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137160279240",
+      "labels": {
+        "io.kubernetes.pod.name": "coredns-7d764666f9-gp9bp",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "dad1089d-6d2a-46b8-b558-25bce17b0071",
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697232547Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "90fc8ad51caf3e2876f51181e733b614a20d8852bfab512b6942bab33e12133a",
+      "metadata": {
+        "name": "coredns-7d764666f9-skgqh",
+        "uid": "85569ccf-f253-4285-88e3-83beff3001f9",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137156656192",
+      "labels": {
+        "io.kubernetes.pod.name": "coredns-7d764666f9-skgqh",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "85569ccf-f253-4285-88e3-83beff3001f9",
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697225613Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "7c9ce85cba30937c68664b60ed316b9db1c5d6a8f601570b5f5700221922158b",
+      "metadata": {
+        "name": "istiod-5745d64657-qw8lx",
+        "uid": "1cfaf280-c656-406b-98d5-89e8db7e7be2",
+        "namespace": "istio-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137145067675",
+      "labels": {
+        "app": "istiod",
+        "app.kubernetes.io/instance": "istio",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "istiod",
+        "app.kubernetes.io/part-of": "istio",
+        "app.kubernetes.io/version": "1.0.0",
+        "helm.sh/chart": "istiod-1.0.0",
+        "install.operator.istio.io/owning-resource": "unknown",
+        "io.kubernetes.pod.name": "istiod-5745d64657-qw8lx",
+        "io.kubernetes.pod.namespace": "istio-system",
+        "io.kubernetes.pod.uid": "1cfaf280-c656-406b-98d5-89e8db7e7be2",
+        "istio": "pilot",
+        "istio.io/dataplane-mode": "none",
+        "istio.io/rev": "default",
+        "operator.istio.io/component": "Pilot",
+        "pod-template-hash": "5745d64657",
+        "sidecar.istio.io/inject": "false"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697231989Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/port": "15014",
+        "prometheus.io/scrape": "true",
+        "sidecar.istio.io/inject": "false"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "f65d872050ad606bb6ecf1355d4617a7834bb6efb6c8ac5a7c525567dc297f58",
+      "metadata": {
+        "name": "local-path-provisioner-67b778fdf6-6r2gr",
+        "uid": "06925167-b718-4724-8036-e4fda4bb5056",
+        "namespace": "local-path-storage",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137103805621",
+      "labels": {
+        "app": "local-path-provisioner",
+        "io.kubernetes.pod.name": "local-path-provisioner-67b778fdf6-6r2gr",
+        "io.kubernetes.pod.namespace": "local-path-storage",
+        "io.kubernetes.pod.uid": "06925167-b718-4724-8036-e4fda4bb5056",
+        "pod-template-hash": "67b778fdf6"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697218839Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "e7ed25ad03aac9640ca7db452caccdca9e89390bda1f5b9ff7d2de98554876dd",
+      "metadata": {
+        "name": "kube-proxy-2xpgt",
+        "uid": "9d0ca31f-d3ec-498c-a830-6a306366bc8e",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137039062591",
+      "labels": {
+        "controller-revision-hash": "768df7f5fd",
+        "io.kubernetes.pod.name": "kube-proxy-2xpgt",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "9d0ca31f-d3ec-498c-a830-6a306366bc8e",
+        "k8s-app": "kube-proxy",
+        "pod-template-generation": "1"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697226769Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "f6f8ba4210575ee5141d8958bb08e5948650577f60106e502d09cf767363e04a",
+      "metadata": {
+        "name": "kindnet-7zsqw",
+        "uid": "c0b91913-839d-407b-b721-f3ef9440c676",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367137031941856",
+      "labels": {
+        "app": "kindnet",
+        "controller-revision-hash": "54486889c",
+        "io.kubernetes.pod.name": "kindnet-7zsqw",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "c0b91913-839d-407b-b721-f3ef9440c676",
+        "k8s-app": "kindnet",
+        "pod-template-generation": "1",
+        "tier": "node"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T06:52:16.697225095Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "06cc12902ec3abd97d6f88d1894598cffa949db0317d1aded9e8746aecbcbce0",
+      "metadata": {
+        "name": "kube-apiserver-shipping-a-button-control-plane",
+        "uid": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367134153796750",
+      "labels": {
+        "component": "kube-apiserver",
+        "io.kubernetes.pod.name": "kube-apiserver-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint": "172.19.0.2:6443",
+        "kubernetes.io/config.hash": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:13.693664750Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "858171c18050af84ed2d82e638eb9fdbc379ac514e8d62e59af3b8f58dd4d234",
+      "metadata": {
+        "name": "etcd-shipping-a-button-control-plane",
+        "uid": "9491bb10475d5e553561ddfd311b3db8",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367134150332042",
+      "labels": {
+        "component": "etcd",
+        "io.kubernetes.pod.name": "etcd-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "9491bb10475d5e553561ddfd311b3db8",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubeadm.kubernetes.io/etcd.advertise-client-urls": "https://172.19.0.2:2379",
+        "kubernetes.io/config.hash": "9491bb10475d5e553561ddfd311b3db8",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:13.693664250Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "c0b17a6af8697afe00dbbd8b9c08cf4b294bee0fa8bec610e5f47aea5eeda603",
+      "metadata": {
+        "name": "kube-scheduler-shipping-a-button-control-plane",
+        "uid": "5544214fc4b074e0a6b7aef94d0a0548",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367134135421125",
+      "labels": {
+        "component": "kube-scheduler",
+        "io.kubernetes.pod.name": "kube-scheduler-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "5544214fc4b074e0a6b7aef94d0a0548",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubernetes.io/config.hash": "5544214fc4b074e0a6b7aef94d0a0548",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:13.693663709Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "87e3b3a0498b101d36fdefaa3ef6dfaa7ab738be00dead04cdc4e188df06a74a",
+      "metadata": {
+        "name": "kube-controller-manager-shipping-a-button-control-plane",
+        "uid": "3d3e06b69b4f8bcff4617b9db73e4af2",
+        "namespace": "kube-system",
+        "attempt": 7
+      },
+      "state": "SANDBOX_READY",
+      "createdAt": "1796367134135022625",
+      "labels": {
+        "component": "kube-controller-manager",
+        "io.kubernetes.pod.name": "kube-controller-manager-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "3d3e06b69b4f8bcff4617b9db73e4af2",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubernetes.io/config.hash": "3d3e06b69b4f8bcff4617b9db73e4af2",
+        "kubernetes.io/config.seen": "2026-12-04T06:52:13.693655792Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "418a470971207039cd0cac4dd7a7407e5e31b003b333fbd0408826670508d0c6",
+      "metadata": {
+        "name": "neo4j-0",
+        "uid": "cc7a0e88-aef4-40c6-a3fd-6ee6def03ffc",
+        "namespace": "acme-data",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476744116210",
+      "labels": {
+        "app": "neo4j",
+        "apps.kubernetes.io/pod-index": "0",
+        "controller-revision-hash": "neo4j-c5b974c54",
+        "io.kubernetes.pod.name": "neo4j-0",
+        "io.kubernetes.pod.namespace": "acme-data",
+        "io.kubernetes.pod.uid": "cc7a0e88-aef4-40c6-a3fd-6ee6def03ffc",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "neo4j",
+        "service.istio.io/canonical-revision": "latest",
+        "statefulset.kubernetes.io/pod-name": "neo4j-0"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "neo4j",
+        "kubectl.kubernetes.io/default-logs-container": "neo4j",
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079161001Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "7166c02ebb31a1eabd16bc909b3ca7867cd592eec3878e5c462b3a82056fb46e",
+      "metadata": {
+        "name": "kafka-0",
+        "uid": "cffa05c3-53b2-4f6c-b7ea-6ba7b91cf5c9",
+        "namespace": "acme-data",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476697418668",
+      "labels": {
+        "app": "kafka",
+        "apps.kubernetes.io/pod-index": "0",
+        "controller-revision-hash": "kafka-f78b9cb5c",
+        "io.kubernetes.pod.name": "kafka-0",
+        "io.kubernetes.pod.namespace": "acme-data",
+        "io.kubernetes.pod.uid": "cffa05c3-53b2-4f6c-b7ea-6ba7b91cf5c9",
+        "security.istio.io/tlsMode": "istio",
+        "service.istio.io/canonical-name": "kafka",
+        "service.istio.io/canonical-revision": "latest",
+        "statefulset.kubernetes.io/pod-name": "kafka-0"
+      },
+      "annotations": {
+        "istio.io/rev": "default",
+        "kubectl.kubernetes.io/default-container": "kafka",
+        "kubectl.kubernetes.io/default-logs-container": "kafka",
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079148751Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/path": "/stats/prometheus",
+        "prometheus.io/port": "15020",
+        "prometheus.io/scrape": "true",
+        "proxy.istio.io/config": "{\"holdApplicationUntilProxyStarts\":true}",
+        "sidecar.istio.io/rewriteAppHTTPProbers": "true",
+        "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\",\"istio-proxy\"],\"containers\":null,\"volumes\":[\"workload-socket\",\"credential-socket\",\"workload-certs\",\"istio-envoy\",\"istio-data\",\"istio-podinfo\",\"istio-token\",\"istiod-ca-cert\",\"istio-ca-crl\"],\"imagePullSecrets\":null,\"revision\":\"default\"}"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "5bc9330d0ecbe3e303ec5ff0d7779fced41588909c1f65e5b437c6f26319dbef",
+      "metadata": {
+        "name": "istiod-5745d64657-qw8lx",
+        "uid": "1cfaf280-c656-406b-98d5-89e8db7e7be2",
+        "namespace": "istio-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476465239626",
+      "labels": {
+        "app": "istiod",
+        "app.kubernetes.io/instance": "istio",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "istiod",
+        "app.kubernetes.io/part-of": "istio",
+        "app.kubernetes.io/version": "1.0.0",
+        "helm.sh/chart": "istiod-1.0.0",
+        "install.operator.istio.io/owning-resource": "unknown",
+        "io.kubernetes.pod.name": "istiod-5745d64657-qw8lx",
+        "io.kubernetes.pod.namespace": "istio-system",
+        "io.kubernetes.pod.uid": "1cfaf280-c656-406b-98d5-89e8db7e7be2",
+        "istio": "pilot",
+        "istio.io/dataplane-mode": "none",
+        "istio.io/rev": "default",
+        "operator.istio.io/component": "Pilot",
+        "pod-template-hash": "5745d64657",
+        "sidecar.istio.io/inject": "false"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079163709Z",
+        "kubernetes.io/config.source": "api",
+        "prometheus.io/port": "15014",
+        "prometheus.io/scrape": "true",
+        "sidecar.istio.io/inject": "false"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "ff0ba3d0b5d2978feef5651c5c73935e15607ef31b3ab961de967ac409b2ec83",
+      "metadata": {
+        "name": "coredns-7d764666f9-gp9bp",
+        "uid": "dad1089d-6d2a-46b8-b558-25bce17b0071",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476424160585",
+      "labels": {
+        "io.kubernetes.pod.name": "coredns-7d764666f9-gp9bp",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "dad1089d-6d2a-46b8-b558-25bce17b0071",
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079147418Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "daae6d69f962c1dc845962df10c18f06143cb30cb4b9c35134d3a521609d67b4",
+      "metadata": {
+        "name": "coredns-7d764666f9-skgqh",
+        "uid": "85569ccf-f253-4285-88e3-83beff3001f9",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476421119835",
+      "labels": {
+        "io.kubernetes.pod.name": "coredns-7d764666f9-skgqh",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "85569ccf-f253-4285-88e3-83beff3001f9",
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "7d764666f9"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079167459Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "d2cdf410e6ba82d69fff9f29a536d6379cf51bc84c5d8f96257d23d05c3bdffe",
+      "metadata": {
+        "name": "kube-proxy-2xpgt",
+        "uid": "9d0ca31f-d3ec-498c-a830-6a306366bc8e",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476414770168",
+      "labels": {
+        "controller-revision-hash": "768df7f5fd",
+        "io.kubernetes.pod.name": "kube-proxy-2xpgt",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "9d0ca31f-d3ec-498c-a830-6a306366bc8e",
+        "k8s-app": "kube-proxy",
+        "pod-template-generation": "1"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079164209Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "bcb4a80203946a2ff9123c475c861c1264b3000bfe21cf10e85a85cfe3a38dc0",
+      "metadata": {
+        "name": "kindnet-7zsqw",
+        "uid": "c0b91913-839d-407b-b721-f3ef9440c676",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346476395793293",
+      "labels": {
+        "app": "kindnet",
+        "controller-revision-hash": "54486889c",
+        "io.kubernetes.pod.name": "kindnet-7zsqw",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "c0b91913-839d-407b-b721-f3ef9440c676",
+        "k8s-app": "kindnet",
+        "pod-template-generation": "1",
+        "tier": "node"
+      },
+      "annotations": {
+        "kubernetes.io/config.seen": "2026-12-04T01:07:56.079141084Z",
+        "kubernetes.io/config.source": "api"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "f02872aced9bac64a4db03f2f027e5b8a10800127e955f3ba3196a9c8185df2b",
+      "metadata": {
+        "name": "etcd-shipping-a-button-control-plane",
+        "uid": "9491bb10475d5e553561ddfd311b3db8",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346473512775750",
+      "labels": {
+        "component": "etcd",
+        "io.kubernetes.pod.name": "etcd-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "9491bb10475d5e553561ddfd311b3db8",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubeadm.kubernetes.io/etcd.advertise-client-urls": "https://172.19.0.2:2379",
+        "kubernetes.io/config.hash": "9491bb10475d5e553561ddfd311b3db8",
+        "kubernetes.io/config.seen": "2026-12-04T01:07:53.072192750Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    },
+    {
+      "id": "bc2990bca793819515c554f46d49fe73c8559bb9e3b4f32302fd51ae411b6279",
+      "metadata": {
+        "name": "kube-apiserver-shipping-a-button-control-plane",
+        "uid": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "namespace": "kube-system",
+        "attempt": 6
+      },
+      "state": "SANDBOX_NOTREADY",
+      "createdAt": "1796346473512176792",
+      "labels": {
+        "component": "kube-apiserver",
+        "io.kubernetes.pod.name": "kube-apiserver-shipping-a-button-control-plane",
+        "io.kubernetes.pod.namespace": "kube-system",
+        "io.kubernetes.pod.uid": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "tier": "control-plane"
+      },
+      "annotations": {
+        "kubeadm.kubernetes.io/kube-apiserver.advertise-address.endpoint": "172.19.0.2:6443",
+        "kubernetes.io/config.hash": "53eb3508b4a6b16cb9c28ae121e22b5e",
+        "kubernetes.io/config.seen": "2026-12-04T01:07:53.072199250Z",
+        "kubernetes.io/config.source": "file"
+      },
+      "runtimeHandler": ""
+    }
+  ]
+}

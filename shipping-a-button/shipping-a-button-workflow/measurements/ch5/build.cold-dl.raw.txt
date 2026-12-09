@@ -1,0 +1,7 @@
+cold-dl 1 09:09:13 load=[23.48 14.29 8.71] disk_free=26GiB top=[101.3 fseventsd; 53.0 com.apple.Virtualization.VirtualMachine; 51.3 WallpaperAerialsExtension; ]
+cold-dl 1 989.977 s EXIT=0 server_rss_peak=789MiB Critical Path: 282.80s 3414 processes disk_free_after=21GiB
+cold-dl 2 09:25:57 load=[28.40 38.62 24.17] disk_free=28GiB top=[153.9 fseventsd; 58.9 com.apple.Virtualization.VirtualMachine; 49.5 WallpaperAerialsExtension; ]
+cold-dl 2 1011.785 s EXIT=0 server_rss_peak=1011MiB Critical Path: 259.07s 3414 processes disk_free_after=22GiB
+cold-dl 3 09:43:03 load=[22.93 28.46 22.30] disk_free=30GiB top=[143.8 fseventsd; 51.8 WallpaperAerialsExtension; 49.1 com.apple.Virtualization.VirtualMachine; ]
+cold-dl 3 1448.194 s EXIT=0 server_rss_peak=933MiB Critical Path: 228.95s 3414 processes disk_free_after=21GiB
+EXIT=0

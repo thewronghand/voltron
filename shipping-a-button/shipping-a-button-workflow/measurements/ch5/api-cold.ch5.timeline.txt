@@ -1,0 +1,144 @@
+== sample 1 pod api-edge-r5-deployment-bdcbff5c6-ttnwq request_sent=1796770165.419 response_done=1796770170.821
+    -0.4 s  2026-12-08T22:49:25Z  created
+    -0.4 s  2026-12-08T22:49:25Z  cond PodScheduled
+     0.6 s  2026-12-08T22:49:26Z  cond PodReadyToStartContainers
+     0.6 s  2026-12-08T22:49:26Z  init istio-init started
+     0.6 s  2026-12-08T22:49:26Z  init istio-init finished
+     0.6 s  2026-12-08T22:49:26Z  init istio-proxy started
+     3.6 s  2026-12-08T22:49:29Z  cond Initialized
+     3.6 s  2026-12-08T22:49:29Z  container api-edge started
+     4.6 s  2026-12-08T22:49:30Z  cond Ready
+     4.6 s  2026-12-08T22:49:30Z  cond ContainersReady
+     4.6 s  2026-12-08T22:49:30Z  container queue-proxy started
+  -- first log lines (api-edge)
+  2026-12-08T22:49:30.383592290Z ✓ Running next.config took 0.4ms
+  -- events
+  <nil>                  Scheduled   Successfully assigned acme/api-edge-r5-deployment-bdcbff5c6-ttnwq to shipping-a-button-control-plane
+  2026-12-08T22:49:25Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:49:25Z   Created     Container created
+  2026-12-08T22:49:26Z   Started     Container started
+  2026-12-08T22:49:26Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:49:26Z   Created     Container created
+  2026-12-08T22:49:26Z   Started     Container started
+  2026-12-08T22:49:27Z   Unhealthy   Startup probe failed: Get "http://10.244.0.24:15021/healthz/ready": dial tcp 10.244.0.24:15021: connect: connection refused
+  2026-12-08T22:49:29Z   Pulled      Container image "acme/api-edge:chapter-5" already present on machine and can be accessed by the pod
+  2026-12-08T22:49:29Z   Created     Container created
+  2026-12-08T22:49:29Z   Started     Container started
+  2026-12-08T22:49:29Z   Pulled      Container image "gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c" already present on machine and can be accessed by the pod
+  2026-12-08T22:49:29Z   Created     Container created
+  2026-12-08T22:49:30Z   Started     Container started
+== sample 2 pod api-edge-r5-deployment-bdcbff5c6-dldvs request_sent=1796770270.776 response_done=1796770276.587
+    -0.8 s  2026-12-08T22:51:10Z  created
+    -0.8 s  2026-12-08T22:51:10Z  cond PodScheduled
+     0.2 s  2026-12-08T22:51:11Z  init istio-init started
+     0.2 s  2026-12-08T22:51:11Z  init istio-init finished
+     1.2 s  2026-12-08T22:51:12Z  cond PodReadyToStartContainers
+     1.2 s  2026-12-08T22:51:12Z  init istio-proxy started
+     4.2 s  2026-12-08T22:51:15Z  cond Initialized
+     4.2 s  2026-12-08T22:51:15Z  container api-edge started
+     4.2 s  2026-12-08T22:51:15Z  container queue-proxy started
+     5.2 s  2026-12-08T22:51:16Z  cond Ready
+     5.2 s  2026-12-08T22:51:16Z  cond ContainersReady
+  -- first log lines (api-edge)
+  2026-12-08T22:51:15.645009227Z ✓ Running next.config took 0.4ms
+  -- events
+  <nil>                  Scheduled   Successfully assigned acme/api-edge-r5-deployment-bdcbff5c6-dldvs to shipping-a-button-control-plane
+  2026-12-08T22:51:11Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:51:11Z   Created     Container created
+  2026-12-08T22:51:11Z   Started     Container started
+  2026-12-08T22:51:12Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:51:12Z   Created     Container created
+  2026-12-08T22:51:12Z   Started     Container started
+  2026-12-08T22:51:13Z   Unhealthy   Startup probe failed: Get "http://10.244.0.25:15021/healthz/ready": dial tcp 10.244.0.25:15021: connect: connection refused
+  2026-12-08T22:51:15Z   Pulled      Container image "acme/api-edge:chapter-5" already present on machine and can be accessed by the pod
+  2026-12-08T22:51:15Z   Created     Container created
+  2026-12-08T22:51:15Z   Started     Container started
+  2026-12-08T22:51:15Z   Pulled      Container image "gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c" already present on machine and can be accessed by the pod
+  2026-12-08T22:51:15Z   Created     Container created
+  2026-12-08T22:51:15Z   Started     Container started
+== sample 3 pod api-edge-r5-deployment-bdcbff5c6-dqjgk request_sent=1796770376.600 response_done=1796770382.204
+    -0.6 s  2026-12-08T22:52:56Z  created
+    -0.6 s  2026-12-08T22:52:56Z  cond PodScheduled
+     0.4 s  2026-12-08T22:52:57Z  cond PodReadyToStartContainers
+     0.4 s  2026-12-08T22:52:57Z  init istio-init started
+     0.4 s  2026-12-08T22:52:57Z  init istio-init finished
+     0.4 s  2026-12-08T22:52:57Z  init istio-proxy started
+     4.4 s  2026-12-08T22:53:01Z  cond Initialized
+     4.4 s  2026-12-08T22:53:01Z  cond Ready
+     4.4 s  2026-12-08T22:53:01Z  cond ContainersReady
+     4.4 s  2026-12-08T22:53:01Z  container api-edge started
+     4.4 s  2026-12-08T22:53:01Z  container queue-proxy started
+  -- first log lines (api-edge)
+  2026-12-08T22:53:01.559082013Z ✓ Running next.config took 0.4ms
+  -- events
+  <nil>                  Scheduled   Successfully assigned acme/api-edge-r5-deployment-bdcbff5c6-dqjgk to shipping-a-button-control-plane
+  2026-12-08T22:52:57Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:52:57Z   Created     Container created
+  2026-12-08T22:52:57Z   Started     Container started
+  2026-12-08T22:52:57Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:52:57Z   Created     Container created
+  2026-12-08T22:52:57Z   Started     Container started
+  2026-12-08T22:52:59Z   Unhealthy   Startup probe failed: Get "http://10.244.0.26:15021/healthz/ready": dial tcp 10.244.0.26:15021: connect: connection refused
+  2026-12-08T22:53:01Z   Pulled      Container image "acme/api-edge:chapter-5" already present on machine and can be accessed by the pod
+  2026-12-08T22:53:01Z   Created     Container created
+  2026-12-08T22:53:01Z   Started     Container started
+  2026-12-08T22:53:01Z   Pulled      Container image "gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c" already present on machine and can be accessed by the pod
+  2026-12-08T22:53:01Z   Created     Container created
+  2026-12-08T22:53:01Z   Started     Container started
+== sample 4 pod api-edge-r5-deployment-bdcbff5c6-f67x7 request_sent=1796770482.076 response_done=1796770486.816
+    -0.1 s  2026-12-08T22:54:42Z  created
+    -0.1 s  2026-12-08T22:54:42Z  cond PodScheduled
+    -0.1 s  2026-12-08T22:54:42Z  init istio-init started
+    -0.1 s  2026-12-08T22:54:42Z  init istio-init finished
+     0.9 s  2026-12-08T22:54:43Z  cond PodReadyToStartContainers
+     0.9 s  2026-12-08T22:54:43Z  init istio-proxy started
+     2.9 s  2026-12-08T22:54:45Z  cond Initialized
+     2.9 s  2026-12-08T22:54:45Z  container api-edge started
+     2.9 s  2026-12-08T22:54:45Z  container queue-proxy started
+     3.9 s  2026-12-08T22:54:46Z  cond Ready
+     3.9 s  2026-12-08T22:54:46Z  cond ContainersReady
+  -- first log lines (api-edge)
+  2026-12-08T22:54:45.950828269Z ✓ Running next.config took 0.4ms
+  -- events
+  <nil>                  Scheduled   Successfully assigned acme/api-edge-r5-deployment-bdcbff5c6-f67x7 to shipping-a-button-control-plane
+  2026-12-08T22:54:42Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:54:42Z   Created     Container created
+  2026-12-08T22:54:42Z   Started     Container started
+  2026-12-08T22:54:43Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:54:43Z   Created     Container created
+  2026-12-08T22:54:43Z   Started     Container started
+  2026-12-08T22:54:45Z   Pulled      Container image "acme/api-edge:chapter-5" already present on machine and can be accessed by the pod
+  2026-12-08T22:54:45Z   Created     Container created
+  2026-12-08T22:54:45Z   Started     Container started
+  2026-12-08T22:54:45Z   Pulled      Container image "gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c" already present on machine and can be accessed by the pod
+  2026-12-08T22:54:45Z   Created     Container created
+  2026-12-08T22:54:45Z   Started     Container started
+== sample 5 pod api-edge-r5-deployment-bdcbff5c6-6bmm5 request_sent=1796770581.537 response_done=1796770587.813
+    -0.5 s  2026-12-08T22:56:21Z  created
+    -0.5 s  2026-12-08T22:56:21Z  cond PodScheduled
+     0.5 s  2026-12-08T22:56:22Z  cond PodReadyToStartContainers
+     0.5 s  2026-12-08T22:56:22Z  init istio-init started
+     0.5 s  2026-12-08T22:56:22Z  init istio-init finished
+     0.5 s  2026-12-08T22:56:22Z  init istio-proxy started
+     4.5 s  2026-12-08T22:56:26Z  cond Initialized
+     5.5 s  2026-12-08T22:56:27Z  cond Ready
+     5.5 s  2026-12-08T22:56:27Z  cond ContainersReady
+     5.5 s  2026-12-08T22:56:27Z  container api-edge started
+     5.5 s  2026-12-08T22:56:27Z  container queue-proxy started
+  -- first log lines (api-edge)
+  2026-12-08T22:56:27.373037954Z ✓ Running next.config took 0.4ms
+  -- events
+  <nil>                  Scheduled   Successfully assigned acme/api-edge-r5-deployment-bdcbff5c6-6bmm5 to shipping-a-button-control-plane
+  2026-12-08T22:56:22Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:56:22Z   Created     Container created
+  2026-12-08T22:56:22Z   Started     Container started
+  2026-12-08T22:56:22Z   Pulled      Container image "docker.io/istio/proxyv2:1.31.2@sha256:de2028fe8f4cd36231f1a903218800f1ea2bdda7b8de49fb602d0bb399598256" already present on machine and can be accessed by the pod
+  2026-12-08T22:56:22Z   Created     Container created
+  2026-12-08T22:56:22Z   Started     Container started
+  2026-12-08T22:56:23Z   Unhealthy   Startup probe failed: Get "http://10.244.0.34:15021/healthz/ready": dial tcp 10.244.0.34:15021: connect: connection refused
+  2026-12-08T22:56:26Z   Pulled      Container image "acme/api-edge:chapter-5" already present on machine and can be accessed by the pod
+  2026-12-08T22:56:26Z   Created     Container created
+  2026-12-08T22:56:27Z   Started     Container started
+  2026-12-08T22:56:27Z   Pulled      Container image "gcr.io/knative-releases/knative.dev/serving/cmd/queue@sha256:97d1fcc83c4c4b900e86dd51ee66b78cd233b8641031a449bc32d49ba1c9d73c" already present on machine and can be accessed by the pod
+  2026-12-08T22:56:27Z   Created     Container created
+  2026-12-08T22:56:27Z   Started     Container started

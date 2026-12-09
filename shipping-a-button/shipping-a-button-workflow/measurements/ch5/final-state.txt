@@ -1,0 +1,77 @@
+2026-12-09 10:52:50
+10:52  up 20 days, 30 mins, 2 users, load averages: 6.89 11.74 26.73
+5cc7cb21374c6c26ab0e9a75bfee8d892d00b981
+git status EXIT=0
+NAME                                   URL                                      LATESTCREATED   LATESTREADY   READY   REASON
+service.serving.knative.dev/api-edge   http://api-edge.acme.svc.cluster.local   api-edge-r5     api-edge-r5   True    
+
+NAME                                       CONFIG NAME   GENERATION   READY   REASON   ACTUAL REPLICAS   DESIRED REPLICAS
+revision.serving.knative.dev/api-edge-r1   api-edge      1            True             0                 0
+revision.serving.knative.dev/api-edge-r2   api-edge      2            True             0                 0
+revision.serving.knative.dev/api-edge-r3   api-edge      3            True             0                 0
+revision.serving.knative.dev/api-edge-r4   api-edge      4            True             0                 0
+revision.serving.knative.dev/api-edge-r5   api-edge      7            True             1                 1
+
+NS                   NAME                                                      READY       RESTARTS   PHASE
+acme-data            dgraph-0                                                  true        11         Running
+acme-data            kafka-0                                                   true        6          Running
+acme-data            neo4j-0                                                   true        6          Running
+acme                 api-edge-r5-deployment-bdcbff5c6-6spq2                    true,true   0,0        Running
+acme                 button-59f8c446c4-kgrf6                                   true        0          Running
+acme                 button-worker-c667c8fc-2kjbp                              true        0          Running
+acme                 counter-56b8876b5b-g9st7                                  true        0          Running
+acme                 hierarchy-787c99565c-ldjss                                true        0          Running
+acme                 ingest-qqmns                                              false       0          Succeeded
+acme                 interactions-5b85f58986-45l79                             true        0          Running
+acme                 portal-leptos-7c9cb4d5bd-m45c7                            true        0          Running
+acme                 portal-next-74f7b95f9-ntn2l                               true        0          Running
+acme                 settlement-56f766cd7-nc6g4                                true        0          Running
+istio-system         istio-ingressgateway-75fb7c6686-nrt7q                     true        0          Running
+istio-system         istiod-5745d64657-qw8lx                                   true        7          Running
+knative-serving      activator-74bf66d98c-4hdqd                                true        0          Running
+knative-serving      autoscaler-79f4c4c55-8bg9f                                true        0          Running
+knative-serving      controller-78688966c6-2lb4g                               true        0          Running
+knative-serving      net-istio-controller-554c74bf7b-xqlkj                     true        0          Running
+knative-serving      net-istio-webhook-569d8b9d88-c5fsn                        true        0          Running
+knative-serving      webhook-6487f79464-vz885                                  true        0          Running
+kube-system          coredns-7d764666f9-gp9bp                                  true        7          Running
+kube-system          coredns-7d764666f9-skgqh                                  true        7          Running
+kube-system          etcd-shipping-a-button-control-plane                      true        7          Running
+kube-system          kindnet-7zsqw                                             true        7          Running
+kube-system          kube-apiserver-shipping-a-button-control-plane            true        7          Running
+kube-system          kube-controller-manager-shipping-a-button-control-plane   true        15         Running
+kube-system          kube-proxy-2xpgt                                          true        7          Running
+kube-system          kube-scheduler-shipping-a-button-control-plane            true        17         Running
+loadtest             u1000-4vn5q                                               false       0          Succeeded
+local-path-storage   local-path-provisioner-67b778fdf6-6r2gr                   true        13         Running
+
+NAMESPACE         NAME                                                            AGE
+acme              envoyfilter.networking.istio.io/chapter-1-connection-envelope   26d
+istio-system      envoyfilter.networking.istio.io/chapter-1-origin-form           26d
+knative-serving   envoyfilter.networking.istio.io/chapter-3-activator-envelope    4d18h
+
+NAMESPACE   NAME                                                 GATEWAYS        HOSTS                                 AGE
+acme        virtualservice.networking.istio.io/api-edge-mesh     ["mesh"]        ["api-edge.acme.svc.cluster.local"]   4d18h
+acme        virtualservice.networking.istio.io/button-internal                   ["button.acme.svc.cluster.local"]     4d23h
+acme        virtualservice.networking.istio.io/chapter-1         ["chapter-1"]   ["*"]                                 26d
+
+NAMESPACE         NAME                    ACTION   AGE
+acme-data         default-deny                     26d
+acme-data         dgraph-callers          ALLOW    26d
+acme-data         kafka-callers           ALLOW    26d
+acme-data         neo4j-callers           ALLOW    26d
+acme              api-edge-callers        ALLOW    4d18h
+acme              button-callers          ALLOW    4d23h
+acme              counter-callers         ALLOW    26d
+acme              default-deny                     26d
+acme              hierarchy-callers       ALLOW    26d
+acme              portal-leptos-callers   ALLOW    7h23m
+acme              public-callers          ALLOW    26d
+acme              settlement-callers      ALLOW    26d
+knative-serving   activator-callers       ALLOW    4d18h
+knative-serving   autoscaler-callers      ALLOW    4d18h
+
+NAMESPACE   NAME     STATUS     COMPLETIONS   DURATION   AGE
+acme        ingest   Complete   1/1           11s        3h50m
+loadtest    u1000    Complete   1/1           105s       176m
+virtualservice fault/abort/delay fields: none (grep -c 0)
