@@ -19,7 +19,9 @@
 - **성격**: 의도적으로 과설계하는 실험 프로젝트. 상용 배포 없음.
 - **도메인**: 가상 PG사 Acme Payments의 가맹점 포털 정산 리포트. 금액은 원 단위 정수, 요율은 bp 정수.
 - **git**: 개인 계정 `thewronghand` (local config), remote는 `github-personal` SSH host alias. 레포 `thewronghand/shipping-a-button` (공개).
-- **커밋 언어 (예외)**: 공개 코드 레포 `shipping-a-button-code`의 커밋 메시지는 **영어**로 쓴다 (2026-12-02 사용자 결정, README·문서가 영어인 공개 레포라서). 제목 한 줄만 쓰는 규칙은 그대로. 비공개 하네스 레포(voltron-personal)는 전역 규칙대로 한국어. 이미 push된 한국어 커밋은 이력 재작성(force push) 없이 그대로 둔다.
+- **커밋·주석 언어 (예외)**: 공개 코드 레포 `shipping-a-button-code`의 커밋 메시지와 코드 주석은 **영어**로 쓴다 (커밋 2026-12-02, 주석 2026-12-04 사용자 결정. README·문서가 영어인 공개 레포라서이며, 코드 레포 CONTRIBUTING.md §3·§5와 같다). 제목 한 줄만 쓰는 규칙은 그대로. 비공개 하네스 레포(voltron-personal)는 전역 규칙대로 한국어. 이미 push된 한국어 커밋은 이력 재작성(force push) 없이 그대로 둔다.
+- **작성 표기 금지**: 두 레포 모두 커밋 메시지와 PR 본문에 Claude/Anthropic 작성 표기를 넣지 않는다. `Co-Authored-By: Claude …` 트레일러, `Generated with Claude Code` 문구, claude.ai 세션 링크가 모두 해당한다 (2026-12-09 사용자 결정). 코드 레포 CONTRIBUTING.md §5의 "no body, no trailers"와도 맞는다. Claude Code가 기본으로 붙이는 표기는 `shipping-a-button-workflow/settings.json`의 `attribution`(빈 문자열)으로 끄고, `sync-claude.sh`가 이 설정을 코드 레포 `.claude/`로 복사한다.
+- **PR (코드 레포)**: 기업에서 올리는 PR 컨셉으로 제목과 본문을 영어로 쓴다. PR을 올린 뒤 작성자 본인 계정으로 셀프 코멘트 `LGTM 🔥`를 단다 (2026-12-09 사용자 결정). 이 코멘트도 그 한 줄만 쓰고 작성 표기를 붙이지 않는다.
 
 ## 구조
 
