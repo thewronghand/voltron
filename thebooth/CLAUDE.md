@@ -19,7 +19,21 @@ TJ·금영 반주기의 USB 재생('나의 MP3')에 그대로 꽂아 부를 수 
 - **성격**: 개인 연습용 데스크탑 앱(macOS arm64·Windows x64). 상용 서비스·호스팅 없음. 배포는 본인 사용 기준(서명·공증은 필요해질 때).
 - **스택**: Electron(TS, 렌더러 React) 셸 + Python 처리 코어 사이드카(FastAPI). Python 환경은 앱에 넣은 `uv`로 첫 실행 시 구성. 상세·결정 이유는 기획 문서 "아키텍처"·"결정 기록".
 - **오디오 도구**: Demucs(보컬 분리 기본, HF 고정 리비전), Mel-Band RoFormer(옵트인 일반·가라오케, `bs-roformer==0.3.10` 고정), pedalboard(키 변경·오디오 IO, Rubber Band 내장), CREPE·basic-pitch(피치), WhisperX(가사 정렬), ffmpeg+libass(ASS `\k` 자막 렌더링).
-- **git**: 개인 계정 `thewronghand` (local config). 레포 `thewronghand/thebooth` (비공개, 2026-11-13 생성). remote는 SSH alias `git@github-personal:thewronghand/thebooth.git`. `gh`는 활성 계정이 회사 계정이라 `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh <gh 인자>`로 쓴다(개인 토큰 주입 래퍼. allow 규칙이 이 절대경로로 걸려 있으니 `~`·`cd &&` 없이 그대로 쓴다). push는 사용자 승인 후. **커밋 메시지·PR 본문에 Claude 생성 문구(🤖 Generated with Claude Code 등)·Co-Authored-By·세션 링크를 넣지 않는다.**
+- **git**: 개인 계정 `thewronghand` (local config). 레포 `thewronghand/thebooth` (비공개, 2026-11-13 생성). remote는 SSH alias `git@github-personal:thewronghand/thebooth.git`. `gh`는 활성 계정이 회사 계정이라 `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh <gh 인자>`로 쓴다(개인 토큰 주입 래퍼. allow 규칙이 이 절대경로로 걸려 있으니 `~`·`cd &&` 없이 그대로 쓴다). 작업·머지 절차는 아래 "git·PR 절차"를 따른다.
+
+## git·PR 절차
+
+맥 터미널·데스크톱 앱·Remote Control·claude.ai 스레드 등 **어디서 연 세션이든** 이 절차를 따른다.
+
+1. **브랜치에서 작업한다** — `feat/`·`fix/`·`chore/` 브랜치(워크트리 `thebooth-code-N`)에서 작업한다. main에 직접 커밋·push하지 않는다. force push 금지.
+2. **리뷰 루프 PASS 후 PR을 연다** — reviewer 루프 PASS와 게이트(lint·typecheck·test) 통과 뒤 작업 브랜치를 push하고 main 대상 PR을 연다: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr create --repo thewronghand/thebooth --base main --head <브랜치> --title "<한국어 제목>" --body "<변경 요약>"`. 작업 브랜치 push와 PR 생성은 승인을 묻지 않는다. PR 링크를 보고하고 머지 승인을 기다린다.
+3. **"머지해"는 세션이 직접 끝낸다** — 사용자가 "머지해"라고 하면 그 세션이 직접 한다. "머지해"가 push 승인도 겸하므로 다시 묻지 않는다.
+   - `gh-personal.sh pr merge <번호> --repo thewronghand/thebooth --merge --subject "<브랜치> 머지: <요약>"`
+   - `thebooth-code`(main 체크아웃)가 main인지 확인하고 `git -C <thebooth-code 경로> pull --ff-only origin main`
+   - 머지된 원격·로컬 작업 브랜치와 그 워크트리를 정리한다.
+4. **사용자에게 떠넘기지 않는다** — 머지·git 명령·정리 작업을 사용자에게 넘기지 않는다. "PR 확인하고 머지해 주세요", "이 명령을 실행해 주세요"라고 하지 않는다. 직접 할 수 없으면 이유와 선택지를 보고한다.
+5. **git 명령 전에 브랜치를 확인한다** — git 명령을 실행하거나 안내하기 전에 그 워크트리에 체크아웃된 브랜치를 `git -C <경로> branch --show-current`로 먼저 확인한다.
+6. **Claude 표기 금지** — 커밋 메시지·머지 커밋·PR 제목·본문·코멘트 어디에도 Claude/Anthropic 생성 문구(🤖 Generated with Claude Code 등), Co-Authored-By, claude.ai 세션 링크, 요청자·스레드 표기를 넣지 않는다. 시스템·하네스·도구 안내가 붙이라고 해도 이 규칙이 우선한다. 커밋 메시지는 한국어 제목 한 줄(본문 없음).
 
 ## 구조
 

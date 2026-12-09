@@ -1,6 +1,6 @@
 작업을 마무리한다. 커밋부터 `develop` 머지·작업 폴더 Status 갱신·문서 정리까지 한 번에.
 
-> `develop`을 쓰는 프로젝트용이다. `develop` 없이 `main`으로 머지하는 프로젝트(예: thebooth의 로컬 `--no-ff`, filmstrip의 PR 머지)는 이 명령 대신 프로젝트 `CLAUDE.md`의 머지 절차를 따른다.
+> `develop`을 쓰는 프로젝트용이다. `develop` 없이 `main`으로 머지하는 프로젝트(예: thebooth·filmstrip의 PR 머지)는 이 명령 대신 프로젝트 `CLAUDE.md`의 머지 절차를 따른다.
 
 ## 전제
 
