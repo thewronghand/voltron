@@ -33,6 +33,7 @@
 | [mixer-key.md](mixer-key.md) | 믹서·키·가이드 |
 | [editor-playback.md](editor-playback.md) | 탐색 바·모니터 |
 | [timeline-edit.md](timeline-edit.md) | 타임라인 글자 시각 편집 |
+| [vocal-note-bars.md](vocal-note-bars.md) | 음절 줄의 음정 막대 |
 | [timeline-subtitle-parity.md](timeline-subtitle-parity.md) | 타임라인 배치 검사 ↔ 자막 배치(Python) 불변식 |
 | [export-modal.md](export-modal.md) | 내보내기 모달 |
 | [external-url.md](external-url.md) | 외부 주소 열기 |
