@@ -32,8 +32,8 @@
 | [taste-panel.md](taste-panel.md) | 맛보기(만들기 전 20초 미리 듣기) |
 | [mixer-key.md](mixer-key.md) | 믹서·키·가이드 |
 | [editor-playback.md](editor-playback.md) | 탐색 바·모니터 |
-| [editor-layout.md](editor-layout.md) | 편집기 화면 배치(모니터를 열지 정하는 높이 재기) |
-| [timeline-edit.md](timeline-edit.md) | 타임라인 글자 시각 편집·음절 줄 확대·블록 묶음·클립·겹침 |
+| [editor-layout.md](editor-layout.md) | 편집기 화면 배치(모니터를 열지 정하는 높이 재기·설정 서랍과 창의 키보드) |
+| [timeline-edit.md](timeline-edit.md) | 타임라인 글자 시각 편집·음절 줄 확대·블록 묶음·클립·겹침·선택 뒤 초점 |
 | [timeline-subtitle-parity.md](timeline-subtitle-parity.md) | 타임라인 배치 검사 ↔ 자막 배치(Python) 불변식 |
 | [export-modal.md](export-modal.md) | 내보내기 모달 |
 | [external-url.md](external-url.md) | 외부 주소 열기 |
