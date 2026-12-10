@@ -3,12 +3,12 @@
 ## 키를 바꿀 때 여러 트랙을 모두 받은 뒤 한 번에 바꾼다
 - 결정: 재생 중 키를 바꾸면 필요한 트랙(MR·보컬·켜진 가이드)을 모두 받은 뒤 한 번에 교체한다. 가이드가 켜져 있으면 같은 키로 함께 바꾸고, 꺼져 있으면 켤 때 그 키로 받는다.
 - 이유: 재생 중에 키가 섞여 들리지 않게.
-- 관련 코드: `app/src/renderer/src/features/editor/mixerEngine.ts` `MixerEngine.replaceTracks`, `app/src/renderer/src/features/editor/useMixer.ts` `applyKey`.
+- 관련 코드: `app/src/renderer/src/features/editor/mixerEngine.ts` `MixerEngine.replaceTracks`, `app/src/renderer/src/features/editor/useMixer.ts` `requestKey`.
 
 ## 편집기 재생은 곡 전체를 최종 키로 만든 트랙을 쓴다
 - 결정: 고른 키를 들으려면 곡 전체를 최종 키(total)로 바꾼 트랙을 사이드카에 만들어 편집기 재생에 쓴다. 사이드카는 키별로 캐시한다.
 - 이유: 처음 만드는 키는 시간이 걸리고, 만든 결과는 내보내기에서도 다시 쓴다.
-- 관련 코드: `useMixer.ts` `hearKey`, `applyKey`, `chooseReadyKey`, `app/src/renderer/src/lib/api.ts`(semitones 요청).
+- 관련 코드: `useMixer.ts` `hearKey`, `makeKey`, `chooseReadyKey`, `app/src/renderer/src/lib/api.ts`(semitones 요청).
 
 ## 음표가 사라져도 저장된 가이드 켜기 값은 그대로 둔다
 - 결정: 음표가 없어지면 켜져 있던 가이드 상태를 실제 트랙과 맞추되, 저장된 켜기 값은 바꾸지 않는다.
@@ -34,3 +34,23 @@
 - 결정: 받은 음원 데이터를 디코드할 때 `decodeAudioData` 호출 전에 전달 객체(PlaybackData)의 data를 빈 버퍼로 바꾼다. 원본을 잡은 지역 참조는 호출이 끝나면 비운다.
 - 이유: 전달 객체에도 원본이 남지 않게.
 - 관련 코드: `mixerEngine.ts` `MixerEngine.decode`.
+
+## 키 고르기는 드롭다운, 새 키 만들기는 모달
+- 결정: 믹서에는 만든 키만 나오는 「재생 키」 드롭다운과 「키 전환」 버튼만 둔다. −/+·남녀 전환·미리듣기·만들기는 「키 전환」 모달에 둔다. 원키밖에 없을 때만 드롭다운에 「키 생성하기」를 더해 모달로 보낸다.
+- 이유: 사용자 요청(2026-12-10). 바로 바뀌는 일과 시간이 걸리는 일이 한 줄에 섞여 있었다.
+- 관련 코드: `app/src/renderer/src/features/editor/KeySwitcher.tsx`, `KeyModal.tsx`, `keyLogic.ts`.
+
+## 키는 전환이 끝난 뒤에만 내보내기 첫 번째 키로 저장한다
+- 결정: 모달에서 키를 맞추기만 하거나, 만들다 실패·취소하거나, 만드는 중 편집기를 나가면 저장하지 않는다. 재생 키와 반음 합이 같은 조합은 다시 만들지 않고 저장만 바꾼다. 편집기를 열 때 저장된 키를 자동으로 불러오는 작업은 저장하지 않는다(`keep: null`) — 불러오는 사이 다른 곳에서 바뀐 키를 옛 값으로 덮어쓰지 않게.
+- 이유: 들어 보지 않은 키가 내보내기에 들어가지 않게. 전에는 −/+를 누르는 즉시 저장됐다.
+- 관련 코드: `useMixer.ts` `KeyJob`, `requestKey`, `keepKey`.
+
+## 만든 키를 고르면 남녀 전환 없이 보이는 반음으로 저장한다
+- 결정: 드롭다운·만든 키 버튼에서 「+2」를 고르면 `{key: 2, gender: null}`로 저장한다.
+- 이유: 남녀 전환은 반음 합과 파일 이름 표기에만 쓰인다. 전환을 유지하면 「+2」를 골랐는데 내보내기에는 「남→여, 키 −3」으로 보였다.
+- 관련 코드: `useMixer.ts` `chooseReadyKey`.
+
+## 키 모달의 포커스는 한 프레임 늦춰 맞춘다
+- 결정: 드롭다운에서 「키 생성하기」를 고르면 다음 프레임에 모달을 연다. 작업이 끝나 포커스가 있던 버튼이 잠기면 다음 프레임에 재생 중인 키 버튼으로 옮긴다.
+- 이유: @thewrong/ui Select가 목록을 닫은 다음 프레임에 포커스를 되찾아 모달의 포커스를 뺏는다. 포커스를 가진 버튼이 잠기면 브라우저가 포커스를 body로 보내 키보드 위치를 잃는다.
+- 관련 코드: `KeySwitcher.tsx`, `KeyModal.tsx`.
