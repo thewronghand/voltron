@@ -17,3 +17,8 @@
 - ←/→는 탐색 바 키보드와 같은 방식(시작 시 한 번 멈춤 → 이동 → 키를 떼거나 창이 포커스를 잃으면 끝내고 재생 중이었으면 이어 재생)으로 처리해 누르고 있는 동안 엔진을 매번 다시 시작하지 않는다.
 - 핸들러는 편집기의 최신 값 ref(`latest`)로 넘긴다: 재생 중 위치만 바뀌는 커밋마다 도는 effect 수를 늘리지 않기 위해서다(`tests/editorCommitCost.test.tsx`).
 - 관련 코드: `app/src/renderer/src/features/editor/playbackKeys.ts` `playbackKey`·`usePlaybackKeys`, `EditorScreen.tsx` `playback`.
+
+## 탐색 바 툴팁에는 위치만 보인다
+- 결정: 탐색 바의 값 텍스트를 「위치 / 전체」에서 「위치」로 줄인다. 툴팁과 스크린 리더가 같은 텍스트를 쓴다.
+- 이유: 사용자 요청(2026-12-10, "재생 슬라이더는 툴팁으로 위치값"). 전체 길이는 바로 왼쪽에 늘 보이고, @thewrong/ui Slider는 `formatValue` 하나로 툴팁과 `aria-valuetext`를 함께 만든다.
+- 관련 코드: `SeekBar.tsx`.
