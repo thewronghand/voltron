@@ -35,6 +35,7 @@
 | [timeline-edit.md](timeline-edit.md) | 타임라인 글자 시각 편집 |
 | [timeline-subtitle-parity.md](timeline-subtitle-parity.md) | 타임라인 배치 검사 ↔ 자막 배치(Python) 불변식 |
 | [export-modal.md](export-modal.md) | 내보내기 모달 |
+| [pitch-bars.md](pitch-bars.md) | 영상 음정 막대(ASS 그리기·옵션 위치·계기판 모양)와 박스 색(배경에 맞추기) |
 | [external-url.md](external-url.md) | 외부 주소 열기 |
 | [running-close-toast.md](running-close-toast.md) | 진행 중 작업 창 닫기 경고 토스트 |
 | [action-toast.md](action-toast.md) | 액션 토스트 주인 관리·초기화 확인·닫기 경고 버튼 |
