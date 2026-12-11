@@ -45,6 +45,8 @@
 ## 원곡은 믹서의 네 번째 트랙이다
 - 결정: 원곡을 `<audio>`가 아니라 같은 `AudioContext`의 트랙으로 재생하고, 처음 음소거를 풀 때만 불러온다. 키 변경과 내보내기 음량 감소는 적용하지 않는다.
 - 이유: 함께 켜면 1ms만 어긋나도 소리가 울린다. 재생 중 새로 켜는 트랙은 시작할 시각을 먼저 정하고 그 시각의 위치에서 시작해 샘플 단위로 맞춘다(실제 앱에서 시차 0샘플, 상관 1.0 확인). 늘 불러오면 4분 곡 기준 메모리를 약 85MB 더 쓴다.
+- 켜짐은 의도만 담고 트랙은 effect가 불러온다: 다시 만들거나 MR 방식이 바뀌어 엔진이 새로 생겨도 원곡이 이어진다(처음엔 음소거로 되돌렸는데, 원곡만 듣던 중이면 전부 무음이 됐다). 불러오는 중 다시 누르면 취소된다.
+- 원곡은 트랙 디코드 줄(`serial`)에 세우지 않는다: 키를 만드는 동안 기다리게 된다.
 - 원곡과 다른 트랙이 함께 들리면 양쪽을 절반으로 줄인다: 같은 소리가 겹쳐 두 배가 되면 찢어진다.
 - 원곡 파형은 분리 결과의 합이 아니라 원본 음원에서 그린다: 합은 모델에 따라 최대 13% 달랐다(htdemucs 실측).
-- 관련 코드: `mixerEngine.ts` `install`·`updateGains`, `src/thebooth/playback.py` `track`, `src/thebooth/server.py` `original_waveform`.
+- 관련 코드: `mixerEngine.ts` `install`·`retire`·`updateGains`, `useMixer.ts` `originalLoading`, `src/thebooth/playback.py` `track`, `src/thebooth/server.py` `original_waveform`.
