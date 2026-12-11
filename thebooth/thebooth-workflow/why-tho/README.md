@@ -41,3 +41,4 @@
 | [action-toast.md](action-toast.md) | 액션 토스트 주인 관리·초기화 확인·닫기 경고 버튼 |
 | [theme-start-screen.md](theme-start-screen.md) | 테마 색(남색)·시작 화면 배너·버튼·최근 목록 행 |
 | [native-ui-ban.md](native-ui-ban.md) | 네이티브 조작부·`title` 툴팁 금지와 `@thewrong/ui`만 쓰는 이유 |
+| [in-app-update.md](in-app-update.md) | 앱 내 업데이트(직접 교체·종료 순서·번들 삭제) |
