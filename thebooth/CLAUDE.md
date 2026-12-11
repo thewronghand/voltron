@@ -14,6 +14,7 @@ TJ·금영 반주기의 USB 재생('나의 MP3')에 그대로 꽂아 부를 수 
 5. **TS: `any` 금지, 폴더 밖 import는 `@/`** — voltron-personal 공통 규칙. Python은 타입 힌트 필수, 관례(PEP 8)를 따른다.
 6. **주석은 외부 제약만 (app의 JS/TS 전체: src·tests·scripts·설정)** — 코드·이름·타입·테스트로 말한다. 남기는 주석은 내용이 `외부 제약:`으로 시작해야 하고(`// 외부 제약: …`, `/* 외부 제약: … */`, JSX `{/* 외부 제약: … */}`. JSDoc `/** */`은 안 됨), 내용은 라이브러리·Electron/Chromium·OS·파일 포맷·프로토콜 같은 외부 제약뿐이다(린트가 그 밖의 주석을 막는다). **규칙을 지키지 않은 이유·우회·땜질을 주석으로 정당화하지 않는다** — 구조로 고친다. 설계 결정 이유는 `thebooth-workflow/why-tho/`, 알려진 한계는 `thebooth-workflow/planning/`에 둔다. reviewer는 접두어가 붙은 주석이 정말 외부 제약인지 본다.
 7. **글이 들어갈 자리가 아닌 곳에 설명을 끼워 넣지 않는다 (UI 문구 원칙)** — 버튼·입력칸·체크박스·도구줄·상태 줄 옆이나 아래, 빈 공간에 설명 글을 덧붙여 자리를 차지하게 하지 않는다. UI만 봐도 자명하면 설명을 달지 않고, 버튼 설명과 비활성화 이유는 호버 툴팁에, 복잡한 기능의 설명은 인포 툴팁(ⓘ)에 둔다. 같은 설명을 두 곳 이상에 두지 않는다. **글을 담으려고 만든 자리는 대상이 아니다** — 제목+설명 카드(모델·방식처럼 서로 비교해 고르는 곳), 드롭다운 항목 설명, 안내·확인 창 본문, 입력칸 placeholder. 이런 곳의 설명은 툴팁으로 빼지 않는다. 오류·경고·진행 상태와 화면에 보이지 않는 스크린 리더용 문구(`aria-*`·`hidden`)도 대상이 아니다. 이 원칙을 어기면 reviewer가 FAIL을 낸다.
+8. **렌더러 UI는 `@thewrong/ui` 부품만 쓴다 (네이티브 조작부 금지)** — `app/src/renderer`에서 `<button>`·`<input>`·`<select>`·`<textarea>`·`<progress>`·`<details>`·`<dialog>`·`<a>` 같은 네이티브 HTML 조작부와 `title` 속성 툴팁을 쓰지 않는다(ESLint `NATIVE_UI_SYNTAX`가 막는다). 맞는 부품이 없으면 예외를 두지 않고 `@thewrong/ui`에 먼저 추가한다. 이유: [`why-tho/native-ui-ban.md`](thebooth-workflow/why-tho/native-ui-ban.md).
 
 ## 정체성
 
