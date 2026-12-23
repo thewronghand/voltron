@@ -44,3 +44,4 @@
 | [theme-start-screen.md](theme-start-screen.md) | 테마 색(남색)·시작 화면 배너·버튼·최근 목록 행 |
 | [native-ui-ban.md](native-ui-ban.md) | 네이티브 조작부·`title` 툴팁 금지와 `@thewrong/ui`만 쓰는 이유 |
 | [in-app-update.md](in-app-update.md) | 앱 내 업데이트(직접 교체·종료 순서·번들 삭제) |
+| [dot-visualizer.md](dot-visualizer.md) | 도트 비주얼라이저 그림체와 TUI 도트 로고 |
