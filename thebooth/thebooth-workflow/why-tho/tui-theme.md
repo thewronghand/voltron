@@ -24,3 +24,15 @@
 
 ## 영상 색은 바꾸지 않는다
 - 비주얼라이저 색(`live/palette.ts`)은 내보낸 영상과 같아야 한다.
+
+## 아이콘은 한 곳에서 등록하고 도트 그림은 생성한다
+2026-12-23 @thewrong/ui 0.14.0 적용에서 정했다.
+- 결정: `ICONS`에 있는 아이콘은 `<Icon name>`으로, 없는 것은 `components/icons.ts`에서 `createIcon`으로 등록해 쓴다. 다른 곳에서 `lucide-react`를 직접 불러오면 TUI에서도 선 그림으로 남는다.
+- 도트 그림 원본은 `app/scripts/terminal-icons.mjs`다. 고친 뒤 `pnpm run icons`로 `terminal-icons.css`를 다시 만든다. 등록한 아이콘에 그림이 없거나 CSS가 원본과 다르면 `terminalIcons.test.tsx`가 실패한다.
+- `Trash2`는 `trash`, `Share2`는 `share`를 쓴다. 기본 테마 그림은 전과 같다.
+
+## 편집기 상태 표시는 TUI에서만 네모다
+- 결정: 완료는 초록 네모에 도트 체크, 다시 필요·저장 안 됨은 주황 네모다(`status-badge`). 기본 테마는 원 그대로다.
+
+## 슬라이더 손잡이 폭에 맞춘 여백은 TUI에서 따로 준다
+- 이유: TUI 손잡이는 10px, 기본은 16px다. `--slider-thumb-width`는 슬라이더 안에서만 읽혀, 맛보기 구간 막대(`taste-range`)는 여백을 5px로 직접 덮는다.
