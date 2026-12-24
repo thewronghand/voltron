@@ -44,7 +44,7 @@ main ──(분기)──> feat/{설명} ──(머지)──> develop ──(�
 
 ## develop 브랜치
 
-`thewrong-ui`·`escapist` 두 레포 모두 `develop`이 생성·push됨 (`origin/develop`).
+`escapist`는 `develop`을 쓴다 (`origin/develop`). `thewrong-ui`·`filmstrip`·`thebooth`는 `develop` 없이 `feat/*` → `main` PR로 머지한다 (각 프로젝트 `CLAUDE.md`가 우선).
 새 레포에 develop을 만들 때:
 ```bash
 git checkout main && git pull origin main
