@@ -42,7 +42,7 @@ voltron-personal/<project>/CLAUDE.md   # 프로젝트 정본 (자동 상속 — 
 
 ## Git 전략
 
-`main` + `develop` + `feat/*` 3종. 피처는 `develop`에서 통합 검증을 거쳐 `main`으로 올라간다. 상세: [`guides/git-workflow.md`](guides/git-workflow.md).
+`main` + `develop` + `feat/*` 3종. 피처는 `develop`에서 통합 검증을 거쳐 `main`으로 올라간다(`develop`을 쓰는지는 프로젝트 `CLAUDE.md`를 따른다). 상세: [`guides/git-workflow.md`](guides/git-workflow.md).
 
 ## 작업 흐름
 

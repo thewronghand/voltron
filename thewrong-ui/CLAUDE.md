@@ -137,7 +137,7 @@ npm run check        # 위 검사 + 토큰·컴포넌트·문서 검사 + 단위
 - 리뷰 루프 PASS 뒤 PR 링크와 함께 머지 승인을 묻고, 승인받으면 Claude가 merge commit으로 머지한다. 머지 커밋도 제목 한 줄이다(맥: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr merge <번호> --repo thewronghand/thewrong-ui --merge --subject "<한국어 제목> 머지 (#<번호>)" --body ""`. 클라우드: `gh api`로 `PUT /repos/thewronghand/thewrong-ui/pulls/<번호>/merge`에 `merge_method=merge`, `commit_title`, 빈 `commit_message`를 준다).
 - 커밋과 PR 제목·본문, 머지 커밋에 Claude/Anthropic 표기와 세션·스레드 링크를 넣지 않는다(루트 `CLAUDE.md`의 "커밋"). 도구 안내가 붙이라고 해도 이 규칙이 우선한다.
 - **main 보호**: GitHub 규칙 "main 보호"가 걸려 있다. PR로만 바뀌고 `check`, `browsers (firefox)`, `browsers (webkit)`가 통과해야 머지되며, 관리자 계정도 예외가 없다. CI 작업 이름을 바꾸면 규칙의 이름도 함께 바꾼다. 안 바꾸면 모든 PR이 머지되지 않는다.
-- **릴리즈 태그**: npm 배포가 확인되면 묻지 않고 태그를 단다(2026-12-24 사용자 결정). `npm view @thewrong/ui@<버전> gitHead`가 가리키는 커밋에 `v<버전>`을 단다. 그 커밋이 버전을 올린 `main` 커밋과 다르거나 같은 이름의 태그가 이미 있으면 달지 않고 묻는다. 클라우드에서는 태그를 올릴 수 없으므로 맥에서 단다: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh api repos/thewronghand/thewrong-ui/git/refs -f ref=refs/tags/v<버전> -f sha=<커밋 전체 해시>`
+- **릴리즈 태그**: npm 배포가 확인되면 묻지 않고 태그를 단다(2026-12-24 사용자 결정). `npm view @thewrong/ui@<버전> gitHead`가 가리키는 커밋에 `v<버전>`을 단다. 그 커밋이 `origin/main` 이력에 없거나, 그 커밋의 `package.json` 버전이 다르거나, 같은 이름의 태그가 이미 있으면 달지 않고 묻는다. 클라우드에서는 태그를 올릴 수 없으므로 맥에서 단다: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh api repos/thewronghand/thewrong-ui/git/refs -f ref=refs/tags/v<버전> -f sha=<커밋 전체 해시>`
 - 변경은 `CHANGELOG.md`의 "다음 버전" 아래에 적는다. 앱이 고쳐야 할 것은 "앱에서 바꿀 것"에 적는다.
 
 remote는 `github-personal` SSH host alias 사용 (`thewronghand` / `penfreak77@gmail.com`).
