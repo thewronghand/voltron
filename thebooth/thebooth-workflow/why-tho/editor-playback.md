@@ -18,6 +18,17 @@
 - 핸들러는 편집기의 최신 값 ref(`latest`)로 넘긴다: 재생 중 위치만 바뀌는 커밋마다 도는 effect 수를 늘리지 않기 위해서다(`tests/editorCommitCost.test.tsx`).
 - 관련 코드: `app/src/renderer/src/features/editor/playbackKeys.ts` `playbackKey`·`usePlaybackKeys`, `EditorScreen.tsx` `playback`.
 
+## 모니터는 접지 않는다: 접기 버튼 없이 공간이 모자랄 때만 숨긴다
+- 결정: 재생 컨트롤 줄의 「모니터 접기/펼치기」 버튼을 없앴다. 모니터는 창 높이가 모자랄 때(`monitorFits`가 거짓)만 자동으로 숨고, 그 밖에는 늘 보인다.
+- 이유: 사용자 피드백(2026-12-12) — 접을 일이 없어 버튼이 자리만 차지했다.
+
+## 영상 미리보기 전체 화면: 문서 전체를 전체 화면으로 하고 모니터를 고정 오버레이로 띄운다
+- 결정: 모니터 오른쪽 위 아이콘 버튼(호버·포커스 때 보임)으로 `document.documentElement.requestFullscreen()`을 부르고, 그동안 모니터 틀을 `fixed inset-0` 검은 배경으로 바꿔 16:9 스테이지를 화면 가운데 최대 크기로 둔다. 평소 틀은 `display: contents`라 배치에 끼어들지 않는다. Esc나 같은 버튼으로 끝낸다.
+- 이유: 스테이지 요소 자체를 전체 화면으로 하면 브라우저가 크기를 100%×100%로 강제해 16:9 비율·자막 캔버스 크기가 깨지고, `@thewrong/ui` 툴팁은 `document.body`로 포털 렌더돼 전체 화면 요소 밖에서는 보이지 않는다. 문서 전체를 전체 화면으로 두면 둘 다 피한다. 재생·탐색 키(Space 등)는 창 키 처리 그대로 쓴다.
+- 메인의 권한 처리기는 모든 권한을 거절하므로, 앱 화면 출처의 `fullscreen`만 허용한다(`src/main/permissions.ts` `allowsPermission`). 이걸 빼면 `requestFullscreen()`이 끝나지 않고 아무 일도 일어나지 않는다(2026-12-12 리뷰에서 실측).
+- 전체 화면 동안 Tab은 모니터 안 버튼 사이에서만 돈다. 덮개 아래 헤더·재생 줄은 그대로 있어서, 가두지 않으면 보이지 않는 버튼으로 포커스가 넘어간다.
+- 진입 요청 중에 모니터가 사라지면 요청이 끝난 뒤 바로 나간다(`useMonitorFullscreen`).
+
 ## 탐색 바 툴팁에는 위치만 보인다
 - 결정: 탐색 바의 값 텍스트를 「위치 / 전체」에서 「위치」로 줄인다. 툴팁과 스크린 리더가 같은 텍스트를 쓴다.
 - 이유: 사용자 요청(2026-12-10, "재생 슬라이더는 툴팁으로 위치값"). 전체 길이는 바로 왼쪽에 늘 보이고, @thewrong/ui Slider는 `formatValue` 하나로 툴팁과 `aria-valuetext`를 함께 만든다.
