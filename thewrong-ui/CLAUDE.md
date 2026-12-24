@@ -6,7 +6,7 @@
 
 ## Critical Rules (절대 규칙)
 
-> 위반 시 빌드는 통과해도 publish 후 소비자가 깨진다. 이 섹션은 상단·하단 양쪽에 요약된다.
+> 위반 시 빌드는 통과해도 publish 후 소비자가 깨진다.
 
 1. **`any` 금지** — `unknown` 또는 구체 타입. (table/select의 forwardRef 제네릭 우회용 `<T = any>`만 알려진 예외)
 2. **폴더 밖 import는 절대경로 `@/`** — 같은 폴더 형제(`./types`)만 상대경로 허용. `../` 상위 참조 금지.
@@ -19,7 +19,7 @@
 - **세션 연결**: 작업 내용이 확정되면 `/voltron-bus-spoke`로 이 세션을 personal 버스에 연결할지 사용자에게 **제안한다** (연결명 `ui-작업명`, 티켓 없음). 작업 세션은 `voltron-bus-spoke`(connect·reconnect·send만), 허브 관제 스킬 `voltron-bus`는 허브 세션 전용. 규칙 상세는 상위 `voltron-personal/CLAUDE.md`.
 - **큰 작업**: `/ralph` — 태스크 분해(사용자 승인) → 메인 구현 → `reviewer` 독립 리뷰 루프. executor 없음.
 - **구현 후 리뷰**: 모든 PR은 아래 [리뷰 루프](#리뷰-루프)를 거친다. `/ralph`의 리뷰 단계도 이 절차로 한다.
-- **클라우드 스레드**: 이 레포(`thewronghand/voltron`)를 프로젝트에 붙여 두고 이 문서와 `thewrong-ui-workflow/`를 직접 열어 읽는다(2026-12-24 사용자 결정). 훅은 돌지 않으므로 `npm run check`로 대신한다.
+- **클라우드 스레드**: 이 레포(`thewronghand/voltron`)를 프로젝트에 붙여 두고 이 문서와 `thewrong-ui-workflow/`를 직접 열어 읽는다(2026-12-24 사용자 결정). 훅은 돌지 않으므로 `npm run check`로 대신한다. 브라우저를 찾지 못해 실패하면 [`cookbook/클라우드-브라우저-연결.md`](thewrong-ui-workflow/cookbook/클라우드-브라우저-연결.md)대로 연결한다. 세션 연결(버스)과 `github-personal` SSH 별칭은 맥 전용이라 클라우드에서는 건너뛴다.
 - **훅**: 편집 시 prettier + 컨벤션 체크(any/상대경로) + typecheck 자동 실행 (`thewrong-ui-workflow/hooks/`).
 - **지식 축적**:
   - 같은 실수 반복 → `thewrong-ui-workflow/lessons/`에 "증상 → 원인 → 교훈"
@@ -32,11 +32,11 @@
 PR을 머지할 준비가 됐다고 알리기 전에 돌린다. 코드 레포 `AGENTS.md`의 리뷰 문단과 다르면 이 절을 따른다. 리뷰어의 기준과 판정 형식은 [`thewrong-ui-workflow/agents/reviewer.md`](thewrong-ui-workflow/agents/reviewer.md)가 정본이다.
 
 1. 변경을 커밋하고 `npm run check`를 통과시킨다. 화면이 바뀌었으면 전과 후를 찍어 비교하고 의도하지 않은 변화부터 없앤다.
-2. **라운드마다 새 에이전트**에게 맡긴다. 지금 대화를 이어받는 에이전트나 앞 라운드의 리뷰어를 다시 쓰지 않는다. `reviewer` 에이전트가 없는 환경(클라우드)에서는 새 에이전트에게 위 정본 파일을 읽고 따르라고 한다.
-   - 넘긴다: 코드 레포와 하네스 레포의 절대 경로, 기준 커밋(대상 브랜치에서 갈라진 곳)과 대상 커밋의 전체 해시, 바뀐 파일 수, 요구사항과 완료 조건, 돌린 검사와 돌리지 못한 검사. 두 번째 라운드부터는 앞 라운드의 판정 원문과 받아들이지 않은 지적의 근거도 넘긴다.
+2. **라운드마다 새 에이전트**에게 맡긴다. 지금 대화를 이어받는 에이전트나 앞 라운드의 리뷰어를 다시 쓰지 않는다. 어떤 에이전트를 쓰든 위 정본 파일의 절대 경로를 주고 그 기준과 형식을 따르라고 한다. 이름이 `reviewer`여도 환경에 따라 공통 reviewer(CRITICAL/HIGH 기준)가 잡히므로, blocker/major/minor 형식이 아닌 판정은 무효로 보고 다시 맡긴다.
+   - 넘긴다: 코드 레포와 하네스 레포의 절대 경로, 기준 커밋(대상 브랜치에서 갈라진 곳)과 대상 커밋의 전체 해시, 바뀐 파일 수, 요구사항과 완료 조건, 돌린 검사와 돌리지 못한 검사(클라우드면 브라우저 연결 방법도). 두 번째 라운드부터는 앞 라운드의 판정 원문과 받아들이지 않은 지적의 근거도 넘긴다.
    - 넘기지 않는다: 왜 그렇게 구현했는지, 어떤 대안을 버렸는지.
 3. FAIL이면 지적이 사실인지 확인하고 고친다. 코드의 결함을 고쳤으면 회귀 테스트를 함께 넣고, 수정을 되돌리면 그 테스트가 실패하는지 확인한다. 사실이 아닌 지적은 고치지 않고 근거를 적어 둔다.
-4. 전체 변경분을 다시 2번부터 맡긴다. PASS(blocker·major 0건)까지 반복하고 상한은 없다. 남은 minor는 고치지 않아도 되지만, PASS 뒤에 변경분을 바꿨으면 다시 리뷰를 받는다.
+4. 전체 변경분을 다시 2번부터 맡긴다. PASS(blocker·major 0건)까지 반복하고 상한은 없다. PR의 CI가 실패한 채로는 머지할 준비가 됐다고 알리지 않는다. 남은 minor는 고치지 않아도 되지만, PASS 뒤에 변경분을 바꿨으면 다시 리뷰를 받는다.
 5. 판정에 "화면에서 확인할 것"이 있으면 화면을 찍어 확인한다.
 6. PR 본문에 라운드 수, 무엇이 나와 고쳤는지, 남긴 minor와 이유를 적는다.
 
@@ -61,7 +61,7 @@ node scripts/qa/diff-snaps.mjs <전 폴더> <후 폴더>
 - **React 19** — peerDependency (`>=18`), 번들에서 external
 - **Tailwind CSS v4** — `@tailwindcss/vite`, `@theme`로 토큰 등록
 - **Storybook 10** — 컴포넌트 개발/문서/시각 테스트 (`npm run dev` → :6006)
-- **Vitest (browser mode, playwright)** — Storybook 스토리 기반 테스트
+- **Vitest** — `unit` 프로젝트(node 환경, Playwright로 브라우저를 여는 QA 테스트 포함)를 `npm run check`와 CI가 돌린다. 스토리 기반 `storybook` 프로젝트는 필요할 때 따로 돌린다
 
 ## 스타일링 & 테마
 
@@ -134,7 +134,7 @@ npm run check        # 위 검사 + 토큰·컴포넌트·문서 검사 + 단위
 
 **브랜치는 `main`만** — `develop`은 0.16.1을 끝으로 폐기했다(2026-12-24 사용자 결정, 개발계가 없어 의미가 없음. 공통 `git-workflow.md`의 develop 단계 예외). `origin/main`에서 작업 브랜치를 따고 `main` 대상 PR을 연다. `main` 직접 작업 금지.
 
-- 리뷰 루프 PASS 뒤 PR 링크와 함께 머지 승인을 묻고, 승인받으면 Claude가 merge commit으로 머지한다.
+- 리뷰 루프 PASS 뒤 PR 링크와 함께 머지 승인을 묻고, 승인받으면 Claude가 merge commit으로 머지한다. 머지 커밋도 제목 한 줄이다(맥: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr merge <번호> --repo thewronghand/thewrong-ui --merge --subject "<한국어 제목> 머지 (#<번호>)" --body ""`. 클라우드: `gh api`로 `PUT /repos/thewronghand/thewrong-ui/pulls/<번호>/merge`에 `merge_method=merge`, `commit_title`, 빈 `commit_message`를 준다).
 - 변경은 `CHANGELOG.md`의 "다음 버전" 아래에 적는다. 앱이 고쳐야 할 것은 "앱에서 바꿀 것"에 적는다.
 
 remote는 `github-personal` SSH host alias 사용 (`thewronghand` / `penfreak77@gmail.com`).
