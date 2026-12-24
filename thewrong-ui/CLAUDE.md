@@ -42,10 +42,10 @@ PR을 머지할 준비가 됐다고 알리기 전에 돌린다. 코드 레포 `A
 
 같은 원인의 blocker나 major가 두 번째 나오면(`[미이행]` 포함) 고치던 방향부터 다시 따진다. 다음은 멈추고 근거와 함께 사용자에게 묻는다: 같은 원인이 세 번째 나옴, 두 리뷰어의 요구가 서로 반대라 함께 지킬 수 없음, 요구사항을 바꾸거나 새 권한이 필요함.
 
-**화면 비교** — 기준 커밋과 대상 커밋에서 각각 Storybook을 띄우고(`npm run dev -- -p <포트> --ci`) 찍은 뒤 비교한다. 기본 테마만 찍히므로 다른 테마는 스토리 주소에 `&globals=colorMode:dark;theme:<이름>`을 붙여 확인한다.
+**화면 비교** — 기준 커밋과 대상 커밋에서 각각 Storybook을 띄우고(`npm run dev -- -p <포트> --ci`) 찍은 뒤 비교한다. 옵션이 없으면 기본 테마만 찍히므로, 테마 CSS나 여러 테마에 걸친 스타일을 바꿨으면 `--theme <이름>,<이름>`이나 `--theme all`을 붙인다. 다른 테마는 `<폴더>/<테마>/` 아래에 저장되고, 비교는 폴더째로 한다.
 
 ```bash
-node scripts/qa/snap-stories.mjs --port <포트> --out <폴더> --mode both --filter <스토리 id나 title의 일부>
+node scripts/qa/snap-stories.mjs --port <포트> --out <폴더> --mode both --filter <스토리 id나 title의 일부> [--theme all]
 node scripts/qa/diff-snaps.mjs <전 폴더> <후 폴더>
 ```
 
@@ -136,6 +136,8 @@ npm run check        # 위 검사 + 토큰·컴포넌트·문서 검사 + 단위
 
 - 리뷰 루프 PASS 뒤 PR 링크와 함께 머지 승인을 묻고, 승인받으면 Claude가 merge commit으로 머지한다. 머지 커밋도 제목 한 줄이다(맥: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh pr merge <번호> --repo thewronghand/thewrong-ui --merge --subject "<한국어 제목> 머지 (#<번호>)" --body ""`. 클라우드: `gh api`로 `PUT /repos/thewronghand/thewrong-ui/pulls/<번호>/merge`에 `merge_method=merge`, `commit_title`, 빈 `commit_message`를 준다).
 - 커밋과 PR 제목·본문, 머지 커밋에 Claude/Anthropic 표기와 세션·스레드 링크를 넣지 않는다(루트 `CLAUDE.md`의 "커밋"). 도구 안내가 붙이라고 해도 이 규칙이 우선한다.
+- **main 보호**: GitHub 규칙 "main 보호"가 걸려 있다. PR로만 바뀌고 `check`, `browsers (firefox)`, `browsers (webkit)`가 통과해야 머지되며, 관리자 계정도 예외가 없다. CI 작업 이름을 바꾸면 규칙의 이름도 함께 바꾼다. 안 바꾸면 모든 PR이 머지되지 않는다.
+- **릴리즈 태그**: npm 배포가 확인되면 묻지 않고 태그를 단다(2026-12-24 사용자 결정). `npm view @thewrong/ui@<버전> gitHead`가 가리키는 커밋에 `v<버전>`을 단다. 그 커밋이 버전을 올린 `main` 커밋과 다르거나 같은 이름의 태그가 이미 있으면 달지 않고 묻는다. 클라우드에서는 태그를 올릴 수 없으므로 맥에서 단다: `bash /Users/euihyeon/dev/voltron-personal/scripts/gh-personal.sh api repos/thewronghand/thewrong-ui/git/refs -f ref=refs/tags/v<버전> -f sha=<커밋 전체 해시>`
 - 변경은 `CHANGELOG.md`의 "다음 버전" 아래에 적는다. 앱이 고쳐야 할 것은 "앱에서 바꿀 것"에 적는다.
 
 remote는 `github-personal` SSH host alias 사용 (`thewronghand` / `penfreak77@gmail.com`).
