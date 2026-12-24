@@ -22,6 +22,11 @@ mkdir -p "$CODE_REPO/.claude/agents" "$CODE_REPO/.claude/commands" "$CODE_REPO/.
 cp "$VP_ROOT/.claude/agents/"*.md "$CODE_REPO/.claude/agents/"
 cp "$VP_ROOT/.claude/commands/"*.md "$CODE_REPO/.claude/commands/"
 
+# 프로젝트 전용 에이전트 — 같은 이름의 공통 에이전트를 덮어쓴다 (reviewer: 리뷰 루프 기준)
+if [ -d "$WORKFLOW_DIR/agents" ]; then
+  cp "$WORKFLOW_DIR/agents/"*.md "$CODE_REPO/.claude/agents/"
+fi
+
 # 작업 세션용 미니 스킬 voltron-bus-spoke (허브 전용 voltron-bus 스킬은 복사 안 함)
 # 스킬은 git 레포 루트 것만 적용되고 상속이 안 돼서, 작업 세션이 버스에 붙으려면 코드 레포에 있어야 한다.
 rm -rf "$CODE_REPO/.claude/skills/voltron-bus-spoke"

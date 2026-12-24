@@ -2,6 +2,8 @@
 
 개인 React UI 컴포넌트 라이브러리. 사이드프로젝트에서 `npm install @thewrong/ui` 후 슥슥 꺼내쓰는 게 목적.
 
+> 컴포넌트를 만들고 고치는 규칙(필수 파일, 이름표, 토큰, 예제, 생성 문서)의 정본은 코드 레포의 `AGENTS.md`다. 작업 전에 함께 읽는다. 이 문서는 그 밖의 정책과 작업 절차를 정한다.
+
 ## Critical Rules (절대 규칙)
 
 > 위반 시 빌드는 통과해도 publish 후 소비자가 깨진다. 이 섹션은 상단·하단 양쪽에 요약된다.
@@ -9,20 +11,43 @@
 1. **`any` 금지** — `unknown` 또는 구체 타입. (table/select의 forwardRef 제네릭 우회용 `<T = any>`만 알려진 예외)
 2. **폴더 밖 import는 절대경로 `@/`** — 같은 폴더 형제(`./types`)만 상대경로 허용. `../` 상위 참조 금지.
 3. **번들 의존성 정책** — 무거운 의존(motion·@floating-ui·react-hot-toast·@dnd-kit·@tanstack/react-virtual·date-fns)은 **optional peer + vite external**. 가벼운 필수(lucide-react·clsx·tailwind-merge)만 **dependency(번들 포함)**. 셋(peer 선언 / external 배열 / dependency)이 항상 정합해야 함.
-4. **dedupe 동기화** — 싱글톤성 peer를 추가하면 `vite.config.ts` dedupe + `.storybook/main.ts` viteFinal dedupe **양쪽 모두**에 등록. 한쪽만 하면 인스턴스가 갈라져 런타임 버그(toast 큐/floating 컨텍스트 분리). → `thewrong-ui-workflow/lessons/2026-06-13-floating-ui-dedupe-gap.md`
+4. **dedupe 동기화** — 싱글톤성 peer를 추가하면 `vite.config.ts` dedupe + `.storybook/main.ts` viteFinal dedupe **양쪽 모두**에 등록하고, 소개 사이트가 쓰는 패키지면 `site/vite.config.ts`에도 등록. 빠지면 인스턴스가 갈라져 런타임 버그(toast 큐/floating 컨텍스트 분리). → `thewrong-ui-workflow/lessons/2026-06-13-floating-ui-dedupe-gap.md`
 5. **빌드 성공 ≠ 노출** — 새 컴포넌트는 `src/index.ts`의 `export * from`까지 확인. 누락해도 빌드는 통과한다.
 
 ## 작업 하네스
 
 - **세션 연결**: 작업 내용이 확정되면 `/voltron-bus-spoke`로 이 세션을 personal 버스에 연결할지 사용자에게 **제안한다** (연결명 `ui-작업명`, 티켓 없음). 작업 세션은 `voltron-bus-spoke`(connect·reconnect·send만), 허브 관제 스킬 `voltron-bus`는 허브 세션 전용. 규칙 상세는 상위 `voltron-personal/CLAUDE.md`.
 - **큰 작업**: `/ralph` — 태스크 분해(사용자 승인) → 메인 구현 → `reviewer` 독립 리뷰 루프. executor 없음.
-- **구현 후 리뷰**: 5개 파일 이상/탐색 필요한 변경은 `reviewer` 에이전트로 diff 기반 리뷰(구현 의도 미전달 — 자가평가 편향 방지). 1-2줄 수정은 생략.
+- **구현 후 리뷰**: 모든 PR은 아래 [리뷰 루프](#리뷰-루프)를 거친다. `/ralph`의 리뷰 단계도 이 절차로 한다.
+- **클라우드 스레드**: 이 레포(`thewronghand/voltron`)를 프로젝트에 붙여 두고 이 문서와 `thewrong-ui-workflow/`를 직접 열어 읽는다(2026-12-24 사용자 결정). 훅은 돌지 않으므로 `npm run check`로 대신한다.
 - **훅**: 편집 시 prettier + 컨벤션 체크(any/상대경로) + typecheck 자동 실행 (`thewrong-ui-workflow/hooks/`).
 - **지식 축적**:
   - 같은 실수 반복 → `thewrong-ui-workflow/lessons/`에 "증상 → 원인 → 교훈"
   - 복잡한 설계 결정 → `thewrong-ui-workflow/why-tho/`에 상황·판단·근거
   - 반복되는 컴포넌트 패턴·체크리스트 → `thewrong-ui-workflow/cookbook/`
   - 하네스는 실패에서 자란다 — 가상의 미래가 아니라 실제 발생한 것에만 규칙·훅 추가. (메타 원칙: `voltron-personal/bootstrap/`)
+
+## 리뷰 루프
+
+PR을 머지할 준비가 됐다고 알리기 전에 돌린다. 코드 레포 `AGENTS.md`의 리뷰 문단과 다르면 이 절을 따른다. 리뷰어의 기준과 판정 형식은 [`thewrong-ui-workflow/agents/reviewer.md`](thewrong-ui-workflow/agents/reviewer.md)가 정본이다.
+
+1. 변경을 커밋하고 `npm run check`를 통과시킨다. 화면이 바뀌었으면 전과 후를 찍어 비교하고 의도하지 않은 변화부터 없앤다.
+2. **라운드마다 새 에이전트**에게 맡긴다. 지금 대화를 이어받는 에이전트나 앞 라운드의 리뷰어를 다시 쓰지 않는다. `reviewer` 에이전트가 없는 환경(클라우드)에서는 새 에이전트에게 위 정본 파일을 읽고 따르라고 한다.
+   - 넘긴다: 코드 레포와 하네스 레포의 절대 경로, 기준 커밋(대상 브랜치에서 갈라진 곳)과 대상 커밋의 전체 해시, 바뀐 파일 수, 요구사항과 완료 조건, 돌린 검사와 돌리지 못한 검사. 두 번째 라운드부터는 앞 라운드의 판정 원문과 받아들이지 않은 지적의 근거도 넘긴다.
+   - 넘기지 않는다: 왜 그렇게 구현했는지, 어떤 대안을 버렸는지.
+3. FAIL이면 지적이 사실인지 확인하고 고친다. 코드의 결함을 고쳤으면 회귀 테스트를 함께 넣고, 수정을 되돌리면 그 테스트가 실패하는지 확인한다. 사실이 아닌 지적은 고치지 않고 근거를 적어 둔다.
+4. 전체 변경분을 다시 2번부터 맡긴다. PASS(blocker·major 0건)까지 반복하고 상한은 없다. 남은 minor는 고치지 않아도 되지만, PASS 뒤에 변경분을 바꿨으면 다시 리뷰를 받는다.
+5. 판정에 "화면에서 확인할 것"이 있으면 화면을 찍어 확인한다.
+6. PR 본문에 라운드 수, 무엇이 나와 고쳤는지, 남긴 minor와 이유를 적는다.
+
+같은 원인의 blocker나 major가 두 번째 나오면(`[미이행]` 포함) 고치던 방향부터 다시 따진다. 다음은 멈추고 근거와 함께 사용자에게 묻는다: 같은 원인이 세 번째 나옴, 두 리뷰어의 요구가 서로 반대라 함께 지킬 수 없음, 요구사항을 바꾸거나 새 권한이 필요함.
+
+**화면 비교** — 기준 커밋과 대상 커밋에서 각각 Storybook을 띄우고(`npm run dev -- -p <포트> --ci`) 찍은 뒤 비교한다. 기본 테마만 찍히므로 다른 테마는 스토리 주소에 `&globals=colorMode:dark;theme:<이름>`을 붙여 확인한다.
+
+```bash
+node scripts/qa/snap-stories.mjs --port <포트> --out <폴더> --mode both --filter <스토리 id나 title의 일부>
+node scripts/qa/diff-snaps.mjs <전 폴더> <후 폴더>
+```
 
 ## 정체성
 
@@ -60,10 +85,13 @@ components/<name>/
   utils.ts          # Tailwind 클래스 매핑 함수 (variant/size/appearance)
   <Name>.tsx        # 컴포넌트 본체 (forwardRef 권장)
   <Name>.stories.tsx
+  guide.md          # 문서 생성에 쓰는 설명
+  examples/basic.tsx  # 대표 예제 (스토리와 소개 사이트가 함께 쓴다)
   index.ts          # public export
 ```
 
 - `src/index.ts`에서 `export * from "./components/<name>"`로 노출
+- 빠진 필수 항목은 `npm run check:components`가 알려 준다. 절차는 코드 레포 `AGENTS.md`
 - **기존 Button** 컴포넌트가 레퍼런스 구현 (variant×appearance×size 매핑, forwardRef, button/anchor 분기)
 
 ## 컴포넌트 이관 원칙
@@ -97,16 +125,22 @@ components/<name>/
 npm run dev          # Storybook 개발 서버 (:6006)
 npm run build        # 라이브러리 빌드 (dist/)
 npm run typecheck    # tsc --noEmit
-npm run lint         # eslint src/
+npm run lint         # eslint
+npm run docs         # 문서 생성 (llms.txt, docs/)
+npm run check        # 위 검사 + 토큰·컴포넌트·문서 검사 + 단위 테스트. PR과 publish에서도 돈다
 ```
 
 ## Git 전략
 
-`voltron-personal/guides/git-workflow.md` 참조 — `main` + `develop` + `feat/*` 3종. 보호 브랜치(`main`/`develop`) 직접 작업 금지.
+**브랜치는 `main`만** — `develop`은 0.16.1을 끝으로 폐기했다(2026-12-24 사용자 결정, 개발계가 없어 의미가 없음. 공통 `git-workflow.md`의 develop 단계 예외). `origin/main`에서 작업 브랜치를 따고 `main` 대상 PR을 연다. `main` 직접 작업 금지.
+
+- 리뷰 루프 PASS 뒤 PR 링크와 함께 머지 승인을 묻고, 승인받으면 Claude가 merge commit으로 머지한다.
+- 변경은 `CHANGELOG.md`의 "다음 버전" 아래에 적는다. 앱이 고쳐야 할 것은 "앱에서 바꿀 것"에 적는다.
+
 remote는 `github-personal` SSH host alias 사용 (`thewronghand` / `penfreak77@gmail.com`).
 
 ## 주의
 
 - `.envrc` (GH_TOKEN 등)는 절대 커밋 금지 — `.gitignore`에 포함됨
 - `package.json`의 `repository.url`·`homepage`·`bugs`는 `thewronghand` 계정으로 맞춰져 있음 (0.1.0 publish 분 포함 확인됨)
-- `exports["./styles.css"]` 경로(`dist/style.css`)가 vite 산출물명과 일치하는지 빌드 후 확인
+- `exports["./styles.css"]` 경로(`dist/ui.css`)가 vite 산출물명과 일치하는지 빌드 후 확인
