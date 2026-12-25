@@ -3,7 +3,7 @@
 ## [다시 시도]에서도 실행 환경을 바꿀 수 있다
 - 결정: 실행 환경 구성이 실패·취소되면 실행 환경 준비 화면의 [다시 시도]에서 실행 환경(Windows: NVIDIA GPU·CPU)을 다시 고를 수 있다. 고르면 그 값으로 기록하고 구성한다. 선택지가 둘 이상일 때만 보인다.
 - 이유: 환경 설정에서 고른 값이 실패해도 같은 선택만 반복하며 갇히지 않게.
-- 관련 코드: `app/src/main/index.ts` `registerIpc`(runtime 다시 시도), `app/src/renderer/src/features/prepare/RuntimePanel.tsx`.
+- 관련 코드: `app/src/main/engine.ts` `Engine.retry`(runtime 다시 시도), `app/src/renderer/src/features/prepare/RuntimePanel.tsx`.
 
 ## 고르기 전 안내는 중립 문구로 둔다
 - 결정: [다시 시도]의 실행 환경을 사용자가 고르기 전에는 특정 값을 가리키지 않는다.
@@ -13,17 +13,17 @@
 ## 이미 준비됐으면 지금 상태를 다시 보낸다
 - 결정: 다시 시도 요청이 왔는데 이미 ready면 구성하지 않고 지금 상태만 다시 보낸다.
 - 이유: 렌더러가 상태 읽기(runtime:get)에 실패해 'failed'로 멈춰 있어도 회복하게.
-- 관련 코드: `app/src/main/index.ts` `registerIpc`.
+- 관련 코드: `app/src/main/engine.ts` `Engine.retry`.
 
 ## 재구성 요청은 동기로 잠근다
 - 결정: 재구성 요청을 받으면 작업 확인(최대 5초) 전에 동기로 잠근다. 이미 진행 중이면 'in-progress'로 거부한다.
 - 이유: 작업 확인 동안 두 번째 요청이 들어와 이전 처리 엔진이 멈추기 전에 재구성을 시작하지 않도록.
-- 관련 코드: `app/src/main/index.ts` `registerIpc`(runtime:reconfigure).
+- 관련 코드: `app/src/main/engine.ts` `Engine.reconfigure`(runtime:reconfigure).
 
 ## 선택은 처리 엔진을 멈춘 뒤에만 넘긴다
 - 결정: 고른 실행 환경은 처리 엔진 멈추기에 성공한 뒤 구성 직전에만 RuntimeManager에 넘긴다. 멈추기에 실패하면 이전 처리 엔진을 되돌리고 오류를 낸다.
 - 이유: 멈추기에 실패하면 고른 값이 다음 구성에 남지 않는다.
-- 관련 코드: `app/src/main/index.ts` `rebuildWithSidecarStopped`(beforeStart), `RuntimeManager.chooseVariant`.
+- 관련 코드: `app/src/main/engine.ts` `rebuildWithSidecarStopped`(beforeStart), `RuntimeManager.chooseVariant`.
 
 ## 거부 이유는 구조화해서 돌려준다
 - 결정: 재구성 거부는 'busy'(작업 있음)·'jobs-unknown'(작업을 확인하지 못함)·'in-progress'로 돌려준다. 작업 확인 자체가 실패하면 'jobs-unknown'으로 거부한다.
@@ -33,7 +33,7 @@
 ## 앱이 종료 중이면 재구성 요청에 ok:true로 답한다
 - 결정: 종료 중에 온 재구성 요청은 아무것도 하지 않고 ok:true(거부하지 않음)로 돌려준다.
 - 이유: 창이 닫히는 중이라 렌더러가 보일 안내가 없다.
-- 관련 코드: `app/src/main/index.ts` `registerIpc`, `app/src/shared/ipc.ts` `RuntimeReconfigureResult`.
+- 관련 코드: `app/src/main/engine.ts` `Engine.reconfigure`, `app/src/shared/ipc.ts` `RuntimeReconfigureResult`.
 
 ## 편집기에 프로젝트가 열려 있으면 [적용]을 막는다
 - 결정: 열린 프로젝트가 있으면 환경 설정의 실행 환경 [적용]을 막고 안내만 보인다.

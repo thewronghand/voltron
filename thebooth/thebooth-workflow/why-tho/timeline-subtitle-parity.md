@@ -5,7 +5,7 @@ T5 r2에서 테스트 대신 불변식으로만 기록한다. 사이드카의 `s
 ## 편집기 배치 검사는 subtitles._blocks와 같은 계산·같은 순서·엄격 비교를 쓴다
 - 결정: 편집기의 같은 자리(앞앞 블록) 배치 검사는 사이드카 자막 배치와 같은 식을 TS로 다시 계산한다. 원래 주석: 두 계산 모두 `subtitles._blocks`와 같은 순서와 엄격한 `show > end` 비교를 쓴다.
 - 이유: 원래 주석에 이유는 적혀 있지 않다. 이 불변식이 깨지면 편집기가 보이는 배치 오류·경고와 내보내기의 실제 배치(또는 배치 불가 예외)가 달라진다.
-- 관련 코드: `app/src/renderer/src/features/editor/timelineLogic.ts` `sameSlotIssues`, `outputShow`, `firstPassRange`, `outputRange` ↔ `src/thebooth/subtitles.py` `_blocks`, `src/thebooth/timing.py` `_blocks`·`prepare_batch`.
+- 관련 코드: `app/src/renderer/src/features/editor/timelineLogic.ts` `sameSlotIssues`, `outputShow`, `firstPassRange`, `outputRange` ↔ `src/thebooth/subtitles/blocks.py` `place_blocks`, `src/thebooth/timing.py` `edit_rows`, `src/thebooth/timing_batch.py` `prepare_batch`.
 
 맞아야 하는 값(블록 i, 앞앞 블록 i−2):
 

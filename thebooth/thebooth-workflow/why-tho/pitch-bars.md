@@ -10,7 +10,7 @@
 - 결정: 내보내기 모달이 아니라 '화면' 탭의 체크박스로 켠다. 모달에는 요약 줄에만 나온다. 쓸 수 있는 음표가 없으면 체크박스를 잠그고 이유를 툴팁으로 보인다(키보드 포커스로도 열린다).
 - 이유: 배경·박스·카운트다운과 같은 화면 설정이고, 켜면 모니터에서 바로 볼 수 있다. 사용자가 시안 3개 중 A(음정 막대)를 골랐다(2026-12-10).
 - `pitch_bars`는 정하지 않았으면 저장하지 않는다. 이 필드가 없던 때 저장한 프로젝트가 열자마자 '저장 안 됨'이 되지 않게 하기 위해서다.
-- 관련 코드: `app/src/renderer/src/features/editor/EditorScreen.tsx` `screenPanel`, `src/thebooth/library.py` `ExportSettings`·`ScreenSettings`.
+- 관련 코드: `app/src/renderer/src/features/editor/screenPanel.tsx` `screenPanel`, `src/thebooth/song.py` `ExportSettings`·`ScreenSettings`.
 
 ## 쓸 수 있는 음표가 없으면 막대 없이 내보낸다
 - 결정: 찾은 음표가 0개인 곡을 내보내면 오류로 막지 않고 막대만 뺀다. 음표가 없거나 오래된 곡은 앱에서 내보내기 버튼이 잠겨 있어 여기까지 오지 않지만, API로 직접 요청하면 똑같이 막대만 뺀다. 준비를 마친 뒤 음표 파일이 바뀌면 내보내기를 실패로 끝낸다.
@@ -22,7 +22,7 @@
 - 계기판은 자막 박스를 꺼도 자기 바탕을 그린다. 얇은 선과 작은 글자라 바탕 없이는 배경에 묻힌다. 불투명도를 낮춰도 읽히게 글자에는 불투명도와 상관없는 얇은 외곽선(반대 밝기)을 둔다.
 - 음이름은 부르는 키로 보인다. 모니터는 재생 키, 내보내기는 변형의 키다. 막대 높이는 키와 상관없다.
 - 카운트다운 점이 계기판과 겹칠 자리면 가사 블록 위쪽에 그린다. 세 줄 가사의 아래 블록 자막 박스가 589에서 끝나 계기판과 겹치지 않는다.
-- 관련 코드: `src/thebooth/pitch_bars.py`, `src/thebooth/subtitles.py` `_countdown_position`.
+- 관련 코드: `src/thebooth/pitch_bars.py`, `src/thebooth/subtitles/layout.py` `countdown_spot`.
 
 ## 박스 색과 불투명도는 자막 박스와 계기판이 함께 쓴다
 - 결정: '화면' 탭의 「박스 색」(어둡게·밝게·배경에 맞추기)과 「박스 불투명도」 하나로 둘 다 바꾼다. 기본은 어둡게이고, 정하지 않았으면 저장하지 않는다(`pitch_bars`와 같은 이유). 자막 박스와 음정 막대가 모두 꺼져 있으면 잠근다.
@@ -36,7 +36,7 @@
 - 자막 박스와 음정 막대를 모두 그리지 않으면 재지 않는다.
 - 바탕은 0.8초에 걸쳐 바꾸고 글자는 그 가운데 0.16초에 바꾼다. 같은 속도로 바꾸면 바탕과 글자가 같은 회색이 되는 순간이 생겨 가사가 안 보였다.
 - 화면 전체 평균을 쓰므로, 박스가 놓인 자리만 유독 밝거나 어두운 장면은 맞추지 못한다.
-- 관련 코드: `src/thebooth/tone.py`, `src/thebooth/library.py` `_shade`·`_saved_levels`.
+- 관련 코드: `src/thebooth/tone.py`, `src/thebooth/song_shade.py` `choose_shade`·`_saved_levels`.
 
 ## 높이는 곡 안의 상대 음정이다
 - 결정: 위아래 2% 음은 끝에 붙이고, 음역이 12반음보다 좁으면 12반음으로 넓혀 그린다. 키를 바꿔도 막대 높이는 같다.

@@ -3,27 +3,27 @@
 ## 시작 위치는 초 단위로 내리고, 20초가 곡 안에 들어가게 상한을 둔다
 - 결정: 기본 시작 위치는 편집기 재생 위치(0보다 크면) 또는 곡 길이의 1/3이고, 초 단위로 내린다. 곡 길이를 알면 `내림(길이 − 20)`을 넘지 않는다. 재생 위치가 있어도 곡 길이를 알게 되면 이 상한을 적용한다.
 - 이유: 재생 위치가 조금씩 달라도 같은 구간 결과를 다시 쓰게. 상한은 20초가 곡 안에 들어가게.
-- 관련 코드: `app/src/renderer/src/features/editor/TastePanel.tsx` `initialTasteStart`.
+- 관련 코드: `app/src/renderer/src/features/editor/tasteSegment.ts` `initialTasteStart`.
 
 ## 메타데이터가 늦게 오면 사용자가 건드리지 않았을 때만 기본 위치를 바꾼다
 - 결정: 곡 길이를 원곡 메타데이터에서 알게 됐을 때 기본 시작 위치를 다시 잡는 것은 사용자가 원곡 위치를 건드리기 전까지만 한다.
 - 이유: 메타데이터가 늦게 온다.
-- 관련 코드: `TastePanel.tsx` `touched`.
+- 관련 코드: `useTasteSource.ts` `touched`.
 
 ## 원곡 메타데이터 뒤 오류는 ▶를 끄지 않고, 재생 중·재생 요청 뒤에만 알린다
 - 결정: 메타데이터를 읽은 뒤의 오류는 ▶를 끄지 않고 다시 누르면 새로 읽는다. 경고는 재생 중이거나 ▶로 재생을 요청한 뒤에만 띄운다. 메타데이터를 읽기 전 실패는 곡 길이를 모르면 [생성]을 끈다.
 - 이유: 메타데이터 뒤 오류는 일시적일 수 있다. 가만히 있을 때 난 오류로 경고를 띄우지 않는다. 재생 중 연결이 깨지면 pause 없이 error만 오므로(외부 제약, 코드 주석) pause에서 요청 표시를 풀어도 이 경고를 놓치지 않는다. 메타데이터 전 실패에 곡 길이도 모르면 시작 위치를 정할 수 없다.
-- 관련 코드: `TastePanel.tsx` `sourceRequested`, `playSource`.
+- 관련 코드: `useTasteSource.ts` `sourceRequested`, `play`.
 
 ## 결과를 틀면 원곡 플레이어는 멈춘다
 - 결정: 결과 플레이어를 재생하면 원곡 플레이어를 멈춘다.
 - 이유: 두 소리가 겹치지 않게.
-- 관련 코드: `TastePanel.tsx` `run`.
+- 관련 코드: `useTastePlayer.ts` `run`.
 
 ## 재생기 상태는 상태 기계 하나에만 두고, 엔진 호출은 effects로만 한다
 - 결정: 맛보기 재생기의 상태는 `tastePlayer.ts`의 순수 리듀서(`reduce(state, event) → { state, effects }`)에만 있고, 엔진 호출·음원 받기는 호출자가 effects를 그대로 실행해서만 한다. 엔진 시작 실패(컨텍스트 resume·오디오 장치)도 이벤트로 상태 기계에 돌려준다.
 - 이유: 시작 실패를 돌려주는 것은 playing에 머물지 않게.
-- 관련 코드: `app/src/renderer/src/features/editor/tastePlayer.ts` `reduce`, `TastePanel.tsx` `run`, `app/src/renderer/src/features/editor/tasteEngine.ts` `TasteEngine`.
+- 관련 코드: `app/src/renderer/src/features/editor/tastePlayer.ts` `reduce`, `useTastePlayer.ts` `run`, `app/src/renderer/src/features/editor/tasteEngine.ts` `TasteEngine`.
 
 ## 감쇠는 옛 소스를 멈춘 뒤 새 소스 시작 전에 확정한다(램프를 쓰지 않는다)
 - 결정: `start`에 넘어온 감쇠를 옛 소스를 멈춘 뒤 새 소스 시작 전(약 20ms 무음 틈)에 `cancelScheduledValues` + `setValueAtTime`으로 확정한다. 같은 key 재시작은 감쇠를 유지하고 다른 key는 그 구간에서 들을 수 있는 소리들의 최대 배율로 정한다(상태 기계 정책).
@@ -43,14 +43,14 @@
 ## 결과 목록과 유효 결과는 같은 곳에서 함께 바꾼다
 - 결정: 저장된 맛보기 결과 목록과 재생기의 유효 결과를 한 곳에서 함께 바꾼다.
 - 이유: 한 렌더에 맞춘다.
-- 관련 코드: `TastePanel.tsx` `refresh`.
+- 관련 코드: `useTastePlayer.ts` `refresh`.
 
 ## 게시 직후 취소가 오면 목록을 다시 받는다
 - 결정: 맛보기 작업을 게시한 직후 취소가 와도 결과 목록을 다시 받아 확인한다.
 - 이유: 결과는 저장돼 있을 수 있다.
-- 관련 코드: `TastePanel.tsx` `onJob`(cancelled 처리), `refresh`.
+- 관련 코드: `useTasteQueue.ts` `onJob`(cancelled 처리), `useTastePlayer.ts` `refresh`.
 
 ## 대기열을 돌리는 중인지는 ref로 본다
 - 결정: 맛보기 대기열을 돌리는 중인지(`draining`)를 렌더 시점 값이 아니라 ref로 본다.
 - 이유: 마지막 작업 직후 누른 요청도 바로 시작된다.
-- 관련 코드: `TastePanel.tsx` `draining`, `runNext`, `enqueue`. (ref 미러 구조는 T5 보고서의 후속 후보)
+- 관련 코드: `useTasteQueue.ts` `draining`, `runNext`, `enqueue`. (ref 미러 구조는 T5 보고서의 후속 후보)
