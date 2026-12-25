@@ -48,3 +48,4 @@
 | [in-app-update.md](in-app-update.md) | 앱 내 업데이트(직접 교체·종료 순서·번들 삭제) |
 | [dot-visualizer.md](dot-visualizer.md) | 도트 비주얼라이저 그림체와 TUI 도트 로고 |
 | [error-reporting.md](error-reporting.md) | 오류 기록·동의·Sentry로 보내는 항목 |
+| [size-limits.md](size-limits.md) | 파일·함수 크기 한도와 상한을 낮추기만 하는 이유 |
