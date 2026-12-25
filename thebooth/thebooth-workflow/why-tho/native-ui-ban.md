@@ -20,4 +20,4 @@
   - `SplitPane`: 타임라인은 칸이 아니라 상세 트랙의 높이만 바꾸고 최대값을 믹서·헤더를 재서 정해 표현할 수 없다. 인스펙터만 바꾸면 구현이 둘이 된다.
   - `StatusText`: import 몇 줄이 줄어드는 대신 간격과 글자색이 달라지고, 오류 문구에는 아이콘과 `[FAIL]`이 붙는다.
   - `LoadingOverlay`: 200ms 뒤에 덮어 늦게 뜨고 진행 막대가 없다.
-- 관련 코드: `app/src/renderer/src/components/useConfirm.tsx`, `PanelSeparator.tsx`, `features/editor/screenPanel.tsx`.
+- 관련 코드: `app/src/renderer/src/components/useConfirm.tsx`, `features/editor/PanelSeparator.tsx`, `features/editor/screenPanel.tsx`.
