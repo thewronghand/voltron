@@ -3,7 +3,7 @@
 ## 모니터를 열지 정할 때 믹서는 늘 인스펙터 옆 폭으로 잰다
 - 결정: 남는 높이를 잴 때 모니터가 닫혀 있어도 믹서 폭을 `창 폭 - 인스펙터 폭`으로 잠깐 바꿔 높이를 재고 되돌린다. 믹서 내용이 바뀌면(MutationObserver) 다시 잰다.
 - 이유: 모니터가 닫히면 인스펙터가 서랍으로 가서 믹서가 넓어지고 낮아진다. 그 높이로 판단하면 "열어도 된다 → 열면 믹서가 높아져 부족 → 닫는다"가 끝없이 반복된다(폭 1100~1280·높이 640~664에서 깜빡임). 마지막으로 열렸을 때의 높이를 기억하는 방식은 믹서가 잠깐 커졌다 줄면 다시 열리지 않아 버렸다.
-- 관련 코드: `app/src/renderer/src/features/editor/EditorScreen.tsx`(높이 재기 effect), `app/tests/fixtures/editorDom.*`.
+- 관련 코드: `app/src/renderer/src/features/editor/useEditorLayout.ts`(높이 재기 effect), `app/tests/fixtures/editorDom.*`.
 
 ## 창이 열려 있으면 설정 서랍은 키보드를 쓰지 않는다
 - 결정: 키 전환·가사 편집·만들기·내보내기 창이 열려 있으면 서랍의 Tab 순환과 Esc 닫기를 멈춘다.

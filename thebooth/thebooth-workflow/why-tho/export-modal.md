@@ -18,7 +18,7 @@
 ## 파일 이름은 곡 제목으로 채운 입력칸, 기본값에 저장하지 않는다
 - 결정: 처리 엔진 ExportSettings에 `file_name`(파일 이름 앞부분)을 두고, 뒤에는 지금처럼 키 이름과 겹침 번호가 붙는다. 모달은 열 때마다 곡 제목으로 채우고, 내보낸 뒤 export_defaults에는 `file_name`을 비워 저장한다. 비우면 곡 제목을 쓴다. 길이 상한은 두지 않는다(제목에도 없고, 파일 이름은 safe_title이 80자·120바이트로 자르고 `/` 같은 글자를 `_`로 바꾼다).
 - 이유: 사용자가 "자동 생성된 값이 들어 있는 입력칸"을 원했다. 저장하면 곡 제목을 고친 뒤에도 옛 이름이 남는다. 키가 여러 개면 파일도 여러 개라 키 이름 부분은 입력칸 오른쪽에 보여 주기만 한다(「- 원키 외 2개」).
-- 관련 코드: `src/thebooth/library.py`(ExportSettings.file_name, export의 available_paths·saved_options), `ExportForm.tsx`.
+- 관련 코드: `src/thebooth/song.py`(ExportSettings.file_name), `src/thebooth/export_files.py`(available_paths), `src/thebooth/export_inputs.py`(saved_options), `ExportForm.tsx`.
 
 ## 가이드 음량 미리듣기는 키 미리듣기 API로 20초를 만든다
 - 결정: 편집기 「키 전환」 모달의 「미리듣기」와 같은 `/preview/key`로 MR+가이드를 내보낼 음량(피크 감소 포함)으로 20초 만든다. 시작은 모달을 연 순간의 편집기 재생 위치(0이면 곡 길이의 1/3, 맛보기와 같은 규칙), 키는 키 목록 첫 번째. 듣는 중 음량·MR 방식을 바꾸면 같은 구간을 새 값으로 다시 들려준다. 요청은 한 줄로 세워 앞선 요청이 끝난 뒤 최신 값만 보낸다. 멈춘 뒤에 끝난 요청이나 재생 장치 깨우기(resume)는 소리를 내지 않는다(훅의 요청 번호·재생기의 세대 번호).
@@ -33,4 +33,4 @@
 ## 나중에 생긴 내보내기 항목은 기본값이면 저장하지 않는다
 - 결정: `output_dir_picked`·`file_name`처럼 나중에 생긴 항목은 기본값이면 프로젝트에 쓰지 않는다.
 - 이유: 항목을 쓰면 이전 버전으로 저장한 프로젝트가 업데이트만 해도 '저장하지 않은 변경 있음'으로 보인다. 변경 판정이 저장 내용 비교이기 때문이다.
-- 관련 코드: `src/thebooth/library.py` `ExportSettings`.
+- 관련 코드: `src/thebooth/song.py` `ExportSettings`.

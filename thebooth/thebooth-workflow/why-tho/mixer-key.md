@@ -3,27 +3,27 @@
 ## 키를 바꿀 때 여러 트랙을 모두 받은 뒤 한 번에 바꾼다
 - 결정: 재생 중 키를 바꾸면 필요한 트랙(MR·보컬·켜진 가이드)을 모두 받은 뒤 한 번에 교체한다. 가이드가 켜져 있으면 같은 키로 함께 바꾸고, 꺼져 있으면 켤 때 그 키로 받는다.
 - 이유: 재생 중에 키가 섞여 들리지 않게.
-- 관련 코드: `app/src/renderer/src/features/editor/mixerEngine.ts` `MixerEngine.replaceTracks`, `app/src/renderer/src/features/editor/useMixer.ts` `requestKey`.
+- 관련 코드: `app/src/renderer/src/features/editor/mixerEngine.ts` `MixerEngine.replaceTracks`, `app/src/renderer/src/features/editor/usePlayKey.ts` `request`.
 
 ## 편집기 재생은 곡 전체를 최종 키로 만든 트랙을 쓴다
 - 결정: 고른 키를 들으려면 곡 전체를 최종 키(total)로 바꾼 트랙을 사이드카에 만들어 편집기 재생에 쓴다. 사이드카는 키별로 캐시한다.
 - 이유: 처음 만드는 키는 시간이 걸리고, 만든 결과는 내보내기에서도 다시 쓴다.
-- 관련 코드: `useMixer.ts` `hearKey`, `makeKey`, `chooseReadyKey`, `app/src/renderer/src/lib/api.ts`(semitones 요청).
+- 관련 코드: `useKeyPreview.ts` `hear`, `usePlayKey.ts` `make`, `chooseReady`, `app/src/renderer/src/lib/api.ts`(semitones 요청).
 
 ## 음표가 사라져도 저장된 가이드 켜기 값은 그대로 둔다
 - 결정: 음표가 없어지면 켜져 있던 가이드 상태를 실제 트랙과 맞추되, 저장된 켜기 값은 바꾸지 않는다.
 - 이유: 다시 만들어 음표가 생기면 돌아오고, 그 전에 내보내면 내보내기 화면이 음표가 필요하다고 알린다.
-- 관련 코드: `useMixer.ts` `useMixer`(guideRevision).
+- 관련 코드: `useMixerTracks.ts` `useGuideTrack`(readyGuideRevision).
 
 ## 이번에 저장한 항목만 실패 기록에서 지운다
 - 결정: 믹서 설정(가이드 켜기·키) 저장이 성공하면 그 항목만 실패 기록에서 지운다.
 - 이유: 다른 항목의 실패는 다시 시도할 수 있게 남긴다.
-- 관련 코드: `useMixer.ts` `saveMixer`, `failedMixer`.
+- 관련 코드: `useMixerSettings.ts` `save`, `failedMixer`.
 
 ## 편집기를 닫으면 저장 실패 기록을 비운다
 - 결정: 편집기가 숨겨지면 실패 기록을 비우고, 다음에 열 때는 트랙 조작을 기본값으로 시작한다.
 - 이유: 다시 열 때는 저장된 값으로 시작하므로 이전 저장 실패를 다시 시도하지 않는다.
-- 관련 코드: `useMixer.ts` `useMixer`(visible이 false일 때의 effect), `failedMixer`.
+- 관련 코드: `useMixerSettings.ts` `useMixerSettings`(visible이 false일 때의 effect), `failedMixer`.
 
 ## 꺼진 가이드는 음량을 흐리게 둔다
 - 결정: 가이드가 꺼져 있으면 가이드 줄의 음량을 흐리게 그린다.
@@ -43,12 +43,12 @@
 ## 키는 전환이 끝난 뒤에만 내보내기 첫 번째 키로 저장한다
 - 결정: 모달에서 키를 맞추기만 하거나, 만들다 실패·취소하거나, 만드는 중 편집기를 나가면 저장하지 않는다. 재생 키와 반음 합이 같은 조합은 다시 만들지 않고 저장만 바꾼다. 편집기를 열 때 저장된 키를 자동으로 불러오는 작업은 저장하지 않는다(`keep: null`) — 불러오는 사이 다른 곳에서 바뀐 키를 옛 값으로 덮어쓰지 않게.
 - 이유: 들어 보지 않은 키가 내보내기에 들어가지 않게. 전에는 −/+를 누르는 즉시 저장됐다.
-- 관련 코드: `useMixer.ts` `KeyJob`, `requestKey`, `keepKey`.
+- 관련 코드: `useMixerEngine.ts` `KeyJob`, `usePlayKey.ts` `request`, `useMixerSettings.ts` `keepKey`.
 
 ## 만든 키를 고르면 남녀 전환 없이 보이는 반음으로 저장한다
 - 결정: 드롭다운·만든 키 버튼에서 「+2」를 고르면 `{key: 2, gender: null}`로 저장한다. 재생 키와 저장된 키의 반음 합이 이미 같으면 아무것도 바꾸지 않아 남녀 전환이 남는다.
 - 이유: 남녀 전환은 반음 합과 파일 이름 표기에만 쓰인다. 전환을 유지하면 「+2」를 골랐는데 내보내기에는 「남→여, 키 −3」으로 보였다.
-- 관련 코드: `useMixer.ts` `chooseReadyKey`.
+- 관련 코드: `usePlayKey.ts` `chooseReady`.
 
 ## 키 모달의 포커스는 한 프레임 늦춰 맞춘다
 - 결정: 드롭다운에서 「키 생성하기」를 고르면 다음 프레임에 모달을 연다. 작업이 끝나 포커스가 있던 버튼이 잠기면 다음 프레임에 재생 중인 키 버튼으로 옮긴다.
@@ -74,4 +74,4 @@
 - 원곡은 트랙 디코드 줄(`serial`)에 세우지 않는다: 키를 만드는 동안 기다리게 된다.
 - 원곡과 다른 트랙이 함께 들리면 양쪽을 절반으로 줄인다: 같은 소리가 겹쳐 두 배가 되면 찢어진다.
 - 원곡 파형은 분리 결과의 합이 아니라 원본 음원에서 그린다: 합은 모델에 따라 최대 13% 달랐다(htdemucs 실측).
-- 관련 코드: `mixerEngine.ts` `install`·`retire`·`updateGains`, `useMixer.ts` `originalLoading`, `src/thebooth/playback.py` `track`, `src/thebooth/server.py` `original_waveform`.
+- 관련 코드: `mixerEngine.ts` `install`·`retire`·`updateGains`, `useMixer.ts` `originalLoading`, `src/thebooth/playback.py` `track`, `src/thebooth/server/routes/listening.py` `_original_waveform`.

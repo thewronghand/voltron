@@ -23,9 +23,9 @@
 ## 창 제목은 메인이 프로젝트 상태로 정한다
 - 결정: 창 제목은 "<파일 이름> • - thebooth"(저장 안 됨이면 •), 열린 프로젝트가 없으면 "thebooth"이고 메인이 정한다. 문서 `<title>` 변경은 막는다.
 - 이유: index.html의 `<title>`이 덮어쓰지 않게.
-- 관련 코드: `app/src/main/projectFile.ts` `windowTitle`, `app/src/main/index.ts` `createWindow`(page-title-updated).
+- 관련 코드: `app/src/main/projectFile.ts` `windowTitle`, `app/src/main/createWindow.ts` `watchWindow`(page-title-updated).
 
 ## 헤더 [저장]은 Ctrl+S와 같은 프로젝트 저장이다
 - 결정: 헤더의 저장 버튼은 Ctrl+S(⌘S)와 똑같이 프로젝트 파일을 저장한다. 타이밍 수정, 프로젝트 변경(dirty), 입력칸에 적던 값 중 하나라도 있으면 켠다.
 - 이유: 윈도우 점검 피드백(2026-12-10). 전에는 버튼이 타이밍만 작업 공간에 저장해서, 다른 변경이 있어도 꺼져 있거나 눌러도 파일에는 저장되지 않았다.
-- 관련 코드: `app/src/renderer/src/features/editor/EditorScreen.tsx` `saveBlocked`, `onSaveProject`.
+- 관련 코드: `app/src/renderer/src/features/editor/editorHeader.tsx` `saveBlocked`, `onSaveProject`.

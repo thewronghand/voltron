@@ -5,7 +5,7 @@
 ## 높이는 렌더러가 재서 main이 창에 맞춘다
 - 결정: 렌더러 `WindowFit`(ref 콜백)이 내용 높이를 ResizeObserver로 재 `window:fit`(배치, CSS 높이)으로 보내고, main `WindowLayoutController.fit`이 배치별로 기억했다가 그 배치가 보일 때 창 높이로 쓴다. 보이는 동안 높이가 바뀌면 위쪽은 그대로 두고 높이만 바꾼다(작업 영역 아래로 나가면 올린다). 최소 200, 최대 760(작업 영역보다 크면 작업 영역)이고, 넘치면 화면 안에서 스크롤한다.
 - 이유: Electron `enablePreferredSizeMode`는 선호 폭 기준 높이라 줄바꿈이 있는 내용에서 현재 폭의 높이와 어긋날 수 있다. 배치별로 기억하는 것은 숨은 창·다른 배치가 보이는 동안 받은 높이를 그 배치로 바꿀 때 쓰기 위해서다.
-- 관련 코드: `app/src/renderer/src/components/WindowFit.tsx`, `app/src/renderer/src/lib/windowFit.ts`, `app/src/main/windowLayout.ts` `fit`·`heightFor`, `app/src/main/index.ts` `window:fit`.
+- 관련 코드: `app/src/renderer/src/components/WindowFit.tsx`, `app/src/renderer/src/lib/windowFit.ts`, `app/src/main/windowLayout.ts` `fit`·`heightFor`, `app/src/main/ipc/windowIpc.ts` `window:fit`.
 
 ## 배치를 바꿀 때는 높이를 먼저 보낸다
 - 결정: `syncWindowLayout`은 작은 창 배치면 지금 내용 높이를 `window:fit`으로 먼저 보내고 `window:layout`을 보낸다.
@@ -22,7 +22,7 @@
 ## 첫 실행에서 폴더를 읽는 동안은 창을 그대로 둔다
 - 결정: App은 폴더 판정이 한 번이라도 false(정해짐·읽기 실패)였는지(`foldersDecided`)를 기억한다. 작은 창을 이미 띄운 뒤 폴더를 읽는 중이면, 모를 때는 'splash'(main이 무시해 지금 창 유지), 알 때(편집 화면에서 돌아옴)는 바로 'start'다.
 - 이유: 첫 실행은 준비 창(460) → 폴더 읽는 중 → 폴더 창(460)인데, 읽는 동안 'start'면 880으로 커졌다 다시 작아진다.
-- 관련 코드: `app/src/renderer/src/features/prepare/appView.ts` `windowLayoutOf`, `App.tsx` `changeFolderGate`.
+- 관련 코드: `app/src/renderer/src/features/prepare/appView.ts` `windowLayoutOf`, `useProjectOpening.ts` `changeFolderGate`.
 
 ## 처리 엔진 오류 기록은 늘 펼친다
 - 결정: 오류 기록(stderr 끝 12줄)은 접고 펴기 없이 보이고, 화면 읽기 알림(role="alert")에는 제목·메시지만 넣는다.

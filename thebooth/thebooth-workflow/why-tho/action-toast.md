@@ -12,7 +12,7 @@
 - 결정: 편집기 [초기화]는 바로 되돌리지 않고 액션 토스트(취소 / 초기화)로 확인한다. 수정이 바뀌거나 편집기가 숨으면 그 확인을 닫고(`useConfirmToast(visible ? drafts : null)`), 확인을 눌렀을 때 저장·요청이 진행 중이면 무시한다.
 - 이유: 사용자 요청("클릭 시 액션토스트로 컨펌받기"). 수정이 바뀐 뒤의 확인은 질문의 블록 수와 실제가 달라지므로 닫는다.
 - 포커스: `@thewrong/ui` 0.17.0부터 토스트가 열리면 첫 버튼(취소)이 포커스를 받고, 닫으면 돌아온다.
-- 관련 코드: `app/src/renderer/src/features/editor/EditorScreen.tsx` `discard`.
+- 관련 코드: `app/src/renderer/src/features/editor/useEditorDialogs.ts` `discard`.
 
 ## 진행 중 닫기 경고의 버튼은 계속 보기 / 닫기 / 버리기
 - 결정: 순서는 계속 보기 / 닫기(작업은 계속) / 버리기(작업 취소하고 닫기, 위험 색). 버리기의 접근성 이름은 "버리기(만들기 취소하고 닫기)"처럼 무엇을 버리는지 밝힌다.

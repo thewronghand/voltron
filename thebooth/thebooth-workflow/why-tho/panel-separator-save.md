@@ -8,12 +8,12 @@
 ## 창이 줄면 화면 값만 줄이고, 저장값 상한은 넉넉하게 둔다
 - 결정: 창이 줄면 화면 값만 최대 안으로 줄이고 저장값은 그대로 둔다. 상세 트랙 저장값은 넉넉한 상한(`TIMELINE_STORED_MAX`)으로만 거른다.
 - 이유: 창이 줄어 화면 값만 줄어든 저장값도 받아 두기 위해서다. 상한은 깨진 값을 거르는 용도다.
-- 관련 코드: `EditorScreen.tsx`, `app/src/renderer/src/features/editor/panelLayout.ts` `parseLayout`.
+- 관련 코드: `useEditorLayout.ts`, `app/src/renderer/src/features/editor/panelLayout.ts` `parseLayout`.
 
 ## 상세 트랙 최대 높이는 모니터 최소 높이를 지키는 기준으로 정한다
 - 결정: 상세 트랙을 뺀 나머지 높이에 상세 트랙 최소값을 넣어 모니터가 들어가는지(`monitorFits`) 보고, 사용자가 키울 수 있는 상세 트랙 최대도 같은 기준(모니터 최소 160px + 모니터 칸 여백 16px = `MONITOR_RESERVE`)으로 정한다.
 - 이유: 모니터가 최소 높이를 지키게.
-- 관련 코드: `panelLayout.ts` `timelineMax`, `MONITOR_RESERVE`, `EditorScreen.tsx`.
+- 관련 코드: `panelLayout.ts` `timelineMax`, `MONITOR_RESERVE`, `useEditorLayout.ts`.
 
 ## 3px 미만 움직임은 끌기로 보지 않는다
 - 결정: 포인터가 3px 미만 움직이면 끌기가 아니다.

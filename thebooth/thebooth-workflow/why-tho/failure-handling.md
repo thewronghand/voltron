@@ -20,7 +20,7 @@ T5 r1에서 주석이 달린 try/catch를 promise `.catch`나 작은 함수로 �
 ## 맛보기 취소 요청이 실패해도 무시한다
 - 결정: 맛보기 작업 취소(`cancelJob`) 요청이 실패해도 오류를 띄우지 않는다.
 - 이유: 이미 끝난 작업이면 종료 이벤트가 온다.
-- 관련 코드: `app/src/renderer/src/features/editor/TastePanel.tsx` `cancel`.
+- 관련 코드: `app/src/renderer/src/features/editor/useTasteQueue.ts` `cancel`.
 
 ## 형식이 다른 오류 응답은 기본 안내로 보인다
 - 결정: 사이드카 오류 응답 본문을 JSON으로 읽지 못하면 본문을 null로 두고 기본 문구("요청을 처리하지 못했습니다.")로 ApiError를 만든다.
@@ -30,7 +30,7 @@ T5 r1에서 주석이 달린 try/catch를 promise `.catch`나 작은 함수로 �
 ## 렌더러 출처를 확인할 수 없으면 IPC 요청을 거부한다
 - 결정: IPC를 보낸 프레임의 URL에서 출처를 계산하다 예외가 나면 다른 출처로 보고 요청을 거부한다.
 - 이유: 원래 주석은 결정만 적었다("출처를 확인할 수 없으면 요청을 거부한다").
-- 관련 코드: `app/src/main/index.ts` `assertRenderer`, `sameOrigin`.
+- 관련 코드: `app/src/main/appWindow.ts` `assertRenderer`, `app/src/main/permissions.ts` `sameOrigin`.
 
 ## 설치 진행 관찰 실패
 - 설치 진행 표본을 읽다 실패하면 진행 없음으로 본다. 결정과 이유는 `sidecar-lifecycle.md`의 "설치 진행 관찰 실패는 설치 실패로 보지 않는다"에 있다.

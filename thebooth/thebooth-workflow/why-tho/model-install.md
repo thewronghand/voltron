@@ -43,4 +43,4 @@
 ## FCPE 크기는 기획 결정 기록 값을 쓴다
 - 결정: FCPE의 크기는 manifest가 아니라 고정값(43MB, `FCPE_SIZE`)으로 보인다. RMVPE는 목록을 받기 전이면 확인 중으로 끈다.
 - 이유: FCPE는 torchfcpe 패키지에 들어 있어 manifest에 없다. 크기는 기획 결정 기록(동봉 가중치 43MB) 기준이다.
-- 관련 코드: `modelDisplay.ts` `FCPE_SIZE`, `app/src/renderer/src/features/editor/MakeModal.tsx`.
+- 관련 코드: `modelDisplay.ts` `FCPE_SIZE`, `app/src/renderer/src/features/editor/useMakeSetup.ts`.

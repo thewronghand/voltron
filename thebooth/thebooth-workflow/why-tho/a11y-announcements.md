@@ -3,7 +3,7 @@
 ## 모델 받기는 시작·완료·취소만 알린다
 - 결정: 모델 받기는 시작·완료·취소만 live region으로 알리고 진행률 숫자는 항목 안에만 표시한다. live region은 늘 마운트해 두고 문구만 바꾼다. 같은 문구를 다시 알릴 때는 한 번 비운 뒤 `ANNOUNCE_DELAY_MS` 뒤에 넣는다.
 - 이유: 새로 마운트되며 문구가 함께 들어오면 읽히지 않을 수 있고, 같은 문구를 다시 넣으면 바뀐 게 없어 읽히지 않는다(외부 제약, 코드 주석).
-- 관련 코드: `app/src/renderer/src/features/prepare/useModelInstalls.tsx` `announce`, `app/src/renderer/src/features/editor/MakeModal.tsx`.
+- 관련 코드: `app/src/renderer/src/features/prepare/useModelInstalls.tsx` `announce`, `app/src/renderer/src/features/editor/makeSettings.tsx`.
 
 ## 환경 설정 모델 줄은 사용자가 누른 삭제·요청만 알린다
 - 결정: 회전 표시는 aria-hidden이라 문구로 알린다. 행마다 live region을 늘 마운트해 두고, 사용자가 누른 삭제·요청만 알린다. 목록 재확인 등 "상태 확인 중"은 알리지 않는다.
